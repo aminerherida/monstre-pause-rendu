@@ -75,7 +75,7 @@ const LANES=[[-5.0,1],[4.6,-1],[5.6,1],[-5.2,-1],[4.6,1]];
 function lean(c,a){c.chest.rotation.x=a;c.neck.rotation.x-=a*0.75}
 function life(T,skip=[],sp0=1){crowd.forEach((c,i)=>{if(skip.includes(i))return;const ln=LANES[i%5];const sp=(0.75+0.12*(i%3))*sp0;
   const x=wrap(-14+i*3.1+ln[1]*sp*T+20,40)-20;put(c,G.RUE,x,ln[0],ln[1]>0?PI/2:-PI/2,0.12);idle(c,T);walk(c,T+i*0.37,sp,0.4);lean(c,0.12+0.22*c.sk.userData.r/c.u);face(c,T,['content','content','neutre','content','blase'][i%5])});
- CAR2.visible=true;CAR2.position.set(wrap(59.8-4*T+30,60)-30,0,1.7);CAR2.rotation.y=PI;CAR3.visible=true;CAR3.position.set(wrap(10+3.4*T+30,70)-30,0,-1.0)}
+ CAR2.visible=CAR3.visible=false}
 // pierres qui tombent
 const FS=[];for(let i=0;i<40;i++)FS.push(G.stone(S,0,-50,0,0.14,i));let fn=0;
 function fall(T,t0,x,y1,z,h=1.7,s=0.15,stay=1e9){if(fn>=FS.length)return;const D=0.42;if(T<t0-D||T>t0+stay)return;const m=FS[fn++];const k=cl((T-t0+D)/D,0,1);let y=y1+h*(1-k*k);const a=T-t0;if(a>0)y=y1+0.12*Math.abs(Math.sin(a*11))*Math.exp(-a*7);m.visible=true;m.position.set(OX+x,y,z);m.scale.setScalar(s*Math.min(1,k*6));m.rotation.set((a<0?a*6:0)+t0,t0*2,a<0?a*4:0)}
@@ -174,7 +174,7 @@ const salon=(T)=>{scene('mai','night');sunAt(200,-1,-4,6,6,6);PT.position.set(20
 P(48.85,(p,T)=>{salon(T);const up=sm(50.0,50.6,T);face(tom,T,up>0.5?'surpris':'neutre',{ly:up>0.5?-0.6:0.3});look(tom,0,-0.45*up);face(maman,T,up>0.5?'surpris':'neutre',{ly:up>0.5?-0.6:0.3});look(maman,0,-0.4*up);dust(T,50.0,2.2,0.2,3.6,-0.5,0.5,-3.0,24);
  CAM(p,[2.6,1.5,4.4],[2.1,1.3,3.9],[0.1,1.3,-1.4],[0.15,1.75,-1.2],56,58)});
 P(50.95,(p,T)=>{salon(T);face(tom,T,'peur',{ly:-0.7});look(tom,0,-0.5);face(maman,T,'peur',{ly:-0.7});look(maman,0,-0.45);dust(T,51.0,2.0,0.2,3.7,-0.5,0.8,-2.6);CAM(p,[1.0,1.1,2.7],[0.8,1.05,2.4],[0.1,3.3,-0.9],[0.1,3.4,-0.8],58,54)});
-P(52.35,(p,T)=>{salon(T);face(tom,T,'peur',{ly:-0.7,speak:1});look(tom,0,-0.4);face(maman,T,'peur',{ly:-0.6});look(maman,0,-0.4);dust(T,52.0,2.4,-0.1,3.0,-1.0,0.7,-2.4,26);const h=HP(tom);PT.position.set(200.3,2.0,0.2);CAM(p,[h[0]+0.75,h[1]+0.2,h[2]+2.1],[h[0]+0.65,h[1]+0.15,h[2]+1.8],[h[0]+0.4,h[1]-0.05,h[2]],[h[0]+0.38,h[1]-0.05,h[2]],54,50)});
+P(52.35,(p,T)=>{salon(T);face(tom,T,'peur',{ly:-0.7,speak:1});look(tom,0,-0.4);face(maman,T,'peur',{ly:-0.6});look(maman,0,-0.4);dust(T,52.0,2.4,-0.1,3.0,-1.0,0.7,-2.4,26);const h=HP(tom);PT.position.set(200.3,2.0,0.2);CAM(p,[h[0]+0.75,h[1]+0.2,h[2]+2.1],[h[0]+0.65,h[1]+0.15,h[2]+1.8],[h[0]+0.5,h[1]-0.05,h[2]],[h[0]+0.5,h[1]-0.05,h[2]],64,60)});
 // 28 — je suis monté
 P(53.55,(p,T)=>{scene('mai','night');sunAt(197,1,-4,6,8,7);PT.position.set(197.4,2.8,1.8);const q=lerp(0,7,cl((T-53.55)/1.4,0,1));put(tom,G.MAI,-5.4,2.0-q*0.36,PI,0.22*(q+0.8));idle(tom,T);walk(tom,T,1.6,0.6);lean(tom,0.15);face(tom,T,'peur');CAM(p,[-3.0,1.5,4.2],[-3.1,1.9,3.9],[-5.0,1.2,1.4],[-5.0,2.2,-0.4],58,56)});
 // 29 — la porte bloquée
