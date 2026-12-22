@@ -1,0 +1,27 @@
+name: rendu_froid
+on:
+  workflow_dispatch:
+    inputs:
+      w: {default: "270"}
+      spp: {default: "14"}
+      pas: {default: "2"}
+jobs:
+  r:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: projet_froid}
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxkbcommon0 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libsm6 libice6 xz-utils
+          curl -sfL https://download.blender.org/release/Blender4.5/blender-4.5.0-linux-x64.tar.xz | tar xJ -C /tmp
+          cd projet_froid; BLENDER=/tmp/blender-4.5.0-linux-x64/blender python3 part.py ${{ matrix.part }} 20 ${{ inputs.w }} ${{ inputs.spp }} ${{ inputs.pas }} || { grep -v Fra log.txt | tail -40; exit 1; }
+          grep "^Time" log.txt | tail -3
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p${{ matrix.part }}
+          path: projet_froid/img/[0-9]*
