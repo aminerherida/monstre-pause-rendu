@@ -11,16 +11,16 @@ os.makedirs(HERE+'/img',exist_ok=True)
 gens=plan!=8 and plan!=3
 print('t0',time.time()-T0);ng=salon(1 if plan==9 else 0)
 if gens:
-    print('salon',time.time()-T0);AF=dict(zip(F,photos('f_sit_chair_idle_neutral_01',[140+f/FPS*30 for f in F])));AM=dict(zip(F,photos('m_walk_slow_01' if plan==2 else 'm_sit_chair_idle_neutral_01',[8+(f/FPS-t0)*30 if plan==2 else 60+f/FPS*30 for f in F])));print('anims',time.time()-T0)
+    print('salon',time.time()-T0);AF=dict(zip(F,photos('f_sit_chair_idle_neutral_01',[40+f/FPS*30 for f in F])));AM=dict(zip(F,photos('m_walk_slow_01' if plan==2 else 'm_sit_chair_idle_neutral_01',[8+(f/FPS-t0)*30 if plan==2 else 60+f/FPS*30 for f in F])));print('anims',time.time()-T0)
     H=Perso('Male_Adult_08',False,-.47,.10,.10,-.085);C=Perso('Female_Adult_09',True,.47,.10,-.10,-.10)
     tas('n_coussin',-.17,.2,-.02,.5,.40,.14,ng,.02,9)
     if plan==2:
         pp=[AM[f].pose.bones['Bip01 Pelvis'].head for f in F];print('marche',[tuple(round(v,2) for v in AM[F[0]].matrix_world@p) for p in (pp[0],pp[-1])])
-        H.x,H.y,H.cap,H.dz=-.95,-1.72,math.pi/2,.03
+        H.x,H.y,H.cap,H.dz=-1.0,-1.72,math.pi/2,.03
         sac=uni('sac',(.006,.006,.008),.28);bpy.ops.mesh.primitive_uv_sphere_add(segments=64,ring_count=48,radius=1);bag=bpy.context.object;bag.data.materials.append(sac);bag.data.shade_smooth()
         from mathutils import noise
         for v in bag.data.vertices:
-            a=math.atan2(v.co.y,v.co.x);z=v.co.z;rr=(max(0,1-z*z)**.42)*(1 if z<.2 else 1-.88*((z-.2)/.8)**1.1);p=Vector((math.cos(a)*.17*rr,math.sin(a)*.14*rr,-.30+z*.26));n=noise.noise(p*9)*.022+abs(noise.noise(p*21))*.018+.006*math.sin(a*11)*max(0,z);v.co=p+Vector((math.cos(a),math.sin(a),0))*n
+            an=math.atan2(v.co.y,v.co.x);z=v.co.z;rr=(max(0,1-z*z)**.42)*(1 if z<.2 else 1-.88*((z-.2)/.8)**1.1);p=Vector((math.cos(an)*.17*rr,math.sin(an)*.14*rr,-.30+z*.26));n=noise.noise(p*9)*.022+abs(noise.noise(p*21))*.018+.006*math.sin(an*11)*max(0,z);v.co=p+Vector((math.cos(an),math.sin(an),0))*n
     # telephones
     tel=[]
     if plan in(1,2,4,6):
@@ -68,8 +68,8 @@ for f in F:
         fH={'MouthSmileLeft':.35*regH,'MouthSmileRight':.35*regH,'LipCornerDepressor':.3*(1-regH),'BrowInnerUp':.15+.55*regH,'EyeBlinkLeft':max(cligne(t,3),.30*(1-regH)+.10),'BrowDownLeft':.1,'BrowDownRight':.1};fH['EyeBlinkRight']=fH['EyeBlinkLeft']
         fC={'BrowInnerUp':.35+.15*regC,'EyeBlinkLeft':max(cligne(t,8),.34*(1-regC)+.17)};fC['EyeBlinkRight']=fC['EyeBlinkLeft']
         so=ease(0,1,t,27.2,29.2);fC.update(MouthSmileLeft=.95*so,MouthSmileRight=.95*so,CheekRaiser=.4*so,LipCornerDepressor=.3*(1-so),MouthPressLeft=.2*(1-so),MouthPressRight=.2*(1-so))
-        for k,v in levres(t,JT).items():fH[k]=fH.get(k,0)+v*.85
-        for k,v in levres(t,RE).items():fC[k]=fC.get(k,0)*(1 if 'Smile' in k else .9)+v*.55
+        for k,v in levres(t,JT).items():fH[k]=fH.get(k,0)+v*1.25
+        for k,v in levres(t,RE).items():fC[k]=fC.get(k,0)*(1 if 'Smile' in k else .9)+v*(.3 if 'Stretch' in k else .55)
         if t>20:fH['EyeWideLeft']=fH['EyeWideRight']=.1
         H.visage(**fH);C.visage(**fC)
     if gens:

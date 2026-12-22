@@ -54,8 +54,10 @@ class Photo:
 def photos(f,images):
     """lit les poses de vrais mouvements aux images voulues puis jette l'armature"""
     import time;a=charge_anim(f);W=a.matrix_world.copy();n=a.animation_data.action.frame_range[1];o=[]
+    P=lambda k:(bpy.context.scene.frame_set(int(k)),a.matrix_world@a.pose.bones['Bip01 Pelvis'].head)[1]
+    dv=P(n)-P(1);dv.z=0;print('cycle',n,tuple(dv))
     for i in images:
-        k=i%(n-1)+1;bpy.context.scene.frame_set(int(k),subframe=k%1);o.append(Photo(a.matrix_world.copy(),{b.name:b.matrix.copy() for b in a.pose.bones}))
+        k=i%(n-1)+1;bpy.context.scene.frame_set(int(k),subframe=k%1);o.append(Photo(a.matrix_world.copy(),{b.name:b.matrix.copy() for b in a.pose.bones}));o[-1].dec=dv*(i//(n-1))
     for x in [x for x in bpy.data.objects if x.name.startswith(('Bip01','Motion'))]:bpy.data.objects.remove(x)
     return o
 class Perso:
@@ -189,7 +191,7 @@ class Perso:
             else:
                 m=(SW.inverted()@desire[n]).to_matrix().to_4x4()
                 if b.parent is None:
-                    p=A.matrix_world@A.pose.bones[n].head;p=cap@Vector((p.x,p.y,0))+Vector((s.x,s.y,p.z+s.dz));m.translation=Wi@p
+                    p=A.matrix_world@A.pose.bones[n].head+A.dec;p=cap@Vector((p.x,p.y,0))+Vector((s.x,s.y,p.z+s.dz));m.translation=Wi@p
                 else:m.translation=base.translation
             M[n]=m;s.arm.pose.bones[n].matrix_basis=base.inverted()@m
             for c in b.children:rec(c,m)

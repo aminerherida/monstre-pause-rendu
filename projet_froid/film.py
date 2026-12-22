@@ -66,7 +66,7 @@ def tas(nom,x0,x1,y0,y1,z,haut,m,pas=.03,seed=0,plat=False):
     me=bpy.data.meshes.new(nom);me.from_pydata(V,[],F);me.materials.append(m);me.shade_smooth();return link(bpy.data.objects.new(nom,me))
 def salon(chaud=0):
     mur=surf('mur','painted_plaster_wall',.7,(.42,.52,.56));sol=surf('sol','herringbone_parquet',.6,(.8,.75,.7));ng=surf('neige','snow_02',.9,(1,1,1),.6,.010);b=ng.node_tree.nodes['Principled BSDF'];ng.node_tree.links.remove(b.inputs['Base Color'].links[0]);b.inputs['Base Color'].default_value=(.84,.89,.96,1);b.inputs['Subsurface Weight'].default_value=.25;b.inputs['Subsurface Scale'].default_value=.02
-    bl=uni('blanc',(.62,.64,.64),.45);neige(bl,.75);noir=uni('nuit',(.02,.05,.13),1,0,1.6)
+    bl=uni('blanc',(.62,.64,.64),.45);neige(bl,.75);noir=uni('nuit',(.09,.125,.19),1,0,1.1)
     boite(-3.2,3.2,-5,1.2,-.1,-.02,sol,0);boite(-3.2,.95,.95,1.1,-.1,2.8,mur,0);boite(2.15,3.2,.95,1.1,-.1,2.8,mur,0);boite(.95,2.15,.95,1.1,-.1,.95,mur,0);boite(.95,2.15,.95,1.1,2.3,2.8,mur,0)
     boite(-3.0,-2.9,-5,1.2,-.1,2.8,mur,0);boite(3.1,3.2,-5,1.2,-.1,2.8,mur,0);boite(-3.2,3.2,-5,1.2,2.8,2.9,uni('plafond',(.5,.53,.56),.9),0)
     boite(-3.2,3.2,.925,.95,-.02,.13,bl);boite(-3.2,3.2,.92,.955,2.7,2.8,bl)
