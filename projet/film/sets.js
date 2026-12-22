@@ -78,7 +78,7 @@ function car(col,own=''){const g=new THREE.Group();const body=box(g,3.6,0.75,1.6
  const gl=M(0x9fc3d8,own);for(const s of[-1,1])box(g,1.7,0.45,0.02,0x9fc3d8,-0.2,1.27,s*0.76,{m:gl,th:0.005});const ws=box(g,0.04,0.48,1.3,0x9fc3d8,0.82,1.26,0,{m:M(0xa8cde2,own,{tr:true,op:0.55}),th:0.006});ws.rotation.z=0.5;g.userData.ws=ws;
  for(const [x,z] of[[1.15,0.82],[-1.15,0.82],[1.15,-0.82],[-1.15,-0.82]]){const w=mesh(CYL(0.34,0.34,0.24,20),M(0x1e1e22,own),x,0.34,z,g,0.01);w.rotation.x=PI/2;mesh(CYL(0.16,0.16,0.26,14),M(0xbfc3c8,own),x,0.34,z,g,0)}
  for(const z of[-0.55,0.55]){mesh(SPH(0.13,12,8),B(0xfff2c8,own),1.8,0.72,z,g,0.006);}box(g,0.12,0.2,1.5,0xbfc3c8,1.83,0.4,0,{th:0.006,own});return g}
-for(const [x,c] of[[-18,0x8a5a4a],[-9,0x5a7a8a],[9,0x9a9a8a],[22,0x6a8a6a]]){const c_=car(c);c_.position.set(x,0,-2.5);RUE.add(c_)}
+for(const [x,c] of[[-18,0x8a5a4a],[-9,0x5a7a8a],[9,0x9a9a8a],[22,0x6a8a6a]]){const c_=car(c);c_.position.set(x,0,-2.85);RUE.add(c_)}
 G.car=car;
 // pigeons (figés possibles en l'air)
 G.pigeon=(own='')=>{const g=new THREE.Group();const b=mesh(SPH(0.12,14,10),M(0x8d95a6,own),0,0,0,g,0.006);b.scale.set(1.4,0.9,0.9);mesh(SPH(0.07,12,8),M(0x6a7186,own),0.15,0.09,0,g,0.005);mesh(new THREE.ConeGeometry(0.025,0.07,8),M(0xe0a040,own),0.23,0.08,0,g,0).rotation.z=-PI/2;
