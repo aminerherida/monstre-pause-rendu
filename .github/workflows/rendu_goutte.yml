@@ -32,15 +32,37 @@ jobs:
     needs: r
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
           path: all
           merge-multiple: true
       - run: |
-          for i in 1 2 3 4; do sudo timeout -k 5 100 bash -c "apt-get update -qq && apt-get install -y -qq ffmpeg" && break; sleep 5; sudo dpkg --configure -a; done; ffmpeg -version | head -1
-          ls all | wc -l
-          ffmpeg -y -framerate 24 -pattern_type glob -i 'all/img_*.jpg' -c:v libx264 -pix_fmt yuv420p -crf 15 -preset slow film_absurde.mp4
+          for i in 1 2 3 4; do sudo timeout -k 5 100 bash -c "apt-get update -qq && apt-get install -y -qq ffmpeg fonts-dejavu-extra" && break; sleep 5; sudo dpkg --configure -a; done; ffmpeg -version | head -1; fc-list | grep -c "SerifCondensed"
+          [ "$(ls all/*.jpg | wc -l)" = "${{ inputs.film }}" ]
+          ffmpeg -v error -y -framerate 24 -pattern_type glob -i 'all/img_*.jpg' -vf "ass=projet_goutte/film/st.ass" -c:v libx264 -pix_fmt yuv420p -crf 19 -preset medium film_absurde.mp4; ls -l film_absurde.mp4
+          ffmpeg -v error -y -i film_absurde.mp4 -vf "fps=1,scale=180:-1,tile=13x10" -frames:v 1 planche.jpg
       - uses: actions/upload-artifact@v4
         with:
           name: video_absurde
-          path: film_absurde.mp4
+          path: |
+            film_absurde.mp4
+            planche.jpg
+  p:
+    needs: r
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: all
+          merge-multiple: true
+      - run: |
+          for i in 1 2 3 4; do sudo timeout -k 5 100 bash -c "apt-get update -qq && apt-get install -y -qq ffmpeg fonts-dejavu-extra" && break; sleep 5; sudo dpkg --configure -a; done; ffmpeg -version | head -1; fc-list | grep -c "SerifCondensed"
+          [ "$(ls all/*.jpg | wc -l)" = "${{ inputs.film }}" ]
+          V="-framerate 24 -pattern_type glob -i all/img_*.jpg -vf hqdn3d=2:1.5:4:4,ass=projet_goutte/film/st.ass -c:v libx265 -pix_fmt yuv420p -preset medium -b:v 510k -tag:v hvc1"
+          set -f; ffmpeg -v error -y $V -x265-params pass=1:log-level=error -an -f null -; ffmpeg -v error -y $V -x265-params pass=2:log-level=error -an publi.mp4; ls -l publi.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: publi
+          path: publi.mp4
