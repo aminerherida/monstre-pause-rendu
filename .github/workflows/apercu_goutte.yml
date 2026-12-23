@@ -1,0 +1,33 @@
+name: apercu_goutte
+on:
+  workflow_dispatch:
+    inputs:
+      temps:
+        required: true
+      a:
+        default: '0'
+      b:
+        default: '129.7'
+jobs:
+  r:
+    runs-on: ubuntu-latest
+    strategy:
+      max-parallel: 12
+      fail-fast: false
+      matrix:
+        part: [0,1,2,3,4,5,6,7,8,9,10,11]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: |
+          cd outils/ville; export CHROME=$(which google-chrome); I=${{ matrix.part }}
+          T=$(echo "${{ inputs.temps }}" | tr ',' '\n' | awk "(NR-1)%12==$I" | paste -sd,)
+          V=$(awk "BEGIN{a=${{ inputs.a }};b=${{ inputs.b }};p=(b-a)/12;printf \"window.verif(%.3f,%.3f,0.1)\",a+p*$I,a+p*($I+1)}"); echo "$V" > /tmp/v.js; mkdir -p ../../out
+          for e in 1 2 3; do node rendre.mjs --page absurde.html --param "x=1" --projet ../../projet_goutte --l 360 --h 640 --t "$T" --sortie ../../out --jpeg 90 | grep -E "EXC|ERR|rreur|MOY" && ls ../../out/*.jpg && break; done
+          for e in 1 2 3; do node rendre.mjs --page absurde.html --param "x=1" --projet ../../projet_goutte --l 64 --h 112 --eval /tmp/v.js --json ../../out/v_$I.json --sortie ../../out | grep -E "EXC|ERR|rreur"; [ -s ../../out/v_$I.json ] && break; done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: a${{ matrix.part }}
+          path: out

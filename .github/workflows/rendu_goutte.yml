@@ -23,7 +23,7 @@ jobs:
         run: |
           cd outils/ville
           N=${{ inputs.film }}; P=17; A=$(( ${{ matrix.part }} * (N/P+1) )); B=$(( A + N/P + 1 )); if [ $B -gt $N ]; then B=$N; fi
-          CHROME=$(which google-chrome) node rendre.mjs --page absurde.html --param "x=1" --projet ../../projet_goutte --l 720 --h 1280 --fps 24 --de $A --a $B --sortie ../../out --jpeg 93
+          export CHROME=$(which google-chrome); for e in 1 2 3; do node rendre.mjs --page absurde.html --param "x=1" --projet ../../projet_goutte --l 720 --h 1280 --fps 24 --de $A --a $B --sortie ../../out --jpeg 93; [ "$(ls ../../out/*.jpg 2>/dev/null | wc -l)" = "$((B-A))" ] && break; done; [ "$(ls ../../out/*.jpg | wc -l)" = "$((B-A))" ]
       - uses: actions/upload-artifact@v4
         with:
           name: p${{ matrix.part }}

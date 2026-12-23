@@ -28,7 +28,7 @@ function visage(F,p,o){const k=JSON.stringify(p);if(F.k===k)return;F.k=k;const g
  F.t.needsUpdate=true}
 let NID=1;export const TOUS=[];
 export function perso(o){const g=G(),D={id:NID++,u:{value:0}},c={g,o,D,bras:{},coude:{},main:{},jambe:{},ph:o.ph??NID*1.37};const dk={dis:D};
- const mk=o.mains||(o.skin||0xf0cdb4),kid=o.kid,h=o.h||1,Rr=(kid?.305:.32)*(o.tete||1),jl=(kid?.24:.34)*h,tl=(kid?.46:.62)*h,sk=o.skin||0xf0cdb4,hem=(kid?.25:.29)*(o.gros||1),ep=(kid?.155:.19)*(o.gros||1);c.Rr=Rr;c.jl=jl;c.tl=tl;
+ const mk=o.mains||(o.skin||0xf0cdb4),kid=o.kid,h=o.h||1,Rr=(kid?.305:.32)*(o.tete||1),jl=o.jl||(kid?.24:.34)*h,tl=(kid?.46:.62)*h,sk=o.skin||0xf0cdb4,hem=(kid?.25:.29)*(o.gros||1),ep=(kid?.155:.19)*(o.gros||1);c.Rr=Rr;c.jl=jl;c.tl=tl;
  const AA=(gg,col,x,y,z,p,th=.012,r=null,oo={})=>A(gg,col,x,y,z,p,th,r,{...dk,...oo});c.AA=AA;
  for(const a of[-1,1]){const j=G(a*hem*.42,jl,0,g);AA(cyl(.062,.058,jl+.06,14),o.pant||0x3a3036,0,-jl/2+.05,0,j);AA(ell(.085,.062,.13,18),o.shoe||0x2a1d1c,0,-jl+.055,.045,j,.012);c.jambe[a]=j}
  c.corps=G(0,jl,0,g);const T=o.top||0x7583a6;
@@ -41,7 +41,7 @@ export function perso(o){const g=G(),D={id:NID++,u:{value:0}},c={g,o,D,bras:{},c
  if(o.echarpe){AA(new THREE.TorusGeometry(ep*.66,.05,10,24),o.echarpe,0,tl*.95,0,c.corps,.011,[PI/2,0,0]);AA(rb(.09,.26,.035,.02),o.echarpe,.07,tl*.74,zf(tl*.72)+.02,c.corps,.010,[-.1,0,.08])}
  if(o.veste){for(const a of[-1,1])AA(rb(.075,tl*.42,.018,.01),o.veste,a*.07,tl*.7,zf(tl*.6)-.012,c.corps,.006,[-.22,0,a*-.28]);AA(rb(.05,tl*.36,.014,.01),o.cravate||0x8c2f35,0,tl*.70,zf(tl*.62)-.012,c.corps,.005,[-.2,0,0])}
  if(o.bretelles)for(const a of[-1,1])AA(rb(.034,tl*.72,.014,.006),o.bretelles,a*.09,tl*.52,zf(tl*.5)+.0,c.corps,.004,[-.12,0,0]);
- const lb=(kid?.215:.30)*h,rbr=kid?.052:.06;c.lb=lb;
+ const lb=(kid?.215:.30)*h*(o.lb||1),rbr=kid?.052:.06;c.lb=lb;
  for(const a of[-1,1]){const b=G(a*ep*.98,tl*.83,0,c.corps);AA(cap(rbr,lb,14),o.manche??T,0,-lb/2,0,b,.012);const e=G(0,-lb,0,b);AA(cap(rbr*.95,lb*.85,14),o.manche??T,0,-lb*.42,0,e,.012);const m=G(0,-lb*.98,0,e);
   AA(ell(.052,.05,.038,16),mk,0,-.022,0,m,.010);for(let i=0;i<4;i++)AA(cap(.0145,.032,8),mk,-.032+i*.0215,-.074+Math.abs(i-1.5)*.004,.004,m,.007);AA(cap(.0155,.026,8),mk,-a*.052,-.03,.012,m,.007,[0,0,-a*.75]);c.bras[a]=b;c.coude[a]=e;c.main[a]=m;c.dgt=c.dgt||{};c.dgt[a]=m.children.slice(1,5)}
  // tête
@@ -66,13 +66,14 @@ export function perso(o){const g=G(),D={id:NID++,u:{value:0}},c={g,o,D,bras:{},c
  const r=graine(NID*991+7);c.gt=[];const gm=new THREE.MeshBasicMaterial({color:0xdfeaf6});for(let i=0;i<34;i++){const q=.7+r()*.6,m=new THREE.Mesh(ell(.0095*q,.0165*q,.0085*q,8),gm);m.userData={az:r()*PI*2,ph:r(),v:.22+r()*.4,q};m.visible=false;(i<24?tg:c.corps).add(m);c.gt.push(m)}
  c.mouille=0;g.visible=false;TOUS.push(c);return c}
 // pose de base, puis réglages
-export function pose(c,x,z,ry=0,em='neutre',y=0){c.g.visible=true;c.g.position.set(x,y,z);c.g.rotation.set(0,ry,0);c.corps.rotation.set(0,0,0);c.corps.position.set(0,c.jl,0);c.cou.rotation.set(0,0,0);for(const a of[-1,1]){c.bras[a].rotation.set(0,0,a*.14);c.coude[a].rotation.set(-.12,0,0);c.main[a].rotation.set(0,0,0);c.main[a].scale.setScalar(1);index(c,a,0);c.jambe[a].rotation.set(0,0,0)}c.em={...EM[em]};c.mouille=0;c.D.u.value=0;c.parle=0;c.clin=1;return c}
+export function pose(c,x,z,ry=0,em='neutre',y=0){c.g.visible=true;c.g.position.set(x,y,z);c.g.rotation.set(0,ry,0);c.corps.rotation.set(0,0,0);c.corps.position.set(0,c.jl,0);c.cou.rotation.set(0,0,0);for(const a of[-1,1]){c.bras[a].rotation.set(0,0,a*.14);c.coude[a].rotation.set(-.12,0,0);c.main[a].rotation.set(0,0,0);c.main[a].scale.setScalar(1);index(c,a,0);c.jambe[a].rotation.set(0,0,0)}c.em={...EM[em]};c.mouille=0;c.D.u.value=0;c.parle=0;c.clin=1;c.assis=0;return c}
 export function index(c,a,on){c.dgt[a].forEach((f,i)=>{const id=a>0?0:3;f.scale.set(1,on?(i===id?1.35:.45):1,1);f.position.y=-.074+Math.abs(i-1.5)*.004+(on?(i===id?-.012:.03):0);f.position.z=on&&i!==id?.022:.004})}
+export function assis(c,x,z,ry,em='neutre',siege=.26){pose(c,x,z,ry,em,siege+.045-c.jl);c.assis=1;for(const a of[-1,1])c.jambe[a].rotation.x=-1.45;return c}
 export const bras=(c,a,x,z=.14,coude=-.12,y=0)=>{c.bras[a].rotation.set(x,y*a,z*a);c.coude[a].rotation.set(coude,0,0)};
 // cinématique inverse : pose la main du côté a sur un point du monde
 const V=()=>new THREE.Vector3();
 export function vise(c,a,x,y,z,plie=1){c.g.updateMatrixWorld(true);const p=c.corps.worldToLocal(V().set(x,y,z)).sub(c.bras[a].position);const l1=c.lb,l2=c.lb*.98+.03,d=cl(p.length(),.05,(l1+l2)*.995),dir=p.clone().normalize();const A1=Math.acos(cl((l1*l1+d*d-l2*l2)/(2*l1*d),-1,1)),pole=V().set(a*.55*plie,-1,-.35).projectOnPlane(dir).normalize();const u=dir.clone().multiplyScalar(Math.cos(A1)).addScaledVector(pole,Math.sin(A1));
  const e=u.clone().multiplyScalar(l1),w=dir.clone().multiplyScalar(d).sub(e).normalize();const dn=V().set(0,-1,0),q=new THREE.Quaternion().setFromUnitVectors(dn,u);c.bras[a].quaternion.copy(q);const wl=w.clone().applyQuaternion(q.clone().invert());c.coude[a].quaternion.setFromUnitVectors(dn,wl)}
 export function marche(c,t,v=1,amp=.55){const w=t*v*PI*2;for(const a of[-1,1]){c.jambe[a].rotation.x=Math.sin(w+(a>0?PI:0))*amp;c.bras[a].rotation.x=Math.sin(w+(a>0?0:PI))*amp*.7}c.corps.position.y=c.jl+Math.abs(Math.cos(w))*.022;c.corps.rotation.z=Math.sin(w)*.025}
-export function vit(c,t){const p=c.ph;c.corps.scale.set(1,1+Math.sin(t*2.1+p)*.006,1);c.cou.rotation.z+=Math.sin(t*1.1+p)*.014;c.cou.rotation.x+=Math.sin(t*1.7+p)*.01;const e={...c.em};if(c.clin&&!e.happy){const b=(t*.31+p*.173)%1;if(b<.036)e.eye=.05}if(c.parle)e.open=.25+.75*Math.abs(Math.sin(t*13+p)*Math.sin(t*5.3+p));for(const k of['open','lx','ly','tear','wet','eye','brow','bang'])if(e[k]!=null)e[k]=Math.round(e[k]*40)/40;visage(c.F,e,c.o);
+export function vit(c,t){const p=c.ph;c.corps.scale.set(1,1+Math.sin(t*2.1+p)*.006,1);c.cou.rotation.z+=Math.sin(t*1.1+p)*.014;c.cou.rotation.x+=Math.sin(t*1.7+p)*.01;const e={...c.em};if(c.clin&&!e.happy){const b=(t*.31+p*.173)%1;if(b<.036)e.eye=.05}if(c.parle)e.open=.25+.75*Math.abs(Math.sin(t*13+p)*Math.sin(t*5.3+p));for(const k of['open','lx','ly','tear','wet','eye','brow','bang'])if(e[k]!=null)e[k]=Math.round(e[k]*40)/40;if(!window.VERIF)visage(c.F,e,c.o);
  const R1=c.Rr;c.gt.forEach((m,i)=>{m.visible=c.mouille>0&&i%10<c.mouille*10;if(!m.visible)return;const u=m.userData,k=(u.ph+t*u.v*.32)%1;if(i<24){const th=.5+k*2.1,az=u.az+.05*Math.sin(t*2+i);const rr=R1*(th<1.25?1.075:1.012);m.position.set(Math.cos(az)*Math.sin(th)*rr*1.07,Math.cos(th)*rr,Math.sin(az)*Math.sin(th)*rr*.98);m.scale.setScalar(sm(0,.1,k)*(1-sm(.93,1,k)))}else{const y=c.tl*(.8-k*.75),az=PI/2+(u.az-PI)*.32,rr=c.zf(y)/.84+.004;m.position.set(Math.cos(az)*rr,y,Math.sin(az)*rr*.84);m.scale.setScalar(sm(0,.1,k)*(1-sm(.93,1,k)))}})}

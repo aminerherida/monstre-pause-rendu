@@ -34,8 +34,10 @@ export function A(g,c,x=0,y=0,z=0,par=S,th=.010,rot=null,o={}){const m=new THREE
  if(th>0){const h=new THREE.Mesh(soude(g),encre(th,o.dis));h.userData.encre=th;m.add(h)}return m}
 export const bx=(w,h,d,c,x,y,z,par=S,th=.010,rot=null,o={})=>A(new THREE.BoxGeometry(w,h,d),c,x,y,z,par,th,rot,o);
 export const G=(x=0,y=0,z=0,par=S,ry=0)=>{const g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=ry;par.add(g);return g};
+export const MURS=[];
 // fusion du décor fixe : un seul objet couleurs + un seul objet contours (rapide)
-export function fige(g){g.updateMatrixWorld(true);const inv=g.matrixWorld.clone().invert(),P=[[],[]],N=[[],[]],C=[],del=[];const v=new THREE.Vector3(),nm=new THREE.Matrix3(),mm=new THREE.Matrix4();
+export function fige(g){g.updateMatrixWorld(true);const inv=g.matrixWorld.clone().invert(),P=[[],[]],N=[[],[]],C=[],del=[];g.traverse(o=>{if(!o.isMesh||o.userData.encre||o.userData.libre||o.isSprite)return;o.geometry.computeBoundingBox();const q=o.geometry.boundingBox,s=q.getSize(new THREE.Vector3());if(s.x*s.y*s.z<1e-5||Math.min(s.x,s.y,s.z)<.004)return;MURS.push({l:g.parent,i:o.matrixWorld.clone().invert(),b:q.clone(),c:o.material.color?.getHexString?.()})});
+ const v=new THREE.Vector3(),nm=new THREE.Matrix3(),mm=new THREE.Matrix4();
  g.traverse(o=>{if(!o.isMesh||o.userData.libre)return;const e=o.userData.encre,m=o.material;if(!e&&(!m.isMeshLambertMaterial||m.map||m.transparent||m.emissive.getHex()))return;const gg=o.geometry.index?o.geometry.toNonIndexed():o.geometry,p=gg.attributes.position,n=gg.attributes.normal;mm.multiplyMatrices(inv,o.matrixWorld);nm.getNormalMatrix(mm);const k=e?1:0;
   for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);if(e){v.x+=n.getX(i)*e;v.y+=n.getY(i)*e;v.z+=n.getZ(i)*e}v.applyMatrix4(mm);P[k].push(v.x,v.y,v.z);v.fromBufferAttribute(n,i).applyMatrix3(nm).normalize();N[k].push(v.x,v.y,v.z);if(!e)C.push(m.color.r,m.color.g,m.color.b)}del.push(o)});
  for(const o of del){const p=o.parent;for(const c of [...o.children])if(!del.includes(c)){o.updateMatrix();c.applyMatrix4(o.matrix);p.add(c)}p.remove(o)}
