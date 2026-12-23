@@ -1,0 +1,46 @@
+name: rendu_goutte
+on:
+  workflow_dispatch:
+    inputs:
+      film:
+        required: true
+      machines:
+        default: '17'
+jobs:
+  r:
+    runs-on: ubuntu-latest
+    strategy:
+      max-parallel: ${{ fromJSON(inputs.machines) }}
+      fail-fast: false
+      matrix:
+        part: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Rendu
+        run: |
+          cd outils/ville
+          N=${{ inputs.film }}; P=17; A=$(( ${{ matrix.part }} * (N/P+1) )); B=$(( A + N/P + 1 )); if [ $B -gt $N ]; then B=$N; fi
+          CHROME=$(which google-chrome) node rendre.mjs --page absurde.html --param "x=1" --projet ../../projet_goutte --l 720 --h 1280 --fps 24 --de $A --a $B --sortie ../../out --jpeg 93
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p${{ matrix.part }}
+          path: out/*.jpg
+  m:
+    needs: r
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: all
+          merge-multiple: true
+      - run: |
+          for i in 1 2 3 4; do sudo timeout -k 5 100 bash -c "apt-get update -qq && apt-get install -y -qq ffmpeg" && break; sleep 5; sudo dpkg --configure -a; done; ffmpeg -version | head -1
+          ls all | wc -l
+          ffmpeg -y -framerate 24 -pattern_type glob -i 'all/img_*.jpg' -c:v libx264 -pix_fmt yuv420p -crf 15 -preset slow film_absurde.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: video_absurde
+          path: film_absurde.mp4
