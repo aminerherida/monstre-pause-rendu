@@ -1,0 +1,2 @@
+// version longue : anciens plans + deux passages neufs, chacun garde son propre temps
+export const monte=(A,B,c)=>{const SH=[];let off=0;for(const [q,a,z] of[['A',0,c.c1],['B',0,c.m],['A',c.c1,c.c2],['B',c.m,c.e],['A',c.c2,c.fin]]){const L=(q==='A'?A:B).map(([t,f])=>[Math.abs(t-a)<0.27?a:t,f,t]).filter(([t])=>t>=a-1e-6&&t<z-0.08);const o=off-a;L.forEach(([t,f],i)=>{const t1=i+1<L.length?L[i+1][0]:z;if(i===0&&t>a+1e-6)t=a;SH.push([t+o,(k,T)=>f(Math.min(1,Math.max(0,(T-o-t)/(t1-t))),T-o,t,t1)])});off+=z-a}return[SH,off]};
