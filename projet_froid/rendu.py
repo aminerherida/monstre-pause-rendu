@@ -74,6 +74,7 @@ for f in F:
         H.visage(**fH);C.visage(**fC)
     if gens:
         for pe,te,lo in tel:
+            te.hide_render=plan==6
             ha=pe.M['Bip01 R Hand'].translation;ey=eH if pe is H else eC;ha=ha+(ey-ha).normalized()*.055+Vector((0,-.05,.01));te.matrix_world=Matrix.Translation(ha)@(ey-ha).to_track_quat('Z','Y').to_matrix().to_4x4();lo.location=ha+(ey-ha).normalized()*.06
         if plan==2:
             ha=H.M['Bip01 R Finger2'].translation;bag.location=ha+Vector((0,0,.0));bag.rotation_euler=(.10*math.sin(t*6.2),.16*math.sin(t*6.2-.7),.2)
