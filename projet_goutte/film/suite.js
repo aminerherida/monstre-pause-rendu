@@ -33,11 +33,11 @@ const LN=o=>{lieu('chez');CHEZ.fond.visible=true;lum({...NUIT,hem:2.6,cible:[HX,
 const LR=o=>{lieu('riv');lum({hem:2.2,hc:0xc4d4e4,hs:0x5a6a5a,cle:1.7,cc:0xf0f0ea,dir:[2,4,3],cible:[RX,0,-.5],fog:[0x8fa4b8,7,26],sat:.95,vig:.5,bl:.25,exp:.98,...o})};
 const LE=o=>{lieu('riv');lum({hem:1.9,hc:0x8fd6ea,hs:0x1c4a5e,cle:1.5,cc:0xb4ecf6,dir:[.6,5,1.5],cible:[RX+.6,-2,-.5],fog:[0x1e5f7c,1.6,8.5],sat:1.0,vig:.75,bl:.35,exp:.95,teinte:[.80,.98,1.08],...o});RIV.ray.forEach((m,i)=>m.material.opacity=.14+.08*Math.sin(i*2+o.t*1.4))};
 const PD=(t,n=1)=>pluie(t,{x:HX,z:-4.7,w:6.5,d:4.4,n,sauf:(x,z)=>z>-2.55});
-const PF=t=>pluie(t,{x:HX,z:-2.62,w:1.75,d:.42,h:2.5,n:1});  // la pluie du père, devant la seule fenêtre
+const PF=(t,n=1)=>pluie(t,{x:HX,z:-2.62,w:1.75,d:.42,h:2.5,n});  // la pluie du père, devant la seule fenêtre
 // ---------- la famille ----------
 const mur=(e='doux')=>{sacha.em={...EM[e]};sacha.mouille=.55};
 const SA=(x,z,ry,e='doux')=>{pose(sacha,HX+x,z,ry,e);sacha.mouille=.55;return sacha};
-const NI=(e='triste')=>{assis(nino,HX+.62,-.12,0,e);for(const q of[-1,1])vise(nino,q,HX+.62+q*.13,.68,.30);return nino};
+const NI=(e='triste')=>{assis(nino,HX+.62,-.12,0,e);for(const q of[-1,1])vise(nino,q,HX+.62+q*.14,.69,.29,-1);return nino};
 const ME=(e='doux')=>{pose(mere,HX-1.35,-.28,.05,e);return mere};
 const poele=(t,saut,h=.70)=>{POE.visible=true;POE.position.set(HX-1.37,h,.50);CRE.position.y=.02+saut*.62;CRE.rotation.x=saut>0?saut*PI*1.0:0;vise(mere,1,HX-1.33,h+.055,.19);};
 const PT=(x,z,ry,e)=>{pose(pere,HX+x,z,ry,e);pere.mouille=.0;return pere};
@@ -47,7 +47,7 @@ return {T:[21.3,24.65,26.55,29.1,31.6,34.7,37.15,39.45,42.55,45.95,47.97,50.6,52
 // le boucher cloue sa porte
 (t,u,k)=>{lieu('bouch');LB({});C([BX+.35,1.35,3.5,BX+.14,1.12,-.6],[BX+.30,1.35,2.9,BX+.16,1.16,-.6],u,42);const f=(k*1.75)%1,fr=f<.55?sm(0,.55,f):1-sm(.55,.68,f);BOU.pl.forEach((p,i)=>p.visible=k>.05+i*.55||i<2);pose(boucher,BX+.72,-.50,-1.18,'peur');boucher.em={...EM.peur,mouth:'vague',lx:-.4+.9*sm(1.3,1.7,k)};boucher.clin=0;tete(boucher,.45*sm(1.3,1.7,k),.02);boucher.corps.rotation.x=.06;vise(boucher,-1,BX+lerp(.16,.34,fr),lerp(1.02,1.24,fr),lerp(-.80,-.62,fr),1.6);vise(boucher,1,BX+.20,.84,-.42,1.0);pluie(t,null)},
 // sa femme frappe
-(t,u,k)=>{lieu('rue');lum({...NUIT,cible:[-2.4,0,-1.6],dir:[3,5,-1],pts:[[-2.2,2.0,-2.3,3.2,0xffb868,4],[-1.2,2.4,-2.6,4]],exp:1.1});C([.15,1.48,-3.1,-2.62,1.18,-1.58],[-.25,1.45,-2.95,-2.66,1.2,-1.58],u,38);pose(bfem,-2.58,-1.52,-PI/2-.30,'triste',.15);bfem.mouille=1;bfem.em={...EM.triste,wet:1,tear:.45};tete(bfem,-.30,.06);const f=(k*2.6)%1,fr=f<.5?sm(0,.5,f):1-sm(.5,.62,f);vise(bfem,1,-3.05+.15*fr,1.06+.05*fr,-1.40,1.6);vise(bfem,-1,-3.03,.92,-1.82,1.2);pluie(t,{x:-1.0,z:-2.2,w:4.4,d:4.4,n:1,rue:1,sauf:(x,z,y)=>x<-3.0,impacts:[[-2.58,1.72,-1.52,.34]]})},
+(t,u,k)=>{lieu('rue');lum({...NUIT,cible:[-2.4,0,-1.6],dir:[3,5,-1],pts:[[-2.2,1.9,-3.0,3.4,0xffc890,4],[-1.2,2.4,-2.6,4]],exp:1.1});C([-1.75,1.45,-4.0,-2.66,1.18,-1.58],[-1.95,1.43,-3.6,-2.70,1.2,-1.58],u,40);pose(bfem,-2.58,-1.52,-PI/2-.30,'triste',.15);bfem.mouille=1;bfem.em={...EM.triste,wet:1,tear:.45};tete(bfem,-.62,.04);const f=(k*2.6)%1,fr=f<.5?sm(0,.5,f):1-sm(.5,.62,f);vise(bfem,1,-3.05+.15*fr,1.06+.05*fr,-1.40,1.6);vise(bfem,-1,-3.03,.92,-1.82,1.2);pluie(t,{x:-1.0,z:-2.2,w:4.4,d:4.4,n:1,rue:1,sauf:(x,z,y)=>x<-3.0,impacts:[[-2.58,1.72,-1.52,.34]]})},
 // toute la rue a compris
 (t,u,k)=>{lieu('rue');lum({...NUIT,cible:[0,0,-1.6],dir:[-3,5,2.4],pts:[[-1.6,2.0,-1.4,3.4,0xffc890,5],[2.25,2.8,-5.8,6]],exp:1.1});C([-2.45,1.42,-1.45,.6,1.20,-1.50],[-2.0,1.40,-1.45,.6,1.22,-1.50],u,48);const L=[[voisin,.20,-1.42,1],[veuve,1.0,-2.20,2],[maman,1.05,-.70,0]];for(const [c,x,z,i] of L){pose(c,x,z,-PI/2+(i-1)*.18,'inquiet');c.em={...EM.inquiet,mouth:'plat',lx:lerp(0,(1-i)*.45,sm(1.1,1.5,k))};c.clin=0;const p=PARA[i];p.visible=true;p.position.set(x-.05,2.0,z+.44);p.rotation.set(-.10,0,.0);vise(c,1,x-.06,1.05,z+.52,1.4);tete(c,(1-i)*.2*sm(1.1,1.5,k),.02)}pluie(t,{x:-.2,z:-1.5,w:5,d:5,n:1,rue:1,sauf:(x,z,y)=>y<2.0&&L.some(q=>Math.hypot(x-q[1],z-q[2]-.42)<.56),impacts:L.map(q=>[q[1]-.05,2.07,q[2]+.44,.5,.5])})},
 // moi, c'est Sacha
@@ -63,7 +63,7 @@ return {T:[21.3,24.65,26.55,29.1,31.6,34.7,37.15,39.45,42.55,45.95,47.97,50.6,52
 // Nino reste assis, toujours
 (t,u,k)=>{LC({pts:[[HX-.1,1.9,.6,2.0,0xffd9a0,5],[HX,1.5,-1.6,1.8,0x9db8ff,3]]});C([HX+.62,1.25,3.6,HX+.60,.95,-.1],[HX+.62,1.18,2.35,HX+.62,1.04,-.1],u,38);NI();nino.em={...EM.triste,ly:.55*(1-sm(2.2,2.8,k)),wet:.4};tete(nino,0,.10*(1-sm(2.2,2.8,k)));PT(1.45,-1.0,-.6,'inquiet');tete(pere,-.2);PD(t)},
 // il me regarde
-(t,u,k)=>{LC({});C([HX-.72,1.34,1.55,HX+.40,1.02,-.1],[HX-.60,1.32,1.40,HX+.46,1.06,-.1],u,40);NI();nino.g.rotation.y=-.35;nino.em={...EM.triste,lx:-.35,wet:.7,bang:1};tete(nino,-.30,0);for(const q of[-1,1])vise(nino,q,HX+.55+q*.12,.68,.30);PD(t)},
+(t,u,k)=>{LC({});C([HX-.72,1.34,1.55,HX+.40,1.02,-.1],[HX-.60,1.32,1.40,HX+.46,1.06,-.1],u,40);NI();nino.g.rotation.y=-.35;nino.em={...EM.triste,lx:-.35,wet:.7,bang:1};tete(nino,-.30,0);for(const q of[-1,1])vise(nino,q,HX+.55+q*.14,.69,.29,-1);PD(t)},
 // dès que la pluie se calme
 (t,u,k)=>{const n=lerp(1,.12,sm(.2,1.9,k));LC({fog:[0x44536e,12,40]});C([HX-.25,1.42,1.75,HX+.26,1.34,-1.6],[HX-.20,1.45,1.25,HX+.24,1.36,-1.6],u,42);pose(pere,HX+.55,-1.36,lerp(-1.98,-1.0,sm(1.5,2.1,k)),'inquiet');pere.em={...EM.peur,ly:-.4};pere.clin=0;tete(pere,.15,-.06);if(k<1.6)vise(pere,1,HX+.24,1.02,-1.72,1.2);else bras(pere,1,-.3,.2,-.6);bras(pere,-1,.05,.16,-.3);pluie(t,{x:HX,z:-4.7,w:6.5,d:4.4,n,sauf:(x,z)=>z>-2.55})},
 // il monte sur le toit avec le tuyau
@@ -73,7 +73,7 @@ return {T:[21.3,24.65,26.55,29.1,31.6,34.7,37.15,39.45,42.55,45.95,47.97,50.6,52
 // la honte
 (t,u,k)=>{LC({});C([HX-.15,1.32,1.9,HX-.10,1.16,-.5],[HX-.15,1.30,1.65,HX-.10,1.16,-.5],u,38);SA(-.10,-.55,.1,'blase');const h=sm(.05,.3,k);sacha.em={brow:.2,bang:.6,mouth:'biais',eye:.05,blush:1.4};sacha.clin=0;tete(sacha,-.12*h+.1*Math.sin(k*9)*h,.16*h);vise(sacha,1,HX+.055,lerp(.7,1.27,h),-.05,1.5);bras(sacha,-1,.05,.16,-.2);pluie(t,{x:HX,z:-2.75,w:2.2,d:.6,h:2.6,n:1})},
 // les voisins ne rigolent pas
-(t,u,k)=>{LN({cible:[HX,0,-5.6],dir:[1.2,4,3.2],pts:[[HX,1.7,-3.6,3.4,0xffc890,5]]});C([HX+.05,1.40,-2.95,HX+.0,1.08,-5.8],[HX+.02,1.38,-3.25,HX+.0,1.12,-5.8],u,48);const L=voisins('triste',1);for(const [c,x] of L){c.em={...EM.triste,ly:-.6,wet:.5*sm(1,2,k),mouth:c===fille?'moue':'plat'};c.clin=0}{const v=voisin.g.position;vise(voisin,1,v.x+.07,.78,v.z+.28,1.4);vise(voisin,-1,v.x-.07,.80,v.z+.28,1.4)}pluie(t,null)},
+(t,u,k)=>{LN({cible:[HX,0,-5.6],dir:[1.2,4,3.2],pts:[[HX,1.7,-3.6,3.4,0xffc890,5]]});C([HX+.05,1.40,-2.95,HX+.0,1.08,-5.8],[HX+.03,1.38,-3.08,HX+.0,1.10,-5.8],u,52);const L=voisins('triste',1);for(const [c,x] of L){c.em={...EM.triste,ly:-.6,wet:.5*sm(1,2,k),mouth:c===fille?'moue':'plat'};c.clin=0}{const v=voisin.g.position;vise(voisin,1,v.x+.07,.78,v.z+.28,1.4);vise(voisin,-1,v.x-.07,.80,v.z+.28,1.4)}pluie(t,null)},
 // une assiette tombe
 (t,u,k)=>{LC({});C([HX+.10,1.38,3.75,HX+.12,1.08,-.2],[HX+.12,1.36,3.5,HX+.14,1.08,-.2],u,42);SA(-.42,-.40,.55,'surpris');const f=k-1.02;for(const q of[-1,1])vise(sacha,q,HX-.17+q*.10,1.02,.05-q*.08,1.2);sacha.em=f>0?{...EM.surpris,ly:.3,lx:.5}:{...EM.doux,ly:.3};NI();nino.em=f>.1?{...EM.surpris,lx:-.6}:{...EM.triste,ly:.5};tete(nino,-.35*sm(.9,1.2,k),.08);ASS.visible=true;const a=cl(f,0,.95);ASS.position.set(HX-.15+(f>0?a*.46:0),1.055+(f>0?1.25*a-1.55*a*a:0),.06+(f>0?a*.08:0));ASS.rotation.set(f>0?a*2.2:0,0,f>0?-a*3.2:0);PD(t)},
 // Nino se lève d'un coup
@@ -91,7 +91,7 @@ return {T:[21.3,24.65,26.55,29.1,31.6,34.7,37.15,39.45,42.55,45.95,47.97,50.6,52
 // me souvenir d'un jour de soleil
 (t,u,k)=>{LC({pts:[[HX-.4,1.7,.8,2.0,0xffd9a0,5],[HX,1.5,-1.4,2.4,0x9db8ff,3]]});C([HX-.35,1.30,1.95,HX-.36,1.18,-.7],[HX-.38,1.28,1.45,HX-.38,1.20,-.7],u,38);SA(-.38,-.70,.18,'inquiet');sacha.em={...EM.inquiet,lx:-.6*Math.cos(k*1.6),ly:-.4,wet:.6*sm(1,2,k)};tete(sacha,-.12,-.04);bras(sacha,1,.05,.14,-.15);bras(sacha,-1,.05,.14,-.15);PD(t)},
 // les photos : au soleil, il manque toujours quelqu'un
-(t,u,k)=>{LC({pts:[[HX-1.5,1.7,-.9,1.7,0xffe0b0,4]]});const e=sm(.0,1.9,k),x=lerp(-2.08,-1.32,e);cam.position.set(HX+x+.02,1.27,-.72);cam.fov=42;cam.updateProjectionMatrix();cam.lookAt(HX+x,1.255,-1.9);pluie(t,null)},
+(t,u,k)=>{LC({pts:[[HX-1.5,1.7,-.9,1.7,0xffe0b0,4]]});const e=sm(.35,2.0,k),x=lerp(-2.08,-1.32,e);cam.position.set(HX+x+.02,1.27,-.72);cam.fov=42;cam.updateProjectionMatrix();cam.lookAt(HX+x,1.255,-1.9);pluie(t,null)},
 // la rivière
 (t,u,k)=>{LR({});C([RX+3.4,1.75,4.2,RX-.05,.55,-.6],[RX+2.9,1.6,3.6,RX+.0,.5,-.6],u,44);RIV.on.offset.set(t*.05,0);pose(nino11,RX+.95,-.35,.6,'peur',-.62+.05*Math.sin(t*5));nino11.em={...EM.peur,mouth:'ouvert',open:.8};nino11.clin=0;for(const q of[-1,1]){nino11.bras[q].rotation.set(-.2,0,q*(1.95+.35*Math.sin(t*13+q)))}pose(sacha,RX-1.35+k*.35,-.4,PI/2,'peur',.50);sacha.mouille=0;marche(sacha,t,2,.7);sacha.em={...EM.surpris,mouth:'ouvert'};ecl(t%.5,0,RX+.95,-.35,.45);pluie(t,null)},
 // Nino qui coulait
@@ -121,17 +121,17 @@ return {T:[21.3,24.65,26.55,29.1,31.6,34.7,37.15,39.45,42.55,45.95,47.97,50.6,52
 // dans toute la rue, il faisait soleil
 (t,u,k)=>{LJ({cible:[HX,0,-6]});CHEZ.hal.visible=false;C([HX-.7,1.55,-2.95,HX+.55,1.35,-7],[HX-.6,2.3,-2.95,HX+.75,3.0,-7],sm(.25,1,u),54);pose(fille,HX+.12,-5.3,.1+Math.sin(k*2)*.4,'joie');fille.g.position.y=.12*Math.abs(Math.sin(k*4.4));bras(fille,1,-.3,1.5,-.3);bras(fille,-1,-.3,1.5,-.3);pose(maman,HX+.95,-5.9,-.45,'doux');pose(voisin,HX-.35,-6.9,.15,'doux');pluie(t,null)},
 // il ne pleuvait plus que sur une seule fenêtre : la nôtre
-(t,u,k)=>{LJ({});CHEZ.hal.visible=false;CHEZ.arc.visible=true;C([HX-.7,2.0,-8.3,HX+.05,2.35,-2.2],[HX-.35,1.55,-5.2,HX-.10,1.55,-2.2],sm(.1,.95,u),50);TOIT('emu',t,k);tete(pere,0,.14);jet(t);SA(-.42,-1.50,PI,'surpris');sacha.em={...EM.surpris,mouth:'plat',wet:.6};PF(t)},
+(t,u,k)=>{LJ({});CHEZ.hal.visible=false;CHEZ.arc.visible=true;C([HX-.7,2.0,-8.3,HX+.05,2.35,-2.2],[HX-.35,1.55,-5.2,HX-.10,1.55,-2.2],sm(.1,.95,u),50);TOIT('emu',t,k);tete(pere,0,.14);jet(t);SA(-.42,-1.50,PI,'surpris');sacha.em={...EM.surpris,mouth:'plat',wet:.6};PF(t,lerp(1,.5,u))},
 // mon père était sur le toit depuis trois heures
 (t,u,k)=>{LJ({});CHEZ.hal.visible=false;C([HX+1.0,2.2,-5.6,HX+.10,3.35,-2.0],[HX+.7,2.5,-4.9,HX+.12,3.45,-2.0],u,42);TOIT('inquiet',t,k);pere.em={...EM.inquiet,mouth:'plat',lid:.25,ly:.5};tete(pere,0,.08);pere.corps.rotation.x=.05;TOITm(t);jet(t);PF(t)},
 // trempé, les mains qui tremblaient
 (t,u,k)=>{LJ({});CHEZ.hal.visible=false;const e=sm(1.2,2.1,k);C([HX+.45,3.35,-3.75,HX+.10,3.36,-2.3],[HX+.40,3.85,-3.95,HX+.12,4.00,-2.0],e,36);TOIT('triste',t,k);pere.em={...EM.triste,wet:1,mouth:'vague',lid:.2,ly:.3};tete(pere,.0,.05,.012*Math.sin(t*26));TOITm(t,2.2);jet(t);PF(t)},
 // « Papa, descends ! »
-(t,u,k)=>{LJ({cible:[HX,0,-2.5]});CHEZ.hal.visible=false;C([HX-.65,1.45,-4.6,HX-.40,1.42,-2],[HX-.58,1.38,-4.0,HX-.41,1.40,-2],u,36);SA(-.42,-1.48,PI,'inquiet');sacha.em={...EM.inquiet,wet:.8,ly:-.7,mouth:'ouvert'};sacha.parle=k>.2&&k<2.5;tete(sacha,0,-.24);for(const q of[-1,1])vise(sacha,q,HX-.42-q*.27,1.04,-1.80,1.4);PF(t)},
+(t,u,k)=>{LJ({cible:[HX,0,-2.5]});CHEZ.hal.visible=false;C([HX-.65,1.45,-4.6,HX-.40,1.42,-2],[HX-.58,1.38,-4.0,HX-.41,1.40,-2],u,36);SA(-.42,-1.48,PI,'inquiet');sacha.em={...EM.inquiet,wet:.8,ly:-.7,mouth:'ouvert'};sacha.parle=k>.2&&k<2.5;tete(sacha,0,-.24);for(const q of[-1,1])vise(sacha,q,HX-.42-q*.27,1.04,-1.80,1.4);PF(t,.34)},
 // et il m'a répondu : encore cinq minutes
 (t,u,k)=>{LJ({});CHEZ.hal.visible=false;C([HX-.30,3.60,-4.6,HX+.12,3.85,-2.0],[HX-.18,3.70,-3.9,HX+.12,3.96,-2.0],u,38);TOIT('emu',t,k);const s=sm(1.0,1.8,k);pere.em={...EM.emu,ly:lerp(.8,.25,s),tear:.75*sm(1.1,2.6,k),mouth:'sourire',lid:.1};pere.clin=0;pere.parle=k>2.15&&k<3.1;if(pere.parle)pere.em.mouth='ouvert';tete(pere,0,lerp(.24,.04,s),.010*Math.sin(t*24));TOITm(t,1.4);jet(t);PF(t)},
 // la rue au soleil, une seule fenêtre sous la pluie
-(t,u,k)=>{LJ({});CHEZ.hal.visible=false;CHEZ.arc.visible=true;C([HX-.2,2.4,-6.6,HX+.05,2.75,-2.2],[HX-.4,2.6,-8.4,HX+.05,2.65,-2.2],sm(0,1.1,u),54);TOIT('emu',t,k);pere.em={...EM.emu,ly:.6};tete(pere,0,.16);jet(t);SA(-.42,-1.50,PI,'emu');sacha.em={...EM.emu,ly:-.6};tete(sacha,0,-.2);vise(sacha,1,HX-.70,1.10,-1.80,1.3);PF(t)}]};
+(t,u,k)=>{LJ({});CHEZ.hal.visible=false;CHEZ.arc.visible=true;C([HX-.2,2.4,-6.6,HX+.05,2.75,-2.2],[HX-.4,2.6,-8.4,HX+.05,2.65,-2.2],sm(0,1.1,u),54);TOIT('emu',t,k);pere.em={...EM.emu,ly:.6};tete(pere,0,.16);jet(t);SA(-.42,-1.50,PI,'emu');sacha.em={...EM.emu,ly:-.6};tete(sacha,0,-.2);vise(sacha,1,HX-.70,1.10,-1.80,1.3);PF(t,.7)}]};
 // Nino debout à droite, Sacha à gauche, face à face
 function duo(t){SA(-.33,-.40,PI/2-.30,'peur');tete(sacha,-.12,-.22);pose(nino,HX+.35,-.42,-PI/2+.40,'triste');tete(nino,.12,.16);for(const q of[-1,1]){bras(nino,q,.05,.12,-.2);bras(sacha,q,.05,.12,-.2)}}
 function bouche(h,e=0){nino.g.updateMatrixWorld(true);const v=nino.tete.localToWorld(new THREE.Vector3(-.03,-nino.Rr*.44,nino.Rr*.90+.075));const s=sacha.g.position;vise(sacha,-1,lerp(s.x+.24,v.x,h),lerp(e?.95:.75,v.y,h),lerp(s.z+.24,v.z,h),1.0)}
