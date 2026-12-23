@@ -42,11 +42,11 @@ export let CHEZ=null;PARESSE.chez=()=>{CHEZ=(()=>{const g=G(HX,0,0);LIEU.chez=g;
  A(lathe([[.001,0],[.09,0],[.15,.12],[.14,.12],[.08,.02],[.001,.02]],20),0x7fa0a8,.40,.67,-.1,fo,.009);A(ell(.125,.02,.125,16),0xf6e6b8,.40,.775,-.1,fo,0);
  // étagère, placards
  bx(1.15,.04,.24,0x8a5a34,-1.62,1.62,z+.2,f,.007);for(let i=0;i<6;i++)A(cyl(.065,.06,.16+(i%2)*.05,12),pick([0xe9e2cf,0xd9a441,0xb65a3c,0x7fa0a8]),-2.06+i*.18,1.73+(i%2)*.025,z+.2,f,.007);
- bx(1.0,.7,.42,0x4f7494,-1.75,.36,z+.36,f,.010);bx(1.08,.05,.5,0xf0e2c4,-1.75,.74,z+.38,f,.008);pot(-1.95,z+.38,G(0,.76,0,f),.7);
+ bx(1.0,.7,.42,0x4f7494,-1.75,.36,z+.36,f,.010);bx(1.08,.05,.5,0xf0e2c4,-1.75,.74,z+.38,f,.008);
  const sc=G(2.2,1.45,z+.16,f);bx(.3,.34,.13,0x4f8a5a,0,-.22,0,sc,.010);bx(.22,.12,.05,0x3f7048,0,-.3,.08,sc,.006);bx(.04,.03,.12,0x5a3826,0,0,0,sc,.005);
  // planche des tailles : traits à la vraie hauteur des personnages
  const TA=(hc)=>(1.86-hc)/1.5*1500;bx(.74,1.56,.03,0xc99a62,1.62,1.11,z+.105,f,.009);g.tailles=TA;
- plan(.68,1.5,txt(680,1500,(c,w,h)=>{c.fillStyle='#d6aa72';c.fillRect(0,0,w,h);c.strokeStyle='rgba(120,75,40,.25)';c.lineWidth=3;for(let i=0;i<26;i++){c.beginPath();const x=i*27;c.moveTo(x,0);c.bezierCurveTo(x+12,h*.3,x-12,h*.6,x+4,h);c.stroke()}c.textAlign='center';c.fillStyle='#3a2418';c.font='bold 74px Segoe Print, Comic Sans MS, cursive';c.fillText('Nino',180,1440);c.fillText('Sacha',500,1440);c.strokeStyle='#3a2418';c.lineCap='round';
+ plan(.68,1.5,txt(680,1500,(c,w,h)=>{c.fillStyle='#d6aa72';c.fillRect(0,0,w,h);c.strokeStyle='rgba(120,75,40,.25)';c.lineWidth=3;for(let i=0;i<26;i++){c.beginPath();const x=i*27;c.moveTo(x,0);c.bezierCurveTo(x+12,h*.3,x-12,h*.6,x+4,h);c.stroke()}c.textAlign='center';c.fillStyle='#3a2418';c.font='bold 74px Segoe Print, Comic Sans MS, cursive';c.fillText('Nino',180,1150);c.fillText('Sacha',500,1150);c.strokeStyle='#3a2418';c.lineCap='round';
   const tr=(x,hc,s,col)=>{const y=TA(hc);c.strokeStyle=col;c.lineWidth=11;c.beginPath();c.moveTo(x-130,y+3);c.quadraticCurveTo(x,y-5,x+130,y+2);c.stroke();c.fillStyle=col;c.font='bold 56px Segoe Print, Comic Sans MS, cursive';c.fillText(s,x,y-16)};
   [[.82,'11 ans'],[.97,'12 ans'],[1.12,'13 ans'],[1.29,'14 ans'],[1.45,'15 ans'],[1.60,'16 ans'],[1.73,'17 ans']].forEach(([a,b])=>tr(180,a,b,'#2f6a42'));[[1.02,'12 ans'],[1.17,'13 ans'],[1.33,'14 ans'],[1.49,'15 ans']].forEach(([a,b])=>tr(500,a,b,'#b03a2c'))}),1.62,1.11,z+.124,f);
  // photos : au soleil il en manque toujours un
@@ -62,9 +62,10 @@ export let CHEZ=null;PARESSE.chez=()=>{CHEZ=(()=>{const g=G(HX,0,0);LIEU.chez=g;
  fige(f);g.vitre=verre(g,0,(y0+y1)/2,z-.02,W,y1-y0,.07);
  // le beau temps : ciel, nuages rares, arc-en-ciel dans l'eau du tuyau
  const j=g.jour=G(0,0,0,g);for(const [x,y,s] of[[-6,8.5,1],[5,9.5,1.3]])for(let i=0;i<4;i++){const m=new THREE.Mesh(ell(.9*s,.5*s,.4,14),new THREE.MeshBasicMaterial({color:0xffffff,fog:false}));m.position.set(x+i*.8*s-1.2,y+(i%2)*.3,6);j.add(m)}
- const AR=tex(256,128,(c,w,h)=>{['255,90,80','255,170,70','255,235,100','110,210,120','90,160,240','150,110,220'].forEach((q,i)=>{c.strokeStyle=`rgba(${q},.55)`;c.lineWidth=6;c.beginPath();c.arc(w/2,h,118-i*6,PI,2*PI);c.stroke()})});const ac=g.arc=plan(2.3,1.15,new THREE.MeshBasicMaterial({map:AR,transparent:true,opacity:.7,depthWrite:false,side:THREE.DoubleSide}),0,1.75,-2.95,g);ac.renderOrder=7;
+ const AR=tex(256,128,(c,w,h)=>{['255,90,80','255,170,70','255,235,100','110,210,120','90,160,240','150,110,220'].forEach((q,i)=>{c.strokeStyle=`rgba(${q},.55)`;c.lineWidth=6;c.beginPath();c.arc(w/2,h,118-i*6,PI,2*PI);c.stroke()})});const ac=g.arc=plan(2.3,1.15,new THREE.MeshBasicMaterial({map:AR,transparent:true,opacity:.42,depthWrite:false,side:THREE.DoubleSide}),0,1.75,-2.95,g);ac.renderOrder=7;
  // tuyau d'arrosage
  const c=new THREE.CatmullRomCurve3([[.12,3.44,-2.42],[.05,3.30,-2.28],[-.25,3.05,-2.0],[-.7,3.08,-1.7],[-.9,3.42,-1.1],[-.7,3.72,-.5],[-.6,4.0,.0]].map(p=>new THREE.Vector3(...p)));g.tuyau=G(0,0,0,g);A(new THREE.TubeGeometry(c,60,.026,8),0x3f9a5a,0,0,0,g.tuyau,.007);A(cyl(.03,.045,.14,10),0xe3a032,.13,3.45,-2.47,g.tuyau,.007,[-1.1,0,0]);
+ g.fond=G(0,0,0,g);bx(5,2.5,.06,0xd8a870,0,1.25,2.45,g.fond,0);bx(1.0,1.9,.05,0x7a4a30,.9,.95,2.40,g.fond,.01);for(const o of[ac,j,g.tuyau,g.fond])o.visible=false;
  return g})()};
 export const SOL_TOIT=z=>2.55+(z+2.6)*1.25/2.6+.085;
 // ---------- LA RIVIÈRE : surface y=0, berge à gauche ----------
