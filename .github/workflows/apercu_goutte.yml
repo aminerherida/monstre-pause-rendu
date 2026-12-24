@@ -8,6 +8,10 @@ on:
         default: '0'
       b:
         default: '129.7'
+      l:
+        default: '360'
+      h:
+        default: '640'
 jobs:
   r:
     runs-on: ubuntu-latest
@@ -25,7 +29,7 @@ jobs:
           cd outils/ville; export CHROME=$(which google-chrome); I=${{ matrix.part }}
           T=$(echo "${{ inputs.temps }}" | tr ',' '\n' | awk "(NR-1)%12==$I" | paste -sd,)
           V=$(awk "BEGIN{a=${{ inputs.a }};b=${{ inputs.b }};p=(b-a)/12;printf \"window.verif(%.3f,%.3f,0.1)\",a+p*$I,a+p*($I+1)}"); echo "$V" > /tmp/v.js; mkdir -p ../../out
-          for e in 1 2 3; do node rendre.mjs --page absurde.html --param "x=1" --projet ../../projet_goutte --l 360 --h 640 --t "$T" --sortie ../../out --jpeg 90 | grep -E "EXC|ERR|rreur|MOY" && ls ../../out/*.jpg && break; done
+          for e in 1 2 3; do node rendre.mjs --page absurde.html --param "x=1" --projet ../../projet_goutte --l ${{ inputs.l }} --h ${{ inputs.h }} --t "$T" --sortie ../../out --jpeg 90 | grep -E "EXC|ERR|rreur|MOY" && ls ../../out/*.jpg && break; done
           for e in 1 2 3; do node rendre.mjs --page absurde.html --param "x=1" --projet ../../projet_goutte --l 64 --h 112 --eval /tmp/v.js --json ../../out/v_$I.json --sortie ../../out | grep -E "EXC|ERR|rreur"; [ -s ../../out/v_$I.json ] && break; done
       - uses: actions/upload-artifact@v4
         with:
