@@ -4,7 +4,7 @@ import {perso,pose,bras,index,vise,vit,TOUS,EM} from './persos.js';
 import {collisions} from './collisions.js';
 import {pluie,LIEU,PARESSE,lieu,maison,plan,pot,PAVE,reflet,arbre,reverbere,flaque,feuilles} from './decors.js';
 import {objet,range,met,tient,telephone,combine,fil,neige,V,txt,OBJ} from './kit.js';
-import {MOTS,T} from './temps.js';
+import {VOL,T} from './temps.js';
 const rnd=graine(2412),rr=(a,b)=>a+(b-a)*rnd(),pick=a=>a[Math.floor(rnd()*a.length)];
 const FINF=T.fin;
 // ---------- repères du lieu ----------
@@ -86,7 +86,7 @@ function courbe(K){const n=K.length,d=[],m=[];for(let i=0;i<n-1;i++)d.push((K[i+
 const cv=(...L)=>courbe(L);
 // regarder la caméra, yeux et tête
 const REG=(c,k=1,lim=1.05)=>{c.g.updateMatrixWorld(true);const p=c.g.position,hy=p.y+c.jl+c.tl+.3;let a=Math.atan2(cam.position.x-p.x,cam.position.z-p.z)-c.g.rotation.y;a=Math.atan2(Math.sin(a),Math.cos(a));const d=Math.hypot(cam.position.x-p.x,cam.position.z-p.z),b=Math.atan2(cam.position.y-hy,d);c.cou.rotation.set(-cl(b*.72,-.2,.62)*k,cl(a,-lim,lim)*k,0);return [a,b]};
-const parle=t=>{for(const [w,a,b] of MOTS)if(t>=a-.03&&t<=b+.02)return .35+.65*Math.abs(Math.sin(t*15)*Math.cos(t*6.1+1));return 0};
+const parle=t=>{const v=VOL[Math.round(t*24)]||0;return v>.02?.22+.78*v:0};
 // ---------- marche et trajectoire ----------
 const VM=(ZB-Z0)/(T.arrive-T.part);const avance=t=>{const d=T.arrive-T.part,u=cl((t-T.part)/d);const r=.03;let s=u<r?u*u/(2*r):u>1-r?1-r-(1-u)*(1-u)/(2*r):u-r/2;return lerp(Z0,ZB,s/(1-r))};
 const VIT=t=>Math.abs(avance(t+.05)-avance(t-.05))/.1;
