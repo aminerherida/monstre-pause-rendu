@@ -68,7 +68,7 @@ PARESSE.ville=()=>{const g=G(VI,0,0);LIEU.ville=g;SCN.ville=g;const f=G(0,0,0,g)
  // le garage du vendeur
  {const v=G(-12,0,2.0,f),k=0xd84a3a;A(rb(2.7,.52,1.15,.16),k,0,.52,0,v,.016);A(rb(1.45,.50,1.0,.16),k,-.10,.98,0,v,.014);A(rb(1.28,.34,1.02,.10),0xbfe0ee,-.10,1.0,0,v,.006);bx(.07,.40,1.04,k,-.10,1.0,0,v,.004);for(const q of[-.82,.82]){A(cyl(.27,.27,.20,24),0x24242a,q,.28,.52,v,.012,[PI/2,0,0]);A(cyl(.13,.13,.22,18),0xd8dce4,q,.28,.53,v,.006,[PI/2,0,0])}A(ell(.10,.10,.05),0xfff0b0,1.32,.58,.38,v,.008);bx(.12,.10,1.2,0xc9ced6,1.36,.34,0,v,.008);bx(.12,.10,1.2,0xc9ced6,-1.40,.30,.1,v,.008,[0,0,.25]);
   for(const [x,y,a] of[[-.9,.62,.5],[.45,.50,-.4]])bx(.34,.10,.02,0xf4eee0,x,y,.59,v,.004,[0,0,a]);plan(1.0,.44,PRIX('COMME|NEUVE !',420,190,'#ffe08a','#b8302a',68),-12+.15,1.52,2.52,g);bx(1.06,.50,.03,0x5a3a26,.15,1.52,.49,v,.008)}
- arbre(f,-6,-.0+1.3,.0+.9);arbre(f,2.0,-3.6,1.6);for(const [x,z] of[[-1.75,.85],[1.75,.85],[6.0,.9],[-5.6,.8],[-9.8,.8]])pot(x,z,f,1.05);fige(f);pl(g,70,24,JOUR,8,-9);return g};
+ arbre(f,-6.7,1.1,.8);arbre(f,2.0,-3.6,1.6);for(const [x,z] of[[-1.75,.85],[1.75,.85],[6.0,.9],[-5.6,.8],[-9.8,.8]])pot(x,z,f,1.05);fige(f);pl(g,70,24,JOUR,8,-9);return g};
 // ---------- l'école ----------
 PARESSE.ecole=()=>{const g=G(EC,0,0);LIEU.ecole=g;SCN.ecole=g;const f=G(0,0,0,g);plan(44,14,new THREE.MeshLambertMaterial({map:pave}),0,0,6.4,g,[-PI/2,0,0]).receiveShadow=true;bx(44,.1,20,0xd8c8a4,0,-.06,-9.6,f,0);bx(44,.10,1.2,0xd9d2c4,0,.0,.0,f,.008);
  maison({x:-5.2,z:.2,p:f,c:0xe8c890,volet:0x3d6a60,porte:0xa8513f,toit:0xb8604a,h:4.2,n1:1,n2:1,n3:1});
