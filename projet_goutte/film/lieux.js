@@ -15,6 +15,8 @@ export const moip=P('moip',{kid:1,style:'gosse',hair:BRUN,top:0x4f86c0,robe:fals
  papaM=P('papaM',{...pere,...coat,moust:'#4e2f22',cernes:1,ph:6.4});
 const chapeau=c=>{const R=c.Rr,g=G(0,0,0,c.tete),k=0x33262c;A(cyl(R*1.62,R*1.62,R*.1,36),k,0,R*.60,0,g,.014,[-.1,0,0]);A(lathe([[.001,R*1.12],[R*.7,R*1.12],[R*1.0,R*1.0],[R*1.09,.02],[.001,0]],32),k,0,R*.6,0,g,.014,[-.1,0,0]);A(cyl(R*1.10,R*1.11,R*.18,32),EC,0,R*.76,-.01,g,0,[-.1,0,0]);return g};
 export const chM=chapeau(mamanC),chO=chapeau(ombre);
+// le voleur est emmitouflé : écharpe remontée jusqu'aux yeux, chapeau enfoncé
+export const cache=(()=>{const R=ombre.Rr,g=G(0,0,0,ombre.tete),q=new THREE.SphereGeometry(R*1.13,40,22,0,PI*2,1.62,PI-1.62);q.scale(1.13,1.0,1.04);A(q,EC,0,R*.10,0,g,.014,null,{side:THREE.DoubleSide});const q2=new THREE.TorusGeometry(R*1.15,R*.10,12,44);q2.scale(1.10,1.02,1);A(q2,EC,0,R*.06,0,g,.012,[PI/2,0,0]);const q3=new THREE.TorusGeometry(R*1.10,R*.09,12,44);q3.scale(1.10,1.02,1);A(q3,0xd29a2c,0,-R*.30,0,g,.010,[PI/2,.08,.05]);return g})();
 // maman devient blanche : k 0..1
 {const sk=maman.tete.children[0].material;const a=new THREE.Color(0xf0cdb4),b=new THREE.Color(0xf6f3f2);maman.blanc=k=>sk.color.copy(a).lerp(b,k)}
 const CIEL=(a,b2,et)=>tex(1024,512,(c,w,h)=>{const q=c.createLinearGradient(0,0,0,h);q.addColorStop(0,a);q.addColorStop(1,b2);c.fillStyle=q;c.fillRect(0,0,w,h);const r=graine(17);if(et)for(let i=0;i<160;i++){c.fillStyle='rgba(255,255,255,'+(.25+r()*.6)+')';c.beginPath();c.arc(r()*w,r()*h*.6,.6+r(),0,7);c.fill()}

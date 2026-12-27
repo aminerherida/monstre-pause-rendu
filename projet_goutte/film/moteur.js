@@ -4,7 +4,7 @@ import {perso,pose,assis,bras,index,vise,marche,vit,TOUS,EM} from './persos.js';
 import {collisions} from './collisions.js';
 import {pluie,LIEU} from './decors.js';
 import {range,met,lueurs,cadreur as C,lieu,SCN,V,objet,neige} from './kit.js';
-import {K,DO,VI,moip,maman,mamanC,ombre,papa,papaM,chM,chO,assiette,verreO,tableO,billet,souliers,flaqueO,coatO} from './lieux.js';
+import {K,DO,VI,moip,maman,mamanC,ombre,papa,papaM,chM,chO,cache,assiette,verreO,tableO,billet,souliers,flaqueO,coatO} from './lieux.js';
 const AS=[assiette(0xf2ede0),assiette(0xe9b0a0),assiette(0x5a9ad0)],VE=[verreO(),verreO(),verreO()],TB=tableO(),B1=billet(),B2=billet(),SO=souliers(),FL=flaqueO(),CO=coatO();
 // ---------- outils ----------
 const tete=(c,y=0,x=0,z=0)=>c.cou.rotation.set(x,y,z),em=(c,e,o={})=>{c.em={...EM[e],...o}},e01=(t,a,b)=>sm(a,b,t);
@@ -18,7 +18,7 @@ const MP=(c,a,dx=0,dy=-.09,dz=.02)=>{c.g.updateMatrixWorld(true);return c.main[a
 // billet tenu, face à la caméra
 const tenu=(o,c,a,rz=0,ry=0,h=.06)=>{const p=MP(c,a,0,-.06,.03);met(o,p.x,p.y+h,p.z+.02,ry,-.12,rz,1)};
 const NOIRS=[ombre];
-const peau=ombre.tete.children[0].material,visageOn=(c,on)=>{c.tete.children.forEach(m=>{if(m.renderOrder===3)m.visible=on});peau.color.set(on?0xf0cdb4:0x2c3a6a)};
+const peau=ombre.tete.children[0].material,visageOn=(c,on)=>{c.tete.children.forEach((m,i)=>{if(m.renderOrder===3||(i&&m!==chO&&m!==cache))m.visible=on});peau.color.set(on?0xf0cdb4:0x2a2638);cache.visible=!on;chO.position.y=on?0:-ombre.Rr*.30};
 // ---------- lumières ----------
 const NUI=(o={})=>lum({hem:1.38,hc:0xa8bcf2,hs:0x4a4664,cle:1.0,cc:0xbcccf6,dir:[1.0,1.5,3],cible:[K,0,0],fog:[0x24345c,14,46],sat:1.08,vig:.5,bl:.42,exp:1.16,...o});
 const LAMPE=(o={})=>lum({hem:1.95,hc:0xfff0e2,hs:0x80707e,cle:1.35,cc:0xffeedc,dir:[-.6,1.25,4],cible:[K,0,0],fog:[0x2c3a5a,14,50],sat:1.06,vig:.5,bl:.32,exp:1.0,pts:[[K,2.1,.5,1.6,0xffd9a0,5]],...o});
