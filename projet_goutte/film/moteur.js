@@ -50,7 +50,7 @@ const PL_=[
 // 5. je l'ai dit à ma mère
 (t,u)=>{mais('jour');JOUR(K);C([K-.32,1.40,4.6,K-.32,.98,-.4],[K-.30,1.40,4.2,K-.30,1.0,-.4],u,44);pose(moip,K-.76,-.05,.60,'joie');pose(maman,K+.16,-.12,-.42,'doux');vers(moip,K+.16,-.1,.5,-.16);vers(maman,K-.76,0,.5,.12);vise(moip,1,K-.44,.58,.30);tenu(B1,moip,1,-.1);vise(moip,-1,K-.84,.54,.36);tenu(B2,moip,-1,.1);dit(moip,t,[7.5,8.2]);em(moip,'joie',{open:.6,lx:.3});if(moip.parle)moip.em.mouth='rire';const s=e01(t,8.55,9.3);maman.blanc(s);em(maman,s>.35?'peur':'doux',{lx:-.35,ly:.35,mouth:s>.35?'o':'sourire',open:.15});ventre(maman)},
 // 6. ne cherche pas à savoir qui c'est
-(t,u)=>{mais('jour');JOUR(K);C([K+.10,1.36,3.1,K+.12,1.14,-.1],[K+.12,1.34,2.6,K+.14,1.16,-.1],u,40);pose(maman,K+.16,-.12,-.16,'peur');maman.blanc(1);em(maman,'peur',{lx:-.3,ly:.2,mouth:'vague'});tete(maman,-.06,.06);dit(maman,t,[10.0,10.7],[10.8,11.45]);ventre(maman)},
+(t,u)=>{mais('jour');JOUR(K);C([K+.10,1.36,3.1,K+.12,1.14,-.1],[K+.12,1.34,2.6,K+.14,1.16,-.1],u,40);pose(maman,K+.16,-.12,-.16,'peur');maman.blanc(1);em(maman,'peur',{lx:-.3,ly:.2,mouth:'vague'});tete(maman,-.06,.06);dit(maman,t,[10.0,10.6],[10.65,11.4]);ventre(maman)},
 // 7. alors j'ai cherché
 (t,u)=>{mais();NUI();C([K+.22,1.34,4.5,K+.18,.92,-.3],[K+.35,1.30,3.6,K+.36,.90,-.3],u,44);const x=lerp(-.20,.62,sm(0,1,u));pose(moip,K+x,.28,.95,'inquiet');marche(moip,t,1.35,.34);em(moip,'inquiet',{lx:.5,mouth:'plat'});tete(moip,-.45,.05)},
 // 8. caché sous la table
@@ -82,7 +82,7 @@ const PL_=[
 // 21. tu l'attends tous les soirs à la fenêtre
 (t,u)=>{mais('lampe');LAMPE({teinte:[1.05,1.0,.92],bl:.42,vig:.62});TB.visible=false;C([K+1.35,1.42,2.5,K+1.0,1.12,-1.6],[K+1.28,1.40,2.1,K+1.0,1.14,-1.6],u,44);pose(moip,K+.75,-1.46,2.75,'triste',.30);em(moip,'triste',{lx:.3,wet:1});tete(moip,-.55,-.02);for(const q of[-1,1])vise(moip,q,K+.80-q*.13,.93,-1.82);met(TBR,K+.75,0,-1.46);NEI(t,{x:K+1,z:-4.4,n:1})},
 // 22. je voulais que tu croies qu'il pense à toi
-(t,u)=>{mais();TB.visible=false;NUI({hem:1.55,pts:[[D+.9,1.7,.6,2.6,0xffd9b0,4]]});C([D+1.04,1.34,2.3,D+1.09,1.15,-.6],[D+1.05,1.33,1.85,D+1.10,1.17,-.6],u,41);pose(mamanC,D+1.12,-.62,-.30,'emu');tete(mamanC,-.06,.08);em(mamanC,'triste',{ly:.25,lx:-.3,wet:1,tear:e01(t,33.6,35)});dit(mamanC,t,[33.3,34.75]);ventre(mamanC)},
+(t,u)=>{mais();TB.visible=false;NUI({hem:1.55,pts:[[D+.9,1.7,.6,2.6,0xffd9b0,4]]});C([D+1.04,1.34,2.3,D+1.09,1.15,-.6],[D+1.05,1.33,1.85,D+1.10,1.17,-.6],u,41);pose(mamanC,D+1.12,-.62,-.30,'emu');tete(mamanC,-.06,.08);em(mamanC,'triste',{ly:.25,lx:-.3,wet:1,tear:e01(t,33.6,35)});dit(mamanC,t,[33.48,34.27],[34.44,35.06]);ventre(mamanC)},
 // 23. j'ai pleuré
 (t,u)=>{mais();TB.visible=false;NUI({hem:1.5,pts:[[D+.6,1.6,.6,2.4,0xffd9b0,4]]});C([D+.74,1.36,3.5,D+.72,.98,-.6],[D+.74,1.34,3.1,D+.72,1.0,-.6],u,44);pose(mamanC,D+1.08,-.70,-.66,'emu');pose(moip,D+.36,-.42,.95,'triste');vers(mamanC,D+.36,-.42,.5,.22);em(mamanC,'emu',{lx:-.3,ly:.4,wet:1,tear:.5});tete(moip,.25,.02);em(moip,'triste',{eye:.05,tear:1,mouth:'moue'});vise(mamanC,-1,D+.60,.50,-.22);vise(moip,1,D+.70,.40,-.20)},
 // 24. mais maman, vingt euros par nuit, on les a pas
@@ -90,7 +90,7 @@ const PL_=[
 // 25. elle m'a regardé bizarrement
 (t,u)=>{mais();TB.visible=false;NUI({hem:1.5,pts:[[D+.7,1.7,.6,2.4,0xffd9b0,4]]});C([D+.72,1.38,3.7,D+.72,.98,-.6],[D+.76,1.36,3.2,D+.78,1.02,-.6],u,44);DUO(t);em(moip,'inquiet',{lx:.35,ly:-.4,wet:.8});vise(moip,1,D+.55,.74,-.02);tenu(B2,moip,1,-.1);const s=e01(t,40.9,41.3);em(mamanC,'perplexe',{lx:-.35,ly:.4,mouth:'plat'});mamanC.cou.rotation.z=.16*s;ventre(mamanC)},
 // 26. « Vingt ? Moi, j'en mets dix. »
-(t,u)=>{mais();TB.visible=false;NUI({hem:1.55,pts:[[D+.9,1.7,.6,2.6,0xffd9b0,4]]});C([D+1.06,1.36,2.7,D+1.10,1.06,-.6],[D+1.08,1.34,2.1,D+1.11,1.10,-.6],sm(0,.9,u),42);pose(mamanC,D+1.12,-.62,-.20,'perplexe');tete(mamanC,-.10,.04);const s=e01(t,42.9,43.8);em(mamanC,s>.5?'peur':'perplexe',{lx:-.3,ly:.1,mouth:s>.5?'plat':'biais'});dit(mamanC,t,[42.1,42.55],[42.65,43.4]);vise(mamanC,1,D+1.44,.86,-.18);tenu(B1,mamanC,1,-.06);bras(mamanC,-1,-.1,.15,-.3)},
+(t,u)=>{mais();TB.visible=false;NUI({hem:1.55,pts:[[D+.9,1.7,.6,2.6,0xffd9b0,4]]});C([D+1.06,1.36,2.7,D+1.10,1.06,-.6],[D+1.08,1.34,2.1,D+1.11,1.10,-.6],sm(0,.9,u),42);pose(mamanC,D+1.12,-.62,-.20,'perplexe');tete(mamanC,-.10,.04);const s=e01(t,42.9,43.8);em(mamanC,s>.5?'peur':'perplexe',{lx:-.3,ly:.1,mouth:s>.5?'plat':'biais'});dit(mamanC,t,[42.1,42.45],[42.62,43.05],[43.12,43.9]);vise(mamanC,1,D+1.44,.86,-.18);tenu(B1,mamanC,1,-.06);bras(mamanC,-1,-.1,.15,-.3)},
 // 27. et là, derrière la porte
 (t,u)=>{mais();TB.visible=false;NUI({pts:[[D+.7,1.6,.6,1.5,0xffd9b0,4]]});C([D+.66,1.42,5.0,D+.66,1.02,-.8],[D+.62,1.40,4.6,D+.62,1.02,-.8],u,45);const s=e01(t,44.95,45.4);pose(moip,D+.62,-.30,lerp(.7,2.7,s),'peur');pose(mamanC,D+1.30,-.55,lerp(-.7,-2.0,s),'peur');vers(moip,D,-2,.35);vers(mamanC,D,-2,.35);SCN.mais.fente.material.opacity=.7},
 // 28. on a entendu des pas
@@ -135,8 +135,10 @@ function FINAL(t){mais('jour');JOUR(K);dress([34,34,-1]);met(AS[2],K+1.66,YT,-.7
 // MINIATURE : l'ombre au manteau rouge, vingt euros à la main ; l'enfant sous la table
 function MINI(t){mais();TB.visible=false;NUI({hem:1.55,exp:1.2,pts:[[D+.6,1.5,1.0,3.0,0xffd9b0,4],[D+.1,1.5,-1.3,1.6,0x9db8ff,3]]});SCN.mais.fente.material.opacity=.6;C([D+.58,1.26,3.6,D+.58,1.28,-.6],[D+.58,1.26,3.6,D+.58,1.28,-.6],0,46);OMB(D+.98,-.80,.0,t);ombre.corps.rotation.x=0;ombre.cou.rotation.set(.10,-.1,0);vise(ombre,-1,D+.74,.70,-.24);const p=MP(ombre,-1);met(B1,p.x-.05,p.y+.12,p.z+.05,.0,-.05,.16,1.5);met(B2,p.x+.04,p.y+.13,p.z+.03,.0,-.05,-.16,1.5);pose(moip,D+.12,-.42,.30,'peur');moip.clin=0;em(moip,'peur',{lx:.6,ly:-.3,mouth:'o',open:.4});tete(moip,.2,-.08)}
 // ---------- boucle ----------
-window.SHT=[...T0,FINF];
-function poser(t){let i=T0.length-1;while(i&&t<T0[i]-1e-4)i--;const a=T0[i],b=T0[i+1]??FINF;range();for(const c of TOUS)c.g.visible=false;chM.visible=false;chO.visible=true;visageOn(ombre,true);maman.blanc(0);papa.o.cernes=1;TB.scale.y=1;lueurs(t,0,0,0);pluie(0,null);if(t>900){MINI(t);for(const c of TOUS)if(c.g.visible)vit(c,3);return 0}PL_[i](t,cl((t-a)/(b-a)),t-a);for(const c of TOUS)if(c.g.visible)vit(c,t);return i+1}
+// temps réel -> temps d'origine : la réplique « Je voulais que tu croies… » (voix de femme) dure 0,8 s de plus
+const VT=t=>t<33.3||t>900?t:t<36.3?33.3+(t-33.3)*2.2/3:t-.8;
+window.SHT=[...T0,FINF].map(t=>t<33.3?t:t<35.5?33.3+(t-33.3)*3/2.2:t+.8);
+function poser(t){t=VT(t);let i=T0.length-1;while(i&&t<T0[i]-1e-4)i--;const a=T0[i],b=T0[i+1]??FINF;range();for(const c of TOUS)c.g.visible=false;chM.visible=false;chO.visible=true;visageOn(ombre,true);maman.blanc(0);papa.o.cernes=1;TB.scale.y=1;lueurs(t,0,0,0);pluie(0,null);if(t>900){MINI(t);for(const c of TOUS)if(c.g.visible)vit(c,3);return 0}PL_[i](t,cl((t-a)/(b-a)),t-a);for(const c of TOUS)if(c.g.visible)vit(c,t);return i+1}
 window.rendreImage=t=>{const i=poser(t);peindre(t);return i};
 window.verif=(a,b,p=.1)=>{window.VERIF=1;const D={};for(let t=a;t<b;t+=p){const n=poser(t);for(const [x,k,y,l,e] of collisions()){const q=[n,x,k,y,l].join(' '),o=D[q]=D[q]||{n:0,max:0,t:0};o.n++;if(e>o.max){o.max=e;o.t=+t.toFixed(2)}}}return Object.entries(D).sort((a,b)=>b[1].max-a[1].max).map(([k,v])=>k+' | '+v.max+' @'+v.t+' x'+v.n)};
 window.pret=true;
