@@ -52,7 +52,7 @@ const PL_=[
 // 6. ne cherche pas à savoir qui c'est
 (t,u)=>{mais('jour');JOUR(K);C([K+.10,1.36,3.1,K+.12,1.14,-.1],[K+.12,1.34,2.6,K+.14,1.16,-.1],u,40);pose(maman,K+.16,-.12,-.16,'peur');maman.blanc(1);em(maman,'peur',{lx:-.3,ly:.2,mouth:'vague'});tete(maman,-.06,.06);dit(maman,t,[10.0,10.7],[10.8,11.45]);ventre(maman)},
 // 7. alors j'ai cherché
-(t,u)=>{mais();NUI();C([K+.35,1.34,4.2,K+.30,.92,-.3],[K+.35,1.30,3.6,K+.36,.90,-.3],u,44);const x=lerp(-.55,.55,sm(0,1,u));pose(moip,K+x,.28,.95,'inquiet');marche(moip,t,1.35,.34);em(moip,'inquiet',{lx:.5,mouth:'plat'});tete(moip,-.45,.05)},
+(t,u)=>{mais();NUI();C([K+.22,1.34,4.5,K+.18,.92,-.3],[K+.35,1.30,3.6,K+.36,.90,-.3],u,44);const x=lerp(-.20,.62,sm(0,1,u));pose(moip,K+x,.28,.95,'inquiet');marche(moip,t,1.35,.34);em(moip,'inquiet',{lx:.5,mouth:'plat'});tete(moip,-.45,.05)},
 // 8. caché sous la table
 (t,u)=>{mais();TB.scale.y=1.32;NUI({hem:1.35});C([TX-.02,.80,3.0,TX,.60,-.4],[TX,.70,2.3,TX,.54,-.4],u,43);CACHE(t);em(moip,'inquiet',{lx:-.35*Math.sin(t*2.4),mouth:'plat',eye:1.1})},
 // 9. trois heures
