@@ -25,7 +25,8 @@ const LAMPE=(o={})=>lum({hem:1.95,hc:0xfff0e2,hs:0x80707e,cle:1.35,cc:0xffeedc,d
 const JOUR=(X,o={})=>lum({hem:2.25,hc:0xeef5ff,hs:0xa08c80,cle:1.6,cc:0xfff2d8,dir:[-.8,1.6,3.8],cible:[X,0,.4],fog:[0xcfe2f2,20,70],sat:1.10,vig:.4,bl:.28,exp:.98,...o});
 const DEH=(o={})=>lum({hem:1.5,hc:0xa8bcf0,hs:0x7c86a8,cle:1.25,cc:0xc6d4fa,dir:[-1.1,1.7,3.2],cible:[DO,0,1],fog:[0x24345c,12,44],sat:1.05,vig:.5,bl:.42,exp:1.08,pts:[[DO+1.95,2.6,1.4,3.4,0xffb468,6],[DO-.55,1.5,.5,2.4,0xffb060,3.4]],...o});
 const NEI=(t,o={})=>neige(t,{x:K-1.5,z:-4.6,w:5,d:4.2,h:3.6,...o}),NEID=(t,o={})=>neige(t,{x:DO,z:1.6,w:8,d:6,h:5,...o});
-const mais=(m='nuit',p=0)=>{lieu('mais');const g=SCN.mais;g.jour(m==='jour');g.hal.visible=m==='lampe';g.hal.material.opacity=.3;g.P.rotation.y=p;g.fente.material.opacity=0;met(TB,TX,0,TZ)};
+const mais=(m='nuit',p=0)=>{lieu('mais');const g=SCN.mais;g.jour(m==='jour');g.hal.visible=m==='lampe';g.hal.material.opacity=.3;g.P.rotation.y=p;g.fente.material.opacity=0;met(TB,TX,0,TZ);if(m!=='nuit'){met(HO,K-.42,2.12,-1.955);HO.h.rotation.z=-(m==='jour'?8:7)*PI/6}};
+const HO=objet(g=>{A(cyl(.172,.172,.03,30),0xe9e2cf,0,0,.01,g,.006,[PI/2,0,0]);bx(.013,.12,.008,0x150d16,0,.05,.032,g,0);g.h=G(0,0,.032,g);bx(.016,.08,.008,0x150d16,0,.034,0,g.h,0)});
 const seuil=(t,ouv=0)=>{lieu('seuil');SCN.seuil.H.P.rotation.y=ouv;SCN.seuil.fente.material.opacity=ouv?0:.55;NEID(t)};
 const pas2=(c,t,v,a)=>marche(c,t,v,a);
 // table mise pour trois
@@ -79,11 +80,11 @@ const PL_=[
 // 20. elle a baissé les yeux
 (t,u)=>{mais();TB.visible=false;NUI({hem:1.5,pts:[[D+.9,1.7,.6,2.4,0xffd9b0,4]]});C([D+1.02,1.36,2.6,D+1.08,1.12,-.6],[D+1.04,1.34,2.3,D+1.09,1.12,-.6],u,41);pose(mamanC,D+1.12,-.62,-.35,'triste');chM.visible=false;const s=e01(t,30.4,30.9);tete(mamanC,-.05,.24*s);em(mamanC,'triste',{ly:.7*s,lx:-.1,lid:.3*s,wet:1});dit(mamanC,t,[31.5,31.8]);ventre(mamanC)},
 // 21. tu l'attends tous les soirs à la fenêtre
-(t,u)=>{mais('lampe');LAMPE({teinte:[1.05,1.0,.92],bl:.42,vig:.62});TB.visible=false;C([K+1.35,1.42,2.5,K+1.0,1.12,-1.6],[K+1.28,1.40,2.1,K+1.0,1.14,-1.6],u,44);pose(moip,K+.80,-1.42,2.55,'triste',.30);em(moip,'triste',{lx:.3,wet:1});tete(moip,-.55,-.02);for(const q of[-1,1])vise(moip,q,K+.86-q*.20,.93,-1.80);met(TBR,K+.80,0,-1.42);NEI(t,{x:K+1,z:-4.4,n:1})},
+(t,u)=>{mais('lampe');LAMPE({teinte:[1.05,1.0,.92],bl:.42,vig:.62});TB.visible=false;C([K+1.35,1.42,2.5,K+1.0,1.12,-1.6],[K+1.28,1.40,2.1,K+1.0,1.14,-1.6],u,44);pose(moip,K+.75,-1.46,2.75,'triste',.30);em(moip,'triste',{lx:.3,wet:1});tete(moip,-.55,-.02);for(const q of[-1,1])vise(moip,q,K+.80-q*.13,.93,-1.82);met(TBR,K+.75,0,-1.46);NEI(t,{x:K+1,z:-4.4,n:1})},
 // 22. je voulais que tu croies qu'il pense à toi
 (t,u)=>{mais();TB.visible=false;NUI({hem:1.55,pts:[[D+.9,1.7,.6,2.6,0xffd9b0,4]]});C([D+1.04,1.34,2.3,D+1.09,1.15,-.6],[D+1.05,1.33,1.85,D+1.10,1.17,-.6],u,41);pose(mamanC,D+1.12,-.62,-.30,'emu');tete(mamanC,-.06,.08);em(mamanC,'triste',{ly:.25,lx:-.3,wet:1,tear:e01(t,33.6,35)});dit(mamanC,t,[33.3,34.75]);ventre(mamanC)},
 // 23. j'ai pleuré
-(t,u)=>{mais();TB.visible=false;NUI({hem:1.5,pts:[[D+.6,1.6,.6,2.4,0xffd9b0,4]]});C([D+.74,1.36,3.5,D+.72,.98,-.6],[D+.74,1.34,3.1,D+.72,1.0,-.6],u,44);pose(mamanC,D+1.02,-.72,-.62,'emu');pose(moip,D+.36,-.42,.95,'triste');vers(mamanC,D+.36,-.42,.5,.22);em(mamanC,'emu',{lx:-.3,ly:.4,wet:1,tear:.5});tete(moip,.25,.02);em(moip,'triste',{eye:.05,tear:1,mouth:'moue'});vise(mamanC,-1,D+.50,.66,-.30);vise(moip,1,D+.72,.52,-.36)},
+(t,u)=>{mais();TB.visible=false;NUI({hem:1.5,pts:[[D+.6,1.6,.6,2.4,0xffd9b0,4]]});C([D+.74,1.36,3.5,D+.72,.98,-.6],[D+.74,1.34,3.1,D+.72,1.0,-.6],u,44);pose(mamanC,D+1.08,-.70,-.66,'emu');pose(moip,D+.36,-.42,.95,'triste');vers(mamanC,D+.36,-.42,.5,.22);em(mamanC,'emu',{lx:-.3,ly:.4,wet:1,tear:.5});tete(moip,.25,.02);em(moip,'triste',{eye:.05,tear:1,mouth:'moue'});vise(mamanC,-1,D+.60,.50,-.22);vise(moip,1,D+.70,.40,-.20)},
 // 24. mais maman, vingt euros par nuit, on les a pas
 (t,u)=>{mais();TB.visible=false;NUI({hem:1.5,pts:[[D+.5,1.5,.7,2.4,0xffd9b0,4]]});C([D+.42,1.12,2.7,D+.36,.86,-.4],[D+.40,1.10,2.2,D+.36,.88,-.4],u,42);pose(moip,D+.30,-.42,.38,'inquiet');tete(moip,.12,-.12);em(moip,'inquiet',{lx:.35,ly:-.4,wet:.9,tear:.35});dit(moip,t,[37.55,38.1],[38.45,39.2],[39.45,40.2]);vise(moip,-1,D+.10,.70,.02);tenu(B1,moip,-1,.12);vise(moip,1,D+.60,.70,.0);tenu(B2,moip,1,-.12)},
 // 25. elle m'a regardé bizarrement
@@ -121,7 +122,7 @@ const PL_=[
 // 41. et toi, tu l'aurais laissé rentrer ?
 (t,u)=>{FINAL(t);C([K+1.12,1.48,4.6,K+1.12,.96,-.8],[K+1.12,1.46,4.1,K+1.12,.98,-.8],u,45)},
 // 42. le silence
-(t,u)=>{FINAL(t);JOUR(K,{noir:sm(FINF-.7,FINF-.05,t)});C([K+1.12,1.46,4.1,K+1.12,.98,-.8],[K+.86,1.56,5.6,K+.86,1.02,-.8],u,45);em(moip,'joie',{open:.3})}];
+(t,u)=>{FINAL(t);JOUR(K,{noir:sm(FINF-.7,FINF-.05,t)});C([K+1.12,1.46,4.1,K+1.12,.98,-.8],[K+1.02,1.56,5.9,K+1.02,1.02,-.8],u,45);em(moip,'joie',{open:.3})}];
 // ---------- mises en scène partagées ----------
 const TBR=objet(g=>{A(cyl(.19,.19,.05,22),0x8a5a34,0,.275,0,g,.009);for(let i=0;i<4;i++){const a=i*PI/2+.7;A(cyl(.02,.024,.27,8),0x6c4630,Math.cos(a)*.13,.135,Math.sin(a)*.13,g,.006)}});
 const pied=()=>objet(g=>{const m=A(rb(.15,.05,.02,.008),new THREE.MeshBasicMaterial({color:0x0c1226}),0,0,0,g,0)}),OMP=pied(),OMP2=pied();
