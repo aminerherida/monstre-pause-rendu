@@ -34,7 +34,7 @@ const CHN=(o={})=>lum({hem:1.20,hc:0x9aa8e8,hs:0x584a68,cle:.85,cc:0xb8c4ff,dir:
 const fete=(m,t,o)=>{lieu('fete');SCN.fete.anime(t,m);({jour:JOUR,soir:SOIR,nuit:NUIT})[m](o)};
 const chb=(n,o)=>{lieu('chambre');(n?CHN:CHJ)(o);SCN.chambre.ferme.visible=true;SCN.chambre.ouvert.visible=false};
 // ---------- figurants ----------
-const passe=(t,k=0)=>{const x=-2.9+((t*.55+k)%5.8);pose(dame,P+x,-2.75,PI/2,'doux');marche(dame,t,1.2,.38);const y=2.9-((t*.42+k+1.5)%5.8);pose(papy,P+y,-1.98,-PI/2,'doux');marche(papy,t,1.0,.32)};
+const passe=(t,k=0)=>{const x=-2.9+((t*.55+k)%5.8);pose(dame,P+x,-2.80,PI/2,'doux');marche(dame,t,1.2,.38);const y=2.9-((t*.42+k+1.5)%5.8);pose(papy,P+y,-2.06,-PI/2,'doux');marche(papy,t,1.0,.32)};
 const enfant=t=>{pose(petite,P-1.35,-3.55,2.6,'joie');petite.corps.position.y+=.05*Math.abs(Math.sin(t*6));bras(petite,1,-1.75+.2*Math.sin(t*9),.3,-.3)};
 // les autres clowns, au téléphone eux aussi
 const CLOWNS=(t,n=2)=>{pose(ca,P-1.10,-.55,.42,'triste');em(ca,'triste',{ly:.6});CL(ca);tel(ca,TEL.ca,'vu',t);tete(ca,0,.28);if(n>1){pose(cb,P+1.12,-1.35,-.35,'triste');em(cb,'triste',{ly:.6});CL(cb);tel(cb,TEL.cb,'vu',t+1);tete(cb,0,.28)}};
