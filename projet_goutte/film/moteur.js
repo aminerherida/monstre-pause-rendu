@@ -1,167 +1,185 @@
-// LA PIERRE — film complet, calé sur voix/v.mp3
+// LE CLOWN — film complet, calé sur voix/v.mp3
 import {THREE,S,cam,PI,cl,lerp,sm,A,bx,G,ell,cyl,rb,lum,peindre,halo,HALO,CLE} from './base.js';
-import {perso,pose,assis,bras,index,vise,marche,vit,TOUS,EM} from './persos.js';
+import {perso,pose,assis,bras,index,vise,marche,vit,TOUS,EM,appliquer} from './persos.js';
 import {collisions} from './collisions.js';
 import {pluie} from './decors.js';
-import {range,met,lueurs,cadreur as C,lieu,SCN,V,objet,neige} from './kit.js';
-import {P,K,moi,moiP,lina,papy,dame,gars,petite,plaid,chaussette,pigeon,eclats,jets} from './lieux.js';
-const PLD=plaid(),CHA=chaussette(),PIG=[0,1,2,3,4].map(()=>pigeon());Object.assign(CLE.shadow.camera,{left:-7,right:7,top:7,bottom:-7,far:40});CLE.shadow.mapSize.set(2048,2048);
+import {range,met,lueurs,cadreur as C,lieu,SCN,V,objet,surcorps} from './kit.js';
+import {P,B,K,moi,moiM,lina,ines,gars,ca,cb,dame,papy,petite,ami,amie,SCR,TEL,nezO} from './lieux.js';
+const N1=nezO(),N2=nezO(),BAP=objet(g=>{A(cyl(.011,.013,.30,6),0xfaf0dc,0,-.10,0,g,.004);A(ell(.10,.13,.10,18),0xf8a8cc,0,.13,0,g,.010);A(ell(.075,.07,.075,14),0xffc4dc,.03,.21,.02,g,.008)});
+Object.assign(CLE.shadow.camera,{left:-7,right:7,top:7,bottom:-7,far:40});CLE.shadow.mapSize.set(2048,2048);
 // ---------- outils ----------
-const tete=(c,y=0,x=0,z=0)=>c.cou.rotation.set(x,y,z),em=(c,e,o={})=>{c.em={...EM[e],...o}},e01=(t,a,b)=>sm(a,b,t);
+const tete=(c,y=0,x=0,z=0)=>c.cou.rotation.set(x,y,z),em=(c,e,o={})=>{c.em={...EM[e],...o}},e01=(t,a,b)=>sm(a,b,t),pop=(t,a)=>{const u=cl((t-a)/.34);return u<=0?0:u>=1?1:1+Math.sin(u*PI)*.55*(1-u)-(1-u)**3};
 const vers=(c,x,z,k=.8,inc=0)=>{const p=c.g.position;let a=Math.atan2(x-p.x,z-p.z)-c.g.rotation.y;a=Math.atan2(Math.sin(a),Math.cos(a));c.cou.rotation.set(inc,cl(a*k,-1,1),0)};
 const dit=(c,t,...L)=>{c.parle=L.some(([a,b])=>t>a&&t<b);if(c.parle)c.em.mouth='ouvert'};
-const MP=(c,a,dx=0,dy=-.09,dz=.02)=>{c.g.updateMatrixWorld(true);return c.main[a].localToWorld(V(dx,dy,dz))};
 const corps=(c,L)=>{c.g.updateMatrixWorld(true);for(const q of[-1,1]){const m=c.corps.localToWorld(V(...L(q)));vise(c,q,m.x,m.y,m.z,1.3)}};
 const ventre=(c,k=.5,e=.055)=>corps(c,q=>[q*e,c.tl*k,c.zf(c.tl*k)+.06]);
-const croise=c=>corps(c,q=>[-q*.10,c.tl*(.60+q*.035),c.zf(c.tl*.6)+.085+q*.02]);
-const froid=c=>corps(c,q=>[-q*.11,c.tl*(.66+q*.03),c.zf(c.tl*.66)+.085+q*.018]);
-const pierre=(c,y,k=0)=>{c.D.p.value=y;c.D.c.value=k};
+const HAN=c=>corps(c,q=>[q*.13,c.tl*.36,c.zf(c.tl*.36)+.05]);
+const pointe=(c,a,x,y,z)=>{const s=c.g.localToWorld(V(a*.19,c.jl+c.tl*.83,0)),d=V(x,y,z).sub(s).normalize().multiplyScalar(c.lb*1.85).add(s);vise(c,a,d.x,d.y,d.z,.4);index(c,a,1)};
+const PLEIN={nez:1,blanc:1,maq:1,tou:1,fra:1,ch:1},CL=(c,k=PLEIN)=>{c.K={...k}};
+// téléphone tenu à deux mains, écran vers le visage
+const TY=.72,TZ=.35,tel=(c,T,s,t=0,tape=1)=>{surcorps(T,c,0,c.tl*TY,TZ,.80,PI,0);T.e.material.map=SCR[s];corps(c,q=>[q*.078,c.tl*TY-.035+(tape&&q>0?.012*Math.sin(t*15)*(Math.sin(t*2.3)>-.3):0),TZ-.030])};
+// ce que le personnage voit : la caméra prend la place de sa tête
+const POV=(c,u,f0=31,f1=29)=>{c.cou.visible=false;c.g.updateMatrixWorld(true);const e=c.corps.localToWorld(V(0,c.tl*TY+.41,TZ-.42)),b=c.corps.localToWorld(V(0,c.tl*TY-.022,TZ-.018));C([e.x,e.y,e.z,b.x,b.y,b.z],[e.x,e.y,e.z,b.x,b.y,b.z],u,lerp(f0,f1,sm(0,1,u)))};
+const RIR=(c,t,k=1,o={})=>{const w=t*13+c.ph;em(c,'joie',{open:.55+.45*Math.abs(Math.sin(w)),...o});c.corps.position.y+=.018*k*Math.abs(Math.sin(w));c.cou.rotation.x+=-.20*k+.05*Math.sin(w);c.corps.rotation.x-=.06*k};
+// nez qui tombe et rebondit
+const chute=(t,t0,c,O,vx=.12)=>{if(t<t0)return;c.K={...(c.K||{}),nez:0};c.g.updateMatrixWorld(true);const p=c.KL.nez.getWorldPosition(V());let u=t-t0,y=p.y,v=.5,g=6.5,x=0;const w=u;for(let k=0;k<9;k++){const T=(v+Math.sqrt(v*v+2*g*(y-.055)))/g;if(u<T){y=y+v*u-g*u*u/2;break}u-=T;v=(g*T-v)*.52;y=.055;if(v<.12){u=0;break}}const r=1-Math.exp(-w*1.3);met(O,p.x+vx*r*2,Math.max(.055,y),p.z+.10+.30*r,0,r*5,0)};
 const secoue=(t,t0,k=.03)=>{const j=t>t0?Math.exp(-(t-t0)*5):0;cam.position.y+=k*j*Math.sin(t*70)};
-// ---------- lumières ----------
-const JOUR=(o={})=>lum({hem:1.95,hc:0xeaf4ff,hs:0xb09070,cle:1.75,cc:0xfff0d0,dir:[-1.5,2.6,3.0],cible:[P,0,-1],fog:[0xcfe4f0,26,75],sat:1.12,vig:.38,bl:.24,exp:.92,...o});
-const SOIR=(o={})=>lum({hem:1.65,hc:0xffdcc0,hs:0x9a6a58,cle:2.1,cc:0xffc27a,dir:[-2.6,1.7,2.6],cible:[P,0,-1],fog:[0xf6cfa0,22,70],sat:1.12,vig:.45,bl:.34,exp:.95,pts:[[P+2.3,2.7,-.3,1.4,0xffb868,5]],...o});
-const NUIT=(o={})=>lum({hem:1.45,hc:0xa8bcf4,hs:0x7484b0,cle:1.10,cc:0xc4d2fa,dir:[-1.4,2.3,2.8],cible:[P,0,-1],fog:[0x2a3c70,16,58],sat:1.08,vig:.5,bl:.45,exp:1.10,pts:[[P+2.25,2.55,.15,5.2,0xffb868,7],[P-1.95,2.7,-3.4,5,0xffb868,7],[P+.2,1.7,2.2,1.0,0xffd9b0,5]],...o});
-const AUBE=(o={})=>lum({hem:1.75,hc:0xffe2e0,hs:0xa8a0c8,cle:1.7,cc:0xffd0a8,dir:[-2.2,1.8,2.8],cible:[P,0,-1],fog:[0xf0cfd0,20,66],sat:1.10,vig:.42,bl:.36,exp:.94,pts:[[P+2.25,2.55,.15,1.6,0xffc080,6]],...o});
-const CHB=(o={})=>lum({hem:2.05,hc:0xfff4e6,hs:0xa08878,cle:1.4,cc:0xffeccc,dir:[-.8,1.6,3.8],cible:[K,0,-.6],fog:[0xcfe2f2,20,70],sat:1.10,vig:.42,bl:.26,exp:.95,...o});
-// ---------- lieux ----------
-const place=(m,t)=>{lieu('place');const g=SCN.place;if(m==='jour'){g.mode('jour',0,0);JOUR()}else if(m==='soir'){g.mode('soir',0,1);SOIR()}else if(m==='nuit'){g.mode('nuit',1,1);NUIT()}else{g.mode('aube',1,1);AUBE()}if(m==='jour'||m==='soir'){jets(t,1);PIG.forEach((p,i)=>{const [x,z,r]=[[-.35,-1.6,.6],[.25,-2.0,-.7],[.95,1.80,-1.9],[2.2,1.5,-1.4],[.1,-1.3,2.2]][i];met(p,P+x,0,z,r+.3*Math.sin(t*.7+i));p.t.rotation.x=.5*Math.max(0,Math.sin(t*5+i*2))*(Math.sin(t*.9+i*1.7)>0?1:0)})}};
-let NA_=null;const NEI=(t,o={})=>{NA_=[t,{x:P+.2,z:-1.2,w:11,d:11,h:6.5,s:1.25,...o}];neige(...NA_)};
-const BX=1.25,BZ=-.05,BR=-.28;
-// Lina sur son banc ; couv : couverture posée
-const LINA=(t,e='doux',o={},couv=1,p=-9)=>{assis(lina,P+BX,BZ,BR,e,.26);em(lina,e,o);pierre(lina,p);lina.neige.visible=false;if(couv){lina.g.updateMatrixWorld(true);const m=lina.corps.localToWorld(V(0,.10,.19));met(PLD,m.x,m.y,m.z,BR)}corps(lina,q=>[q*.075,lina.tl*.50,lina.zf(lina.tl*.5)+(couv?.12:.10)])};
-const foule=(t,k=0)=>{pose(papy,P+.55,-2.66,2.6,'doux');vers(papy,P,-4.8,.5);ventre(papy);pose(petite,P-.15,-2.52,2.9+.3*Math.sin(t*2),'joie');petite.corps.position.y+=.05*Math.abs(Math.sin(t*6));bras(petite,1,-1.75+.2*Math.sin(t*9),.3,-.3);const x=(-1.6+((t*.42+k)%3.2));pose(dame,P+x,-7.75,PI/2,'doux');marche(dame,t,1.1,.35)};
-const ICI=[-1.0,.42];
-const LUI=(t,e='neutre',o={},ry=.55,p=-9)=>{pose(moi,P+ICI[0],ICI[1],ry,e);em(moi,e,o);pierre(moi,p)};
-// duo d'ouverture : deux passants qui s'aiment et qui attendent
-const DUO=(t,p=-9)=>{pose(gars,P-.60,.55,1.18,'inquiet');pose(dame,P+.60,.55,-1.18,'inquiet');vers(gars,P+.6,.55,.55);vers(dame,P-.6,.55,.55);const h=.022*Math.sin(t*2.3);vise(gars,1,P-.10-h-.03,.80,.70,.7);vise(dame,-1,P+.10+h+.03,.80,.70,.7);bras(gars,-1,.05,.1);bras(dame,1,.05,.1);em(gars,'inquiet',{lx:.45,blush:1.3});em(dame,'inquiet',{lx:-.45,blush:1.3});pierre(gars,p);pierre(dame,p)};
-// près d'elle, la nuit
-const PRES=[.36,.36];
-const DEUX=(t,pl=.55,pm=.22)=>{LINA(t,'triste',{wet:1},0,pl);lina.neige.visible=true;pose(moi,P+PRES[0],PRES[1],1.12,'triste');pierre(moi,pm);vers(moi,P+BX,BZ,.55,.12);vers(lina,P+PRES[0],PRES[1],.55,-.12)};
-const MAIN_=(k=1)=>{const x=P+.80,y=.70,z=.36;vise(lina,-1,x+.055,y,z,.8);if(k)vise(moi,1,lerp(P+.55,x-.055,k),lerp(.5,y,k),lerp(.55,z+.01,k),.9)};
-// après la pierre : debout, face à face
-const DEBOUT=(t,x,k=0)=>{pose(lina,P+x,.62,-1.15,'emu');lina.neige.visible=true;pose(moi,P+.02,.50,1.20,'emu');vers(lina,P+.02,.5,.5);vers(moi,P+x,.62,.5)};
+// ---------- lumières et lieux ----------
+const JOUR=(o={})=>lum({hem:1.95,hc:0xeaf4ff,hs:0xb09090,cle:1.75,cc:0xfff0d0,dir:[-1.5,2.6,3.0],cible:[P,0,-1],fog:[0xcfe4f0,28,80],sat:1.14,vig:.36,bl:.24,exp:.92,...o});
+const SOIR=(o={})=>lum({hem:1.7,hc:0xffdcd0,hs:0x9a6a78,cle:1.9,cc:0xffc08a,dir:[-2.4,1.8,2.7],cible:[P,0,-1],fog:[0xf0b8a0,24,76],sat:1.12,vig:.44,bl:.34,exp:.94,pts:[[P,2.6,-3.6,2.4,0xffb868,7]],...o});
+const NUIT=(o={})=>lum({hem:1.50,hc:0xc0b4f4,hs:0x8a6a9a,cle:1.15,cc:0xe0d0ff,dir:[-1.4,2.3,2.8],cible:[P,0,-1],fog:[0x4a3570,18,70],sat:1.10,vig:.48,bl:.46,exp:1.08,pts:[[P,2.5,-3.4,7,0xffb060,8],[P+2.45,2.6,-.4,4.5,0xffc078,7],[P-2.55,2.6,-.6,4.5,0xffc078,7],[P+.1,1.7,2.4,1.1,0xffd9c0,5]],...o});
+const BAIN=(o={})=>lum({hem:2.15,hc:0xffffff,hs:0xa8b8b8,cle:1.15,cc:0xfff4e0,dir:[-.6,1.6,3.6],cible:[B,0,-1.4],fog:[0xd8ecec,20,70],sat:1.10,vig:.38,bl:.26,exp:.93,...o});
+const CHJ=(o={})=>lum({hem:2.0,hc:0xf4f8ff,hs:0x988a90,cle:1.4,cc:0xffeccc,dir:[-.8,1.6,3.8],cible:[K,0,-.6],fog:[0xcfe2f2,20,70],sat:1.10,vig:.42,bl:.26,exp:.95,...o});
+const CHN=(o={})=>lum({hem:1.20,hc:0x9aa8e8,hs:0x584a68,cle:.85,cc:0xb8c4ff,dir:[-.8,1.6,3.8],cible:[K,0,-.6],fog:[0x26305c,20,70],sat:1.08,vig:.5,bl:.42,exp:1.06,pts:[[K+1.6,1.15,-1.2,4.2,0xffb868,6],[K-.55,1.0,-.35,1.3,0xb8d4ff,1.6]],...o});
+const fete=(m,t,o)=>{lieu('fete');SCN.fete.anime(t,m);({jour:JOUR,soir:SOIR,nuit:NUIT})[m](o)};
+const chb=(n,o)=>{lieu('chambre');(n?CHN:CHJ)(o);SCN.chambre.ferme.visible=true;SCN.chambre.ouvert.visible=false};
+// ---------- figurants ----------
+const passe=(t,k=0)=>{const x=-2.9+((t*.55+k)%5.8);pose(dame,P+x,-2.75,PI/2,'doux');marche(dame,t,1.2,.38);const y=2.9-((t*.42+k+1.5)%5.8);pose(papy,P+y,-3.45,-PI/2,'doux');marche(papy,t,1.0,.32)};
+const enfant=t=>{pose(petite,P-1.35,-3.55,2.6,'joie');petite.corps.position.y+=.05*Math.abs(Math.sin(t*6));bras(petite,1,-1.75+.2*Math.sin(t*9),.3,-.3)};
+// les autres clowns, au téléphone eux aussi
+const CLOWNS=(t,n=2)=>{pose(ca,P-1.10,-.55,.42,'triste');em(ca,'triste',{ly:.6});CL(ca);tel(ca,TEL.ca,'vu',t);tete(ca,0,.28);if(n>1){pose(cb,P+1.12,-1.35,-.35,'triste');em(cb,'triste',{ly:.6});CL(cb);tel(cb,TEL.cb,'vu',t+1);tete(cb,0,.28)}};
+const GARS=(t,e='doux',o={},k=null,ec='coucou')=>{pose(gars,P,.75,.12,e);em(gars,e,{ly:.5,...o});if(k)CL(gars,k);tel(gars,TEL.gars,ec,t);tete(gars,0,.22)};
+// moi, assis au bord du lit
+const LIT=(t,e='doux',o={},k=null,ec='l0')=>{assis(moi,K-.62,-1.02,.14,e,.47);em(moi,e,{ly:.55,...o});if(k)CL(moi,k);tel(moi,TEL.moi,ec,t);tete(moi,0,.22)};
+const NEZ={nez:1},BL={nez:1,blanc:1,maq:.0},T3={nez:1,blanc:1,maq:1,tou:1,fra:1,ch:1};
+// Lina et ses amis, le soir
+const BANDE=(t,rit=0)=>{pose(amie,P-1.42,-.62,.85,'joie');pose(lina,P-.80,-.25,.22,'doux');pose(ami,P-.16,-.66,-.75,'joie');vers(amie,P-.8,-.25,.6);vers(ami,P-.8,-.25,.6);for(const c of[ami,amie]){ventre(c,.55);if(rit)RIR(c,t,.8);else{em(c,'joie',{open:.3+.3*Math.sin(t*3+c.ph)});}}};
+const LUI=(t,e='inquiet',o={},ec='l1')=>{pose(moi,P+1.02,.38,-.72,e);em(moi,e,o);CL(moi,T3);tel(moi,TEL.moi,ec,t);tete(moi,0,.22)};
+const LTEL=(t,on=1)=>{surcorps(TEL.lina,lina,.10,lina.tl*.80,.34,.80,PI,0);TEL.lina.e.material.map=SCR.notif;lina.g.updateMatrixWorld(true);const m=lina.corps.localToWorld(V(.12,lina.tl*.80-.05,.32));vise(lina,1,m.x,m.y,m.z,1.1);const n=lina.corps.localToWorld(V(-.14,lina.tl*.45,.20));vise(lina,-1,n.x,n.y,n.z,1.2)};
+// le banc d'Inès
+const SI=[1.70,-.245],SM=[.80,-.445],USE={nez:1,blanc:.94,maq:.9,coul:1,tou:1,fra:1,ch:1};
+const INES=(t,e='triste',o={},k=USE)=>{assis(ines,P+SI[0],SI[1],-.26,e,.26);em(ines,e,o);if(k)CL(ines,k)};
+const DEB=(t,e='inquiet',o={},k=T3)=>{pose(moi,P+.62,.42,1.05,e);em(moi,e,o);if(k)CL(moi,k);vers(moi,P+SI[0],SI[1],.6,.10)};
+const TP=[P+1.18,.80,.22],TR=-.55; // téléphone tendu par Inès
+const TEND=(k=1,s='i3')=>{const y=lerp(.55,TP[1],k);met(TEL.ines,TP[0]+.25*(1-k),y,TP[2],TR,-.10);TEL.ines.e.material.map=SCR[s];vise(ines,-1,TP[0]+.25*(1-k)+.035,y-.055,TP[2]-.055,.8)};
+const INS=(u,a=.60,b=.52,dy=-.01,f=30)=>{const n=[Math.sin(TR),.10,Math.cos(TR)],q=d=>[TP[0]+n[0]*d,TP[1]+n[1]*d+dy,TP[2]+n[2]*d];C([...q(a),TP[0],TP[1]+dy-.012,TP[2]],[...q(b),TP[0],TP[1]+dy-.012,TP[2]],u,f)};
+const ASS=(t,e='doux',o={},k=null)=>{assis(moi,P+SM[0],SM[1],-.16,e,.26);em(moi,e,o);if(k)CL(moi,k)};
 // ---------- plans ----------
-const T0=[0,2.72,4.45,6.35,8.40,10.90,13.10,16.42,18.45,19.80,21.52,22.90,23.92,25.96,27.50,29.92,32.08,33.70,35.20,36.15,38.28,41.10,42.38,44.00,45.10,47.45,48.70,50.10,52.20,53.30,54.20,57.02,58.62,61.02,63.12,65.76,67.22,68.95,70.92,74.55,76.42,78.25,80.45,82.65,85.25,87.95,90.18,91.62,92.95,95.95,97.68,99.20,101.45],FINF=103.9;
+const T0=[0,2.32,4.02,5.02,5.98,7.28,8.62,9.48,10.44,12.35,14.34,15.46,16.52,18.02,19.62,22.05,23.62,24.95,26.02,26.85,28.42,29.68,31.02,32.60,33.88,35.48,37.20,39.08,41.22,43.02,45.02,45.62,47.14,48.40,49.30,51.45,52.25,53.50,55.15,57.20,58.74,61.28,62.48,64.38,65.82,67.26,69.18,71.45,73.10,75.58,77.28,78.88,80.42,81.20,83.32,85.88,88.44],FINF=92.9;
 const PL_=[
-// 1. dans ma ville, si vous vous aimez
-(t,u)=>{place('soir',t);DUO(t);C([P+.10,1.55,6.3,P,1.30,-1],[P+.05,1.48,5.5,P,1.22,-1],u,46)},
-// 2. mais que chacun attend que l'autre fasse le premier pas
-(t,u)=>{place('soir',t);DUO(t);C([P-.75,1.30,4.0,P+.02,1.02,.4],[P-.45,1.28,3.8,P+.02,1.02,.4],u,44);const s=Math.sin(t*2.2);em(gars,'inquiet',{lx:.5,blush:1.4,ly:.3*s});em(dame,'inquiet',{lx:-.5,blush:1.4,ly:-.3*s})},
-// 3. vous vous transformez en pierre
-(t,u)=>{place('soir',t);const k=e01(t,4.6,6.0);DUO(4.5,lerp(-.03,1.75,k));gars.clin=dame.clin=k<.6;em(gars,'peur',{lx:.4});em(dame,'peur',{lx:-.4});C([P+.05,1.20,4.5,P,.95,.4],[P+.05,1.18,4.2,P,.97,.4],u,44)},
-// 4. sur la grande place, il y en a partout
-(t,u)=>{place('soir',t);DUO(4.5,3);C([P+1.5,1.1,5.6,P+.6,1.25,-3],[P-.6,3.3,7.6,P-.1,1.55,-4],u,48);pose(papy,P+.55,-2.66,2.6,'doux');ventre(papy);pose(petite,P-.15,-2.52,2.9,'joie')},
-// 5. des couples, face à face, la main tendue
-(t,u)=>{place('soir',t);C([P-1.1,1.35,3.0,P-2.0,1.02,-1.9],[P-2.5,1.35,2.75,P-2.36,1.04,-1.9],u,44)},
-// 6. il leur manquait un centimètre
-(t,u)=>{place('soir',t);C([P-2.05,1.12,.55,P-2.33,.98,-1.78],[P-2.20,1.05,-.35,P-2.33,.955,-1.78],sm(0,.85,u),36)},
-// 7. la pierre commence toujours par les pieds
-(t,u)=>{place('soir',t);const k=e01(t,13.6,15.7);pose(papy,P-.05,.95,.10,'inquiet');pierre(papy,lerp(-.03,.20,k));tete(papy,0,.34);em(papy,'surpris',{ly:.6,open:.2});papy.clin=0;C([P+.55,.42,3.1,P-.03,.24,.95],[P+.35,.62,3.3,P-.03,.55,.95],sm(.45,1,u),42);ventre(papy)},
-// 8. un matin, j'ai enlevé ma chaussette
-(t,u)=>{CHAM(t,0);C([K+.55,1.45,3.5,K-.35,.92,-1.1],[K+.40,1.40,3.1,K-.45,.90,-1.1],u,46)},
-// 9. mes orteils étaient gris
-(t,u)=>{CHAM(t,1);C([K-.12,.86,.95,K-.42,.58,-.55],[K-.16,.80,.60,K-.42,.58,-.55],u,40)},
-// 10. j'ai tapé dessus : toc, toc
-(t,u)=>{CHAM(t,2);C([K+.30,1.12,1.75,K-.48,.80,-.9],[K+.38,1.10,1.65,K-.48,.80,-.9],u,42)},
-// 11. j'aurais dû avoir peur
-(t,u)=>{CHAM(t,1);tete(moiP,.12,.12);em(moiP,'peur',{ly:.5,lx:.1});C([K-.25,1.32,1.7,K-.53,1.14,-1],[K-.28,1.31,1.5,K-.53,1.15,-1],u,42)},
-// 12. mais j'ai souri
-(t,u)=>{CHAM(t,1);tete(moiP,.12,-.02);em(moiP,'joie',{open:.35,blush:1.5});C([K-.28,1.31,1.5,K-.53,1.15,-1],[K-.29,1.31,1.4,K-.53,1.15,-1],u,42)},
-// 13. si je devenais de la pierre, ça voulait dire
-(t,u)=>{lieu('chambre');CHB();SCN.chambre.ferme.visible=true;pose(moiP,K+.40,-1.05,.70,'doux');moiP.D.p.value=-9;ventre(moiP,.6);vers(moiP,K+1.4,-1.5,.35,-.10);em(moiP,'doux',{lx:.4,blush:1.4});C([K-.55,1.45,3.0,K+.55,1.08,-1.3],[K-.25,1.42,2.5,K+.72,1.10,-1.3],u,45)},
-// 14. que Lina m'aimait aussi
-(t,u)=>{place('jour',t);foule(t);LINA(t,'doux',{lx:-.3,blush:1.5});vers(lina,P-1.3,2.5,.6);C([P+.55,1.22,3.3,P+1.12,.92,0],[P+.62,1.20,2.9,P+1.14,.94,0],u,43)},
-// 15. il suffisait d'aller lui parler
-(t,u)=>{place('jour',t);foule(t,1);LINA(t,'doux',{lx:-.4,blush:1.4});vers(lina,P-1.3,.4,.6);LUI(t,'inquiet',{lx:.45,blush:1.5},.75,.045);vers(moi,P+1.2,0,.6);corps(moi,q=>[q*.05,moi.tl*.62,moi.zf(moi.tl*.6)+.07]);C([P+.10,1.60,7.7,P+.12,1.15,-.6],[P+.12,1.55,7.2,P+.12,1.12,-.6],u,46)},
-// 16. si elle m'aime, elle a qu'à venir
-(t,u)=>{place('jour',t);LUI(t,'blase',{lx:.4,brow:-.3,bang:-.5,mouth:'moue'},.30,.045);croise(moi);tete(moi,.20,-.12);dit(moi,t,[30.02,30.7],[30.98,31.7]);C([P-0.75,1.32,3.4,P-0.92,1.08,.4],[P-0.78,1.30,3.0,P-0.94,1.10,.4],u,42)},
-// 17. alors j'ai attendu
-(t,u)=>{place('soir',t);foule(t);LINA(t,'doux',{lx:-.4,mouth:'plat'});vers(lina,P-1.3,.4,.6);LUI(t,'blase',{lx:-.3},.15,.07);croise(moi);tete(moi,-.25,0);C([P-.6,1.55,7.2,P+.10,1.10,-.6],[P+.05,1.52,7.2,P+.12,1.10,-.6],u,46)},
-// 18. la pierre est montée aux chevilles
-(t,u)=>{place('soir',t);LUI(t,'neutre',{},.35,lerp(.05,.125,e01(t,33.9,34.9)));HAN(moi);C([P-0.45,.40,2.45,P-0.98,.22,.45],[P-0.50,.42,2.25,P-0.98,.24,.45],u,42)},
-// 19. puis aux genoux
-(t,u)=>{place('jour',t);LUI(t,'inquiet',{ly:.6},.25,lerp(.125,.24,e01(t,35.2,36.0)));tete(moi,0,.22);HAN(moi);C([P-0.65,.80,3.5,P-0.98,.62,.45],[P-0.68,.82,3.7,P-0.98,.66,.45],u,44)},
-// 20. et elle, tous les jours, elle était là
-(t,u)=>{const m=t<36.95?'jour':t<37.6?'soir':'jour';place(m,t+(m==='soir'?3:0));foule(t,t<37?0:2);LINA(t,'doux',{lx:-.2});C([P-.2,1.75,7.0,P+.75,1.15,-.6],[P+.05,1.65,6.2,P+.85,1.10,-.6],u,45)},
-// 21. assise sur le même banc, une couverture sur les jambes
-(t,u)=>{place('jour',t);foule(t);PIG[2].visible=false;LINA(t,'doux',{lx:-.2,ly:.2});tete(lina,-.1,.10);C([P+2.35,1.10,3.6,P+1.22,.72,.05],[P+.55,1.12,3.7,P+1.18,.74,.05],u,42)},
-// 22. elle me regardait
-(t,u)=>{place('soir',t);LINA(t,'triste',{lx:-.5,wet:.7,mouth:'plat'});vers(lina,P-1.3,.9,.5);C([P+.62,1.22,2.6,P+1.12,1.06,0],[P+.66,1.21,2.3,P+1.13,1.07,0],u,40)},
-// 23. et elle se levait jamais
-(t,u)=>{place('soir',t);foule(t);LINA(t,'triste',{lx:-.4,mouth:'plat'});vers(lina,P-1.3,.4,.6);LUI(t,'triste',{lx:.45},.75,.20);vers(moi,P+1.2,0,.6);C([P+.12,1.50,7.0,P+.12,1.05,-.4],[P+.12,1.54,7.6,P+.12,1.08,-.6],u,46)},
-// 24. ça m'a vexé
-(t,u)=>{place('soir',t);LUI(t,'triste',{brow:-.7,bang:-1.2,mouth:'moue',lx:.4},.35,.20);croise(moi);tete(moi,.25,.02);C([P-0.75,1.30,2.9,P-0.94,1.12,.4],[P-0.78,1.29,2.6,P-0.95,1.13,.4],u,42)},
-// 25. j'ai fait semblant de pas la voir
-(t,u)=>{place('jour',t);LINA(t,'triste',{lx:-.5,ly:-.1,wet:.6,brow:.7,mouth:'o',open:.05});const x=lerp(.35,-.75,u);pose(moi,P+x,1.35,-1.35,'blase');pierre(moi,.20);marche(moi,t,1.2,.24);tete(moi,-.15,-.22);em(moi,'blase',{lx:-.3,brow:-.2,eye:.05,mouth:'moue'});vers(lina,P+x,1.35,.7,-.05);bras(lina,-1,-1.5,.25,-.35);C([P+.10,1.48,5.9,P+.25,1.02,.3],[P-.05,1.46,5.7,P+.10,1.02,.3],u,45)},
-// 26. quand je me suis retourné
-(t,u)=>{place('jour',t);const k=e01(t,47.75,48.35);pose(moi,P-.95,1.20,lerp(-1.1,.55,k),'blase');pierre(moi,.20);tete(moi,.25*k,0);em(moi,k>.6?'surpris':'blase',{lx:.4*k,open:.1});HAN(moi);C([P-.75,1.30,4.0,P-.93,1.08,1.2],[P-.75,1.29,3.8,P-.93,1.10,1.2],u,42)},
-// 27. elle pleurait
-(t,u)=>{place('jour',t);LINA(t,'triste',{lx:-.2,ly:.4,wet:1,tear:e01(t,48.7,49.7),mouth:'vague'});tete(lina,-.15,.16);C([P+.75,1.15,2.5,P+1.14,1.04,0],[P+.78,1.14,2.15,P+1.15,1.05,0],u,40)},
-// 28. et puis un soir, il s'est mis à neiger
-(t,u)=>{place('nuit',t);NEI(t,{n:e01(t,50.1,51.6)*.8+.2});LINA(t,'triste',{lx:-.2,ly:-.4});tete(lina,-.1,-.12);partent(t,0);C([P-.5,2.6,8.2,P+.1,2.0,-3],[P-.1,2.1,7.5,P+.35,1.55,-2],u,48)},
-// 29. tout le monde est rentré
-(t,u)=>{place('nuit',t);NEI(t);LINA(t,'triste',{lx:-.3});partent(t,1);C([P-.5,1.55,6.2,P+.1,1.10,-.6],[P-.3,1.55,6.3,P+.2,1.10,-.6],u,46)},
-// 30. sauf elle
-(t,u)=>{place('nuit',t);NEI(t);LINA(t,'triste',{lx:-.2,wet:.6});C([P+.35,1.45,5.6,P+1.0,.98,-.4],[P+.42,1.42,5.1,P+1.05,.98,-.4],u,45)},
-// 31. la neige tombait sur ses cheveux, et elle bougeait pas
-(t,u)=>{place('nuit',t);NEI(t);LINA(t,'triste',{lx:-.1,ly:.3,wet:.8,mouth:'plat'});lina.neige.visible=true;tete(lina,-.12,.10);lina.clin=0;C([P+1.95,1.40,3.0,P+1.18,1.02,0],[P+.80,1.32,2.8,P+1.16,1.04,0],u,41)},
-// 32. j'ai traîné mes jambes jusqu'à elle
-(t,u)=>{place('nuit',t);NEI(t);LINA(t,'triste',{lx:-.3,wet:.8},1);lina.neige.visible=true;const x=lerp(-1.25,-.45,u),w=t*PI*2.2;pose(moi,P+x,.62,1.05,'inquiet');pierre(moi,.22);for(const q of[-1,1]){moi.jambe[q].rotation.x=.20*Math.sin(w+(q>0?PI:0));}moi.corps.rotation.x=.16;moi.corps.rotation.z=.07*Math.sin(w);HAN(moi);vers(moi,P+1.2,0,.6);em(moi,'inquiet',{lx:.4,wet:.6,mouth:'o',open:.2});C([P+.0,1.34,6.9,P+.10,.95,0],[P+.25,1.32,6.3,P+.32,.95,0],u,45)},
-// 33. le vent a soulevé la couverture
-(t,u)=>{place('nuit',t);NEI(t,{vz:0});const k=e01(t,59.0,60.7),q=cl((t-59.0)/1.9);DEUX(t);em(lina,'inquiet',{lx:-.4,wet:1});lina.g.updateMatrixWorld(true);const m=lina.corps.localToWorld(V(0,.10,.19));met(PLD,m.x+2.4*q*q,m.y+.95*Math.sin(q*PI*.62)*(q>0?1:0)+.0,m.z+.65*Math.sin(q*PI*.5),BR+.9*q,-.9*q,-1.1*q);PLD.visible=q<1;corps(lina,q2=>[-q2*.02+q2*.09,lina.tl*.62,lina.zf(lina.tl*.6)+.10]);em(moi,t>59.8?'surpris':'inquiet',{lx:.4,ly:.4,open:.3});HAN(moi);C([P+.70,1.42,5.3,P+.85,.92,.1],[P+.72,1.38,4.9,P+.85,.90,.1],u,45)},
-// 34. et là, j'ai compris
-(t,u)=>{place('nuit',t);NEI(t);DEUX(t);moi.g.rotation.y=0.95;HAN(moi);tete(moi,.10,.05);em(moi,'peur',{lx:.3,ly:.7,wet:1,eye:1.14});C([P+1.85,1.26,1.85,P+.40,1.11,.36],[P+1.52,1.25,1.52,P+.40,1.12,.36],u,41)},
-// 35. elle était en pierre, jusqu'à la taille
-(t,u)=>{place('nuit',t);NEI(t);DEUX(t);HAUT();tete(lina,-.20,.04);em(lina,'triste',{lx:-.4,wet:1});C([P+1.72,.70,3.0,P+1.32,.36,.2],[P+1.64,1.12,3.4,P+1.33,.78,.1],sm(.05,.8,u),42)},
-// 36. c'est pas qu'elle voulait pas venir
-(t,u)=>{place('nuit',t);NEI(t);DEUX(t);HAUT();em(moi,'triste',{lx:.4,ly:.4,wet:1,tear:.5});em(lina,'triste',{lx:-.4,wet:1});ventre(moi,.6);C([P+.15,1.36,4.9,P+.80,.92,.1],[P+.35,1.34,4.7,P+.82,.92,.1],u,44)},
-// 37. c'est qu'elle pouvait plus
-(t,u)=>{place('nuit',t);NEI(t);DEUX(t);HAUT();tete(lina,-.28,.14);em(lina,'triste',{lx:-.3,ly:.4,wet:1,tear:.7});C([P+1.50,1.18,2.75,P+1.19,.98,0],[P+1.48,1.17,2.45,P+1.18,1.0,0],u,41)},
-// 38. pourquoi tu m'as rien dit ?
-(t,u)=>{place('nuit',t);NEI(t);DEUX(t);HAUT();moi.g.rotation.y=1.0;HAN(moi);tete(moi,.10,.05);em(moi,'triste',{lx:.35,ly:.2,wet:1,tear:.8});dit(moi,t,[69.05,70.3]);C([P+1.62,1.25,1.62,P+.40,1.11,.36],[P+1.5,1.25,1.5,P+.40,1.12,.36],u,41)},
-// 39. j'avais peur que tu viennes par pitié
-(t,u)=>{place('nuit',t);NEI(t);DEUX(t);HAUT();const s=e01(t,72.7,73.2);tete(lina,-.30+.12*s,-.02+.14*s,.03);em(lina,'emu',{lx:-.45+.3*s,ly:-.1+.5*s,wet:1,tear:e01(t,72,73.5),mouth:'vague'});dit(lina,t,[71.0,71.75],[72.35,73.9]);C([P+1.50,1.18,2.55,P+1.18,1.02,0],[P+1.46,1.17,2.1,P+1.17,1.05,0],u,40)},
-// 40. la pierre montait, ses bras
-(t,u)=>{place('nuit',t);NEI(t);const k=e01(t,74.7,76.3);DEUX(t,lerp(.55,.80,k));HAUT();em(lina,'peur',{lx:-.4,wet:1});em(moi,'peur',{lx:.4,wet:1});ventre(moi,.6);C([P+.45,1.32,4.5,P+.86,.94,.1],[P+.55,1.30,4.1,P+.88,.95,.1],u,43)},
-// 41. ses épaules, son cou
-(t,u)=>{place('nuit',t);NEI(t);DEUX(t,lerp(.80,.985,e01(t,76.4,77.9)));HAUT();tete(lina,-.30,-.05);em(lina,'peur',{lx:-.4,wet:1,tear:1});C([P+1.50,1.16,2.7,P+1.18,.98,0],[P+1.46,1.16,2.3,P+1.17,1.02,0],u,41)},
-// 42. alors j'ai pris sa main, et je l'ai dit
-(t,u)=>{place('nuit',t);NEI(t);DEUX(t,.985);HAUT();MAIN_(e01(t,78.4,79.2));em(lina,'triste',{lx:-.4,wet:1,tear:1});em(moi,'triste',{lx:.4,wet:1,tear:.8});C([P+.40,1.28,3.9,P+.80,.95,.2],[P+.50,1.25,3.6,P+.82,.96,.2],sm(0,.9,u),42)},
-// 43. je t'aime, Lina
-(t,u)=>{place('nuit',t);NEI(t);DEUX(t,1.0);HAUT();MAIN_();moi.g.rotation.y=1.0;tete(moi,.15,.02);em(moi,'emu',{lx:.35,wet:1,tear:1,mouth:'vague'});dit(moi,t,[80.6,81.7]);C([P+1.62,1.24,1.62,P+.40,1.11,.36],[P+1.42,1.24,1.42,P+.40,1.12,.36],u,40)},
-// 44. rien, elle bougeait plus
-(t,u)=>{place('nuit',t);NEI(t);const k=e01(t,82.65,83.6);DEUX(t,lerp(1.0,1.75,k));HAUT();MAIN_();lina.clin=0;tete(lina,-.35,-.02);em(lina,'emu',{lx:-.3,eye:k>.75?.05:1,mouth:'plat',wet:k>.6?0:1});const s=e01(t,83.9,84.9);tete(moi,.35-.1*s,.10+.28*s);em(moi,'triste',{lx:.3,ly:.5*s,eye:s>.7?.05:1,wet:1,tear:1});C([P+.55,1.32,3.7,P+.80,.98,.1],[P+.45,1.42,4.9,P+.80,.98,.1],u,43)},
-// 45. un craquement
-(t,u)=>{place('nuit',t);NEI(t);const k=.55*e01(t,86.35,86.6)+.45*e01(t,86.95,87.3);DEUX(t,3);HAUT();MAIN_();lina.D.c.value=k;lina.clin=0;tete(lina,-.35,-.02);em(lina,'emu',{eye:.05,mouth:'plat',wet:0});C([P+1.50,1.18,2.8,P+1.10,1.0,0],[P+1.46,1.17,2.4,P+1.12,1.02,0],u,41);secoue(t,86.4,.02);secoue(t,87.0,.02)},
-// 46. la pierre est tombée, d'abord la sienne
-(t,u)=>{place('nuit',t);NEI(t);const o=88.45,k=e01(t,o,o+.35);DEUX(t,k>=1?-9:lerp(1.75,-.1,k));HAUT();MAIN_();lina.D.c.value=t<o+.4?1:0;eclats(t,[[P+BX-.05,BZ+.10,.3,1.2,o]]);lueurs(t,P+BX,BZ+.1,k*(1-e01(t,89.6,90.2)),1.6,0xffd890,.35);const s=e01(t,89.0,89.3);lina.clin=0;tete(lina,-.35,-.04);em(lina,'surpris',{lx:-.4,eye:s<.4?.05:1.1,wet:1,mouth:s<.4?'plat':'o',open:.2});tete(moi,.35,0);em(moi,s>.3?'surpris':'triste',{lx:.4,wet:1,tear:.8,open:.3});C([P+.40,1.36,4.7,P+.80,.95,.1],[P+.45,1.32,4.2,P+.80,.95,.1],u,43);secoue(t,o)},
-// 47. puis la mienne
-(t,u)=>{place('nuit',t);NEI(t);const o=90.45,k=e01(t,o,o+.25);DEUX(t,-9,k>=1?-9:lerp(.22,-.05,k));HAUT();MAIN_();moi.D.c.value=t<o+.3?e01(t,90.2,90.4):0;em(lina,"emu",{lx:-.4,wet:1,tear:.5});tete(lina,.1,-.2);eclats(t,[[P+PRES[0],PRES[1],.02,.24,o]]);tete(moi,.15,.35);em(moi,'surpris',{ly:.7,lx:.2,wet:1,open:.3});C([P+.80,1.05,4.7,P+.80,.78,.2],[P+.80,1.02,4.4,P+.80,.78,.2],u,43);secoue(t,o,.02)},
-// 48. elle s'est levée
-(t,u)=>{place('nuit',t);NEI(t);const k=e01(t,91.65,92.5);if(k<.5){LINA(t,'emu',{lx:-.3},0);lina.g.position.y+=.10*k*2}else{pose(lina,P+lerp(1.12,1.05,k),lerp(.25,.58,k),lerp(-.4,-1.0,k),'emu')}lina.neige.visible=true;lina.corps.rotation.x=.30*Math.sin(PI*k);em(lina,'emu',{lx:-.3,wet:1,tear:.6});pose(moi,P-.05,.50,1.20,'emu');vers(moi,P+1.1,.4,.5);em(moi,'emu',{lx:.4,wet:1,tear:.8,mouth:'o',open:.1});bras(moi,1,-.4,.1,-.4);C([P+.45,1.45,5.3,P+.55,1.0,.2],[P+.45,1.42,4.9,P+.55,1.0,.2],u,44)},
-// 49. et le premier pas, c'est elle qui l'a fait
-(t,u)=>{place('nuit',t);NUIT({exp:1.16});NEI(t);const k=e01(t,93.1,94.3),h=e01(t,94.2,94.9);DEBOUT(t,lerp(1.05,.74,k));if(k>0&&k<1){lina.jambe[1].rotation.x=-.75*Math.sin(PI*k);lina.jambe[-1].rotation.x=.35*Math.sin(PI*k);lina.corps.position.y+=.03*Math.sin(PI*k)}em(lina,'emu',{lx:-.4,wet:1,tear:.7,eye:h>.8?.05:1});em(moi,'emu',{lx:.4,wet:1,tear:1,eye:h>.9?.05:1});vise(moi,1,P+lerp(.42,.335,h),lerp(.70,.76,h),.80,1);vise(lina,-1,P+lerp(.66,.415,h),lerp(.70,.76,h),.82,1);lueurs(t,P+.4,.5,h,1.9,0xffd890,.6);C([P+.42,.62,4.6,P+.40,.52,.5],[P+.40,1.28,4.6,P+.38,1.02,.5],sm(.1,.6,u),43)},
-// 50. la personne à qui tu penses, là
-(t,u)=>{place('aube',t);NEI(t,{n:.45});pose(moi,P-.30,.95,.12,'doux');pose(lina,P+.46,.80,-.30,'doux');vers(lina,P-.3,.95,.35);em(lina,'joie',{open:.2});em(moi,'doux',{});ventre(lina);dit(moi,t,[96.12,97.5]);tete(moi,.0,0);bras(moi,-1,-.35,.1,-.7);C([P+.05,1.36,4.6,P+.06,1.05,.8],[P+.0,1.34,4.1,P+.02,1.07,.8],u,43)},
-// 51. tu crois qu'elle s'en fout
-(t,u)=>{place('aube',t);NEI(t,{n:.45});C([P-3.7,1.35,1.9,P-2.45,1.10,-1.9],[P-3.2,1.33,1.6,P-2.40,1.10,-1.9],u,44)},
-// 52. et si elle attendait juste que tu viennes ?
-(t,u)=>{place('aube',t);NEI(t,{n:.45});const k=e01(t,100.3,101.3);C([P-2.25,1.06,-.45,P-2.33,.965,-1.78],[P-2.30,1.02,-.75,P-2.33,.955,-1.78],u,34);lueurs(t,P-2.33,-1.75,k,1.5,0xffd890,.25)},
-// 53. la grande place, à l'aube
-(t,u)=>{place('aube',t);NEI(t,{n:.45});AUBE({noir:sm(FINF-.6,FINF-.05,t)});pose(moi,P-.02,.50,1.15,'joie');pose(lina,P+.70,.56,-1.15,'joie');vers(moi,P+.7,.5,.5);vers(lina,P,.5,.5);em(moi,'joie',{open:.3});em(lina,'joie',{open:.3});for(const [c,q,x] of[[moi,1,.31],[lina,-1,.39]])vise(c,q,P+x,.74,.82,1);C([P+.30,1.45,5.4,P+.25,1.10,-.4],[P+.05,2.7,8.6,P+.05,1.9,-3],u,46)}];
+// 1. dans ma ville, celui qui écrit toujours en premier
+(t,u)=>{fete('jour',t);passe(t);enfant(t);CLOWNS(t);GARS(t,'doux',{blush:1.3});C([P+.10,1.62,6.7,P,1.35,-1.4],[P+.05,1.50,5.7,P,1.25,-1.2],u,46)},
+// 2. se transforme en clown
+(t,u)=>{fete('jour',t);passe(t);CLOWNS(t,1);const k=e01(t,3.0,3.5);tete(ca,.1*k,.28-.30*k);em(ca,'triste',{ly:.6*(1-k),wet:1,tear:.5*k});C([P-.60,1.28,2.9,P-1.08,1.02,-.55],[P-.66,1.26,2.5,P-1.08,1.05,-.55],u,44)},
+// 3. au premier coucou
+(t,u)=>{fete('jour',t);GARS(t,'joie',{open:.3,blush:1.5});C([P+.30,1.32,3.6,P+.02,1.02,.75],[P+.26,1.30,3.3,P+.02,1.04,.75],u,44)},
+// 4. sans retour
+(t,u)=>{fete('jour',t);GARS(t,'doux',{},null,'vu');POV(gars,u,31,29)},
+// 5. son nez devient rouge
+(t,u)=>{fete('jour',t);const n=pop(t,6.30);GARS(t,t>6.3?'surpris':'inquiet',{open:.3,ly:.3,lx:0},{nez:n},'vu');tete(gars,0,.02);C([P+.16,1.28,2.65,P+.02,1.16,.75],[P+.14,1.27,2.3,P+.02,1.18,.75],u,42);secoue(t,6.32,.012)},
+// 6. au deuxième, son visage devient blanc
+(t,u)=>{fete('jour',t);const k=e01(t,7.75,8.55);GARS(t,'inquiet',{ly:.3},{nez:1,blanc:k},'vu');tete(gars,-.10,.04);C([P-.30,1.28,2.6,P,1.15,.75],[P-.34,1.27,2.4,P,1.16,.75],u,42)},
+// 7. devient blanc
+(t,u)=>{fete('jour',t);const k=e01(t,8.65,9.25);GARS(t,'peur',{},{nez:1,blanc:1,maq:k},'vu');tete(gars,.05,0);C([P+.02,1.27,2.05,P,1.19,.75],[P+.02,1.27,1.95,P,1.19,.75],u,40)},
+// 8. au dixième
+(t,u)=>{fete('jour',t);passe(t);GARS(t,'triste',{},{nez:1,blanc:1,maq:1,tou:pop(t,9.6),fra:pop(t,9.95)},'vu');C([P+.10,1.38,4.6,P,1.05,.6],[P+.08,1.36,4.3,P,1.04,.6],u,44)},
+// 9. ses chaussures sont énormes
+(t,u)=>{fete('jour',t);const a=pop(t,10.85);GARS(t,'surpris',{ly:.9,open:.3},{nez:1,blanc:1,maq:1,tou:1,fra:1,ch:a},'vu');C([P+.38,.52,2.75,P,.24,.8],[P+.30,1.10,4.5,P,.90,.7],sm(.45,1,u),44);secoue(t,10.88,.02)},
+// 10. et malgré ça, certains continuent
+(t,u)=>{fete('soir',t);CLOWNS(t);GARS(t,'triste',{wet:.6},PLEIN,'vu');C([P-1.0,1.50,6.4,P,1.20,-.8],[P-.4,1.50,6.4,P,1.20,-.8],u,46)},
+// 11. encore à écrire
+(t,u)=>{fete('nuit',t);GARS(t,'triste',{wet:.8},PLEIN,'vu');C([P+.55,1.30,3.1,P+.02,1.02,.75],[P+.48,1.28,2.8,P+.02,1.04,.75],u,43)},
+// 12. alors qu'on les prend de haut
+(t,u)=>{fete('nuit',t);GARS(t,'triste',{},PLEIN,'vu');gars.g.position.x=P+.45;gars.g.rotation.y=-.75;tel(gars,TEL.gars,'vu',t);vers(gars,P-.6,.3,.5,-.05);em(gars,'emu',{lx:-.4,wet:1});const x=lerp(-.10,-.95,u);pose(dame,P+x,.05,-PI/2+.35,'blase');marche(dame,t,1.2,.36);tete(dame,.25,-.34);em(dame,'blase',{lid:.55,lx:.3,mouth:'moue',brow:.5});C([P-.10,1.42,5.3,P-.10,1.05,.2],[P-.15,1.40,5.1,P-.15,1.05,.2],u,45)},
+// 13. et qu'on ne répond pas
+(t,u)=>{fete('nuit',t);GARS(t,'triste',{},PLEIN,'vu');POV(gars,u,30,27);TEL.gars.e.material.map=SCR.vu},
+// 14. moi, je me moquais d'eux
+(t,u)=>{fete('jour',t);passe(t,2);pose(cb,P+.78,.30,-.55,'triste');em(cb,'triste',{ly:.7,wet:.7});CL(cb);tel(cb,TEL.cb,'vu',t);tete(cb,0,.30);pose(moi,P-.62,.72,.75,'joie');RIR(moi,t,.8);vers(moi,P+.78,.3,.45,-.1);pointe(moi,1,P+.78,1.05,.3);C([P-.05,1.42,5.3,P+.05,1.05,.3],[P,1.40,5.0,P+.06,1.05,.3],u,45)},
+// 15. jusqu'au matin où je me suis vu dans le miroir
+(t,u)=>{MIR(t,0);C([B+.80,1.50,2.6,B-.10,1.18,-1.9],[B+.62,1.42,1.35,B-.10,1.28,-2.2],sm(0,.95,u),46)},
+// 16. j'avais le nez rouge
+(t,u)=>{MIR(t,1);moi.fantome=0;C([B+.36,1.38,.10,B-.02,1.30,-2.6],[B+.33,1.37,-.15,B-.02,1.30,-2.6],u,38)},
+// 17. c'était à cause de Lina
+(t,u)=>{fete('jour',t);passe(t,1);pose(lina,P-.05,.25,.10,'doux');em(lina,'doux',{blush:1.2,lx:.2});tete(lina,.16+.18*Math.sin((t-23.6)*1.7),-.05,.06);bras(lina,1,-2.2,.55,-1.5);bras(lina,-1,.05,.12);C([P-.40,1.36,4.0,P-.03,1.06,.2],[P-.15,1.33,3.2,P-.02,1.12,.2],u,43)},
+// 18. je lui écrivais
+(t,u)=>{chb(1);LIT(t,'doux',{blush:1.5},NEZ);C([K+.55,1.45,3.5,K-.30,.95,-1.1],[K+.35,1.42,3.2,K-.36,.95,-1.1],u,46)},
+// 19. « Bien rentrée ? »
+(t,u)=>{chb(1);LIT(t,'doux',{},NEZ);POV(moi,u,31,29)},
+// 20. trois jours après
+(t,u)=>{const j=Math.floor((t-26.85)/.262),n=j%2;chb(n);LIT(t,j<4?'inquiet':'triste',{ly:.5,wet:j>3?.5:0},NEZ,'l1');const q=[.0,.14,-.12,.10,-.08,.05][j%6];moi.corps.rotation.z=q;tete(moi,q,.22,-q);C([K+.20,1.38,2.9,K-.42,1.00,-1.1],[K+.16,1.36,2.6,K-.44,1.00,-1.1],u,44)},
+// 21. elle répondait : « mdr »
+(t,u)=>{chb(0);LIT(t,'doux',{},NEZ,'l2');POV(moi,u,30,25)},
+// 22. et moi, j'étais content
+(t,u)=>{chb(0);LIT(t,'joie',{},NEZ,'l2');RIR(moi,t,.7,{blush:1.6});moi.corps.position.y+=.03*Math.abs(Math.sin(t*7));surcorps(TEL.moi,moi,0,moi.tl*.55,.27,.15,0,0);corps(moi,q=>[q*.07,moi.tl*.52,.30]);for(const q of[-1,1])moi.jambe[q].rotation.x=-1.45+.22*Math.sin(t*9+q);C([K+.10,1.36,2.6,K-.50,1.02,-1.1],[K+.06,1.35,2.35,K-.50,1.03,-1.1],u,44)},
+// 23. pour trois lettres
+(t,u)=>{chb(0);const k=e01(t,31.4,32.3);LIT(t,k>.5?'triste':'doux',{ly:.5,mouth:k>.5?'plat':'sourire',wet:k*.6},NEZ,'l2');tete(moi,.05,.16);C([K-.10,1.36,1.55,K-.56,1.20,-1.0],[K-.14,1.35,1.25,K-.56,1.21,-1.0],u,42)},
+// 24. alors j'ai continué
+(t,u)=>{fete('soir',t);passe(t);const x=lerp(-.9,.35,u);pose(moi,P+x,.62,1.05,'doux');marche(moi,t,1.3,.42);em(moi,'doux',{ly:.5});CL(moi,NEZ);tel(moi,TEL.moi,'l1',t);tete(moi,0,.22);C([P-.35,1.45,5.4,P-.15,1.05,0],[P+.10,1.43,5.4,P+.20,1.05,0],u,45)},
+// 25. mon visage est devenu blanc
+(t,u)=>{fete('soir',t);const k=e01(t,34.1,35.0);pose(moi,P+.35,.62,.22,'inquiet');em(moi,'inquiet',{ly:.2,wet:.4});CL(moi,{nez:1,blanc:k,maq:e01(t,34.6,35.3)});tel(moi,TEL.moi,'l1',t,0);tete(moi,-.05,.04);C([P+.55,1.28,2.35,P+.36,1.17,.62],[P+.52,1.27,2.0,P+.36,1.19,.62],u,41)},
+// 26. dans la rue, les gens riaient
+(t,u)=>{fete('jour',t);RUEV(t);const x=lerp(-.30,.28,u);pose(moi,P+x,.95,.95,'triste');marche(moi,t,1.2,.34);HAN(moi);em(moi,'triste',{lx:-.3,wet:.5});CL(moi,T3);tete(moi,-.35,.12);C([P+.05,1.60,6.7,P,1.12,-.3],[P+.05,1.55,6.3,P,1.12,-.3],u,46)},
+// 27. et le pire, c'est que moi aussi
+(t,u)=>{fete('jour',t);RUEV(t);pose(moi,P+.28,.95,.12,'joie');CL(moi,T3);const k=e01(t,37.7,38.2);if(k>.4)RIR(moi,t,1);else{em(moi,'triste',{wet:.8,mouth:'vague'})}ventre(moi,.55);C([P+.18,1.42,4.7,P+.24,1.05,.7],[P+.20,1.38,3.9,P+.26,1.06,.7],u,44)},
+// 28. un clown, quand il a envie de pleurer
+(t,u)=>{fete('soir',t);pose(moi,P+.0,.55,.12,'triste');CL(moi,T3);HAN(moi);em(moi,'triste',{wet:1,tear:e01(t,39.7,41.1),mouth:'vague',ly:.1});C([P+.10,1.30,3.0,P,1.14,.55],[P+.05,1.28,2.1,P,1.19,.55],u,42)},
+// 29. il éclate de rire
+(t,u)=>{fete('soir',t);pose(moi,P+.0,.55,.12,'joie');CL(moi,{...T3,coul:.45});ventre(moi,.55);RIR(moi,t,1.2,{tear:1});if(t<41.45)em(moi,'triste',{wet:1,tear:1,mouth:'vague'});C([P+.05,1.32,2.5,P,1.16,.55],[P+.05,1.36,3.8,P,1.06,.55],sm(.1,.9,u),43)},
+// 30. un soir, je l'ai vue avec ses amis
+(t,u)=>{fete('nuit',t);BANDE(t);em(lina,'joie',{open:.3+.3*Math.sin(t*4)});vers(lina,P-.2,-.6,.4);LUI(t,'emu',{lx:-.45,wet:.6});vers(moi,P-.8,-.25,.5);C([P-.35,1.75,7.6,P-.15,1.30,-1.2],[P-.15,1.60,6.9,P-.12,1.15,-.8],u,46)},
+// 31. je lui ai écrit
+(t,u)=>{fete('nuit',t);LUI(t,'doux',{ly:.5,blush:1.4},'l0');C([P+.80,1.34,3.6,P+1.00,1.04,.4],[P+.82,1.33,3.4,P+1.00,1.05,.4],u,43)},
+// 32. son téléphone a sonné
+(t,u)=>{fete('nuit',t);BANDE(t);vers(lina,P-.2,-.6,.4);em(lina,'joie',{open:.3});if(t>45.85){LTEL(t);tete(lina,.05,.18);em(lina,'neutre',{ly:.6})}C([P-.60,1.45,4.7,P-.78,1.05,-.4],[P-.64,1.42,4.3,P-.79,1.06,-.4],u,45);if(t<46.4)TEL.lina.position.x+=.006*Math.sin(t*90);LUI(t,'emu',{lx:-.45,wet:.6})},
+// 33. elle a regardé mon nom
+(t,u)=>{fete('nuit',t);BANDE(t);LTEL(t);tete(lina,.05,.20);em(lina,'blase',{ly:.6,lid:.35});TEL.lina.visible=true;C([P-.86,1.36,-.60,P-.66,.86,.16],[P-.86,1.34,-.56,P-.66,.88,.16],u,34);POVL(u)},
+// 34. et elle a dit
+(t,u)=>{fete('nuit',t);LUI(t,'emu',{lx:-.45,wet:1,blush:1.5});vers(moi,P-.8,-.25,.35);C([P+.72,1.30,2.75,P+.98,1.12,.4],[P+.76,1.29,2.45,P+.98,1.14,.4],u,42)},
+// 35. « c'est rien, c'est le clown »
+(t,u)=>{fete('nuit',t);const r=t>50.95;BANDE(t,r);em(lina,'blase',{lid:.45,brow:.3,mouth:'sourire',lx:.3});tete(lina,.28+.06*Math.sin(t*5),-.08,.05);dit(lina,t,[49.42,49.7],[49.8,50.2],[50.58,51.32]);LTEL(t);TEL.lina.visible=true;if(r&&!lina.parle)em(lina,'joie',{open:.6});C([P-.62,1.42,4.2,P-.80,1.07,-.35],[P-.68,1.36,3.0,P-.80,1.12,-.35],sm(0,.8,u),44)},
+// 36. (silence)
+(t,u)=>{fete('nuit',t);LUI(t,'triste',{lx:-.2,wet:1,tear:.4,mouth:'plat',eye:1.1});vers(moi,P-.8,-.25,.3);C([P+.76,1.29,2.35,P+.98,1.15,.4],[P+.78,1.29,2.2,P+.98,1.16,.4],u,41)},
+// 37. je suis parti en riant
+(t,u)=>{fete('nuit',t);BANDE(t,1);RIR(lina,t,.7);const x=lerp(1.05,1.75,u);pose(moi,P+x,lerp(.6,1.1,u),1.0,'joie');marche(moi,t,1.6,.5);HAN(moi);CL(moi,{...T3,coul:.4});RIR(moi,t,1,{tear:1});C([P+.1,1.55,6.4,P+.2,1.10,-.2],[P+.25,1.52,6.6,P+.35,1.08,0],u,46)},
+// 38. sans pouvoir m'arrêter
+(t,u)=>{fete('nuit',t);const x=lerp(-1.0,-.35,u);pose(moi,P+x,.75,.75,'joie');marche(moi,t,1.6,.45);HAN(moi);CL(moi,{...T3,coul:.6});RIR(moi,t,1.2,{tear:1});C([P-.75,1.34,3.7,P-.75,1.08,.7],[P-.10,1.32,3.5,P-.22,1.10,.7],u,43)},
+// 39. sur un banc, il y avait un autre clown
+(t,u)=>{fete('nuit',t);INES(t,'triste',{eye:.05});corps(ines,q=>[q*.06,ines.tl*.45,.30]);tete(ines,.0,.62);const x=lerp(-1.15,-.30,sm(0,.75,u));pose(moi,P+x,.75,1.2,'joie');const a=1-e01(t,56.2,56.8);marche(moi,t,1.4,.42*a+.001);HAN(moi);CL(moi,{...T3,coul:.6});if(a>.5)RIR(moi,t,.8,{tear:1});else em(moi,'surpris',{lx:.4,open:.3,tear:.6});vers(moi,P+SI[0],SI[1],.5);C([P-.05,1.62,7.3,P+.20,1.15,-.8],[P+.20,1.52,6.7,P+.32,1.08,-.5],u,46)},
+// 40. encore plus abîmé que moi
+(t,u)=>{fete('nuit',t);INES(t,'triste',{eye:.05});corps(ines,q=>[q*.06,ines.tl*.45,.30]);tete(ines,.0,.55);C([P+1.35,.55,2.9,P+1.62,.42,0],[P+1.40,1.12,2.9,P+1.64,.86,-.1],sm(0,.95,u),42)},
+// 41. c'était Inès, ma meilleure amie
+(t,u)=>{fete('nuit',t);const k=e01(t,58.8,59.7);INES(t,'triste',{wet:1,tear:.9,lx:-.35*k,eye:k<.2?.05:1});corps(ines,q=>[q*.06,ines.tl*.45,.30]);tete(ines,-.30*k,.55-.55*k);C([P+1.42,1.18,2.8,P+1.64,.92,-.1],[P+1.44,1.17,2.15,P+1.64,1.02,-.1],u,41)},
+// 42. « Qui t'a fait ça ? »
+(t,u)=>{fete('nuit',t);INES(t,'triste',{wet:1,tear:.9,lx:-.4});corps(ines,q=>[q*.06,ines.tl*.45,.30]);vers(ines,P+.62,.42,.55,-.08);DEB(t,'inquiet',{lx:.35,ly:.2,wet:.8});HAN(moi);dit(moi,t,[61.35,62.25]);C([P+.75,1.42,5.2,P+1.10,1.0,0],[P+.80,1.38,4.8,P+1.12,1.0,0],u,44)},
+// 43. elle m'a montré son téléphone
+(t,u)=>{fete('nuit',t);INES(t,'triste',{wet:1,tear:.9,lx:-.4});vers(ines,P+.62,.42,.5,-.05);ines.g.updateMatrixWorld(true);const m=ines.corps.localToWorld(V(.10,ines.tl*.4,.28));vise(ines,1,m.x,m.y,m.z,1.2);TEND(e01(t,62.7,63.5),'i1');DEB(t,'inquiet',{lx:.35,ly:.4,wet:.8});HAN(moi);C([P+.85,1.38,4.7,P+1.12,1.0,0],[P+.92,1.24,3.8,P+1.14,.98,0],sm(.1,1,u),44)},
+// 44. « Bien rentré ? »
+(t,u)=>{fete('nuit',t);INES(t,'triste',{wet:1,tear:.9});TEND(1,'i1');INS(u,.62,.56)},
+// 45. « T'as mangé ? »
+(t,u)=>{fete('nuit',t);INES(t,'triste',{wet:1,tear:.9});TEND(1,'i2');INS(u,.56,.52)},
+// 46. « Tu me manques. »
+(t,u)=>{fete('nuit',t);INES(t,'triste',{wet:1,tear:.9});TEND(1,'i3');INS(u,.52,.48)},
+// 47. tous les jours, depuis un an
+(t,u)=>{fete('nuit',t);INES(t,'triste',{wet:1,tear:.9});TEND(1,'an');SCR.an.offset.y=1-800/3900-(3100/3900)*sm(.02,.95,u);INS(u,.52,.52)},
+// 48. c'était à moi qu'elle écrivait
+(t,u)=>{fete('nuit',t);INES(t,'triste',{wet:1,tear:.9});TEND(1,'moi');INS(u,.56,.46,.014)},
+// 49. et j'avais jamais répondu
+(t,u)=>{fete('nuit',t);INES(t,'triste',{wet:1,tear:1,lx:-.4});vers(ines,P+.62,.42,.55,-.08);corps(ines,q=>[q*.06,ines.tl*.45,.30]);DEB(t,'triste',{lx:.35,wet:1,tear:e01(t,73.2,74.2),mouth:'vague'},{...T3,coul:.8});HAN(moi);vers(moi,P+SI[0],SI[1],.35,.12+.18*e01(t,74.2,75.2));C([P+.85,1.36,4.4,P+1.10,1.0,0],[P+.62,1.30,3.6,P+.92,1.06,.1],u,43)},
+// 50. j'ai supprimé le numéro de Lina
+(t,u)=>{fete('nuit',t);pose(moi,P+.45,.70,.10,'triste');CL(moi,{...T3,fra:0});tel(moi,TEL.moi,t<76.75?'sup':'fini',t,0);const k=e01(t,76.2,76.65)*(1-e01(t,76.8,77.1));moi.g.updateMatrixWorld(true);const m=moi.corps.localToWorld(V(lerp(.078,.030,k),moi.tl*TY-.035+.012*k,TZ-.035-.01*k));vise(moi,1,m.x,m.y,m.z,1.2);index(moi,1,k);POV(moi,u,31,29)},
+// 51. et mon nez rouge est tombé
+(t,u)=>{fete('nuit',t);const k=1-e01(t,78.0,78.7);pose(moi,P+.45,.70,.10,'surpris');CL(moi,{nez:1,blanc:k,maq:k,coul:.8*k,tou:k,fra:k,ch:k});HAN(moi);em(moi,t>77.95?'surpris':'triste',{ly:.7,wet:1,tear:.4,open:.3});tete(moi,0,.16);chute(t,77.95,moi,N1,.10);C([P+.55,1.18,4.2,P+.46,.86,.7],[P+.55,1.08,4.3,P+.48,.76,.7],u,43);secoue(t,78.0,.008)},
+// 52. puis j'ai écrit à Inès
+(t,u)=>{fete('nuit',t);INES(t,'triste',{wet:1,tear:.6,ly:.5});corps(ines,q=>[q*.06,ines.tl*.45,.30]);tete(ines,.18,.30);ASS(t,'doux',{ly:.5,wet:.6});tel(moi,TEL.moi,'m1',t);tete(moi,0,.20);C([P+.95,1.38,4.6,P+1.20,.98,-.3],[P+1.0,1.36,4.3,P+1.20,.98,-.3],u,44)},
+// 53. en premier
+(t,u)=>{fete('nuit',t);INES(t,'triste',{},USE);ASS(t,'doux',{});tel(moi,TEL.moi,'m1',t);POV(moi,u,31,29)},
+// 54. et le sien est tombé aussi
+(t,u)=>{fete('nuit',t);const k=1-e01(t,82.0,82.7);INES(t,'triste',{},{nez:1,blanc:.94*k,maq:.9*k,coul:k,tou:k,fra:k,ch:k});em(ines,t<81.9?'triste':'emu',{ly:t<81.9?.55:0,lx:t<82.5?0:-.35,wet:1,tear:.6,open:.2});tel(ines,TEL.ines,'m1',t,0);tete(ines,t<82.4?0:-.3*e01(t,82.4,82.9),.25-.25*e01(t,81.8,82.2));chute(t,81.92,ines,N2,-.10);ASS(t,'emu',{lx:.4,wet:.7});vers(moi,P+SI[0],SI[1],.55);ventre(moi,.5);C([P+1.05,1.34,4.6,P+1.22,.90,-.2],[P+1.10,1.32,4.4,P+1.22,.90,-.2],u,43)},
+// 55. tu vaux mieux que trois lettres au bout de trois jours
+(t,u)=>{fete('nuit',t);INES(t,'doux',{lx:-.2,wet:.5},null);vers(ines,P+SM[0],SM[1],.35);corps(ines,q=>[q*.06,ines.tl*.45,.24]);ASS(t,'doux',{});ventre(moi,.5);dit(moi,t,[83.35,84.45],[84.55,85.75]);tete(moi,.10,.0);C([P+1.02,1.32,3.9,P+1.20,.98,-.3],[P+1.02,1.30,3.4,P+1.14,1.00,-.3],u,44)},
+// 56. arrête de faire le clown pour quelqu'un qui rit
+(t,u)=>{fete('nuit',t);BANDE(t,1);RIR(lina,t,.8);met(N1,P-.52,.055,1.55,0,.3,0);met(N2,P-.36,.055,1.66,0,1.2,0);C([P-.46,.24,2.75,P-.58,.52,0],[P-.46,.30,3.0,P-.62,.62,0],u,44)},
+// 57. et va voir qui le fait pour toi
+(t,u)=>{const f=sm(FINF-.6,FINF-.05,t);fete('nuit',t,{noir:f});enfant(t);const k=e01(t,88.7,89.6);pose(moi,P-.42,.72,1.12,'joie');pose(ines,P+.42,.68,-1.12,'emu');vers(moi,P+.42,.68,.5);vers(ines,P-.42,.72,.5);em(moi,'joie',{open:.35,blush:1.4});em(ines,t>89.7?'joie':'emu',{open:.4,wet:t>89.7?0:1,blush:1.4});const x=lerp(-.14,.04,k),y=lerp(.70,.84,k);met(BAP,P+x,y+.08,.92);vise(moi,1,P+x-.02,y,.90,.9);vise(ines,-1,P+lerp(.24,.08,k),lerp(.62,.76,k),.90,.9);C([P+.10,1.36,4.4,P,1.04,.5],[P-.05,2.3,8.6,P,1.95,-2.6],sm(.22,1,u),46)}];
 // ---------- mises en scène partagées ----------
-function HAUT(){corps(lina,q=>[q*.07,lina.tl*.62,lina.zf(lina.tl*.6)+.10])}
-function partent(t,k){const a=t-50;if(k){pose(papy,P-.68,-.6-.5*(t-52.2),PI,'triste');pose(petite,P+.06,-.5-.5*(t-52.2),PI,'triste');marche(papy,t,1.3,.4);marche(petite,t,1.6,.45);return}for(const [c,x,z,v,r] of[[papy,-.40,-1.0,.50,PI],[petite,.12,-1.1,.45,PI],[gars,-1.05,.55,.48,PI]]){pose(c,P+x,z-v*a,r,'triste');marche(c,t,1.3,.4)}}
-function HAN(c){corps(c,q=>[q*.13,c.tl*.36,c.zf(c.tl*.36)+.05])}
-function CHAM(t,m){lieu('chambre');CHB();SCN.chambre.ferme.visible=true;SCN.chambre.ouvert.visible=false;assis(moiP,K-.55,-1.02,.12,'neutre',.47);const j=moiP.jambe[1];j.rotation.x=-1.72;em(moiP,'perplexe',{ly:.5});tete(moiP,.05,.22);
- if(m===0){const k=e01(t,17.2,18.0);j.rotation.x=lerp(-1.95,-1.72,k);moiP.corps.rotation.x=.26*(1-k);moiP.g.updateMatrixWorld(true);const f=j.localToWorld(V(0,-moiP.jl+.03,.06)),x=lerp(f.x,K-.02,k),y=lerp(f.y+.02,1.00,k),z=lerp(f.z+.10,-.62,k);vise(moiP,1,x+.02,y+.10,z-.02,1);bras(moiP,-1,.25,.25,-.2);const p=MP(moiP,1);met(CHA,p.x,p.y-.05,p.z,.4,k*.2,0,1.25);em(moiP,'neutre',{ly:.5})}
- if(m===1){bras(moiP,1,.25,.25,-.2);bras(moiP,-1,.25,.25,-.2);em(moiP,'surpris',{ly:.7,open:.2})}
- if(m===2){j.rotation.x=-1.98;moiP.corps.rotation.x=.26;const h=Math.max(0,Math.sin((t-20.72)*PI*2/.36))*(t>20.7&&t<21.45?1:.0);moiP.g.updateMatrixWorld(true);const f=j.localToWorld(V(.02,-moiP.jl-.04-.07*h,.13));vise(moiP,1,f.x+.04,f.y+.03,f.z+.03,.5);index(moiP,1,1);bras(moiP,-1,.25,.25,-.2);em(moiP,'perplexe',{ly:.7});tete(moiP,.05,.18)}}
+function RUEV(t){pose(dame,P-1.18,-.05,.85,'joie');pose(papy,P-.62,-.95,.45,'joie');pose(petite,P+1.12,-.15,-.75,'joie');pose(ami,P+.70,-1.05,-.40,'joie');for(const c of[dame,papy,petite,ami]){RIR(c,t,.8);ventre(c,.55)}const m=moi.g.visible?moi.g.position:V(P,0,.9);pointe(dame,1,m.x||P,1.0,.9);pointe(petite,-1,P+.2,.95,.95)}
+function MIR(t,m){lieu('bain');BAIN();const S0=[moi,moiM],k=m?1:e01(t,20.4,21.1);S0.forEach((c,i)=>{pose(c,B-.02,i?-2.98:-1.02,i?0:PI,'neutre');em(c,m?'peur':k<.5?'neutre':'surpris',{open:.3,ly:m?-.05:0,mouth:m?'vague':undefined});if(em&&!c.em.mouth)c.em.mouth='plat';CL(c,NEZ);tete(c,0,.02)});const h=m?e01(t,22.3,22.8):0;S0.forEach((c,i)=>{const s=i?-1:1,z=i?-2.98+.40:-1.02-.40;if(h>.02){vise(c,s,B-.02+(i?-1:-1)*lerp(.18,.055,h),lerp(.75,1.20,h),z,.9);index(c,s,1)}else bras(c,s,-.1,.16);bras(c,-s,-.1,.16)});moi.clin=moiM.clin=0}
+function POVL(u){const p=TEL.lina,q=p.quaternion,n=V(0,0,1).applyQuaternion(q),a=p.position.clone().addScaledVector(n,.52),b=p.position;lina.cou.visible=false;C([a.x,a.y,a.z,b.x,b.y-.01,b.z],[a.x,a.y,a.z,b.x,b.y-.01,b.z],u,lerp(32,29,u))}
 // MINIATURE
-function MINI(t){place('nuit',3);NEI(3);DEUX(3,.80);HAUT();MAIN_();for(const c of[moi,lina])c.clin=0;em(lina,'triste',{lx:-.4,wet:1,tear:1});em(moi,'triste',{lx:.4,wet:1,tear:.9});C([P+.70,1.04,3.9,P+.84,1.24,.1],[P+.70,1.04,3.9,P+.84,1.24,.1],0,46)}
+function MINI(){const t=3;fete('nuit',t);passe(t,1);pose(moi,P+.02,.65,.10,'triste');em(moi,'triste',{wet:1,tear:1,ly:.05});CL(moi,T3);tel(moi,TEL.moi,'l1',0,0);tete(moi,.04,.0);moi.clin=0;C([P+.06,1.12,2.75,P+.02,1.24,.65],[P+.06,1.12,2.75,P+.02,1.24,.65],0,44)}
 // ---------- boucle ----------
 window.SHT=[...T0,FINF];
-function poser(t){let i=T0.length-1;while(i&&t<T0[i]-1e-4)i--;const a=T0[i],b=T0[i+1]??FINF;range();eclats(0,null);jets(0,0);for(const c of TOUS)c.g.visible=false;lueurs(t,0,0,0);pluie(0,null);if(t>900){MINI(t);neige(...NA_);for(const c of TOUS)if(c.g.visible)vit(c,3);return 0}NA_=null;PL_[i](t,cl((t-a)/(b-a)),t-a);if(NA_)neige(...NA_);for(const c of TOUS)if(c.g.visible){if(c.D.p.value>1.4){const e=c.em;c.clin=0;vit(c,0);}else vit(c,t)}return i+1}
+function poser(t){let i=T0.length-1;while(i&&t<T0[i]-1e-4)i--;const a=T0[i],b=T0[i+1]??FINF;range();for(const c of TOUS){c.g.visible=false;c.cou.visible=true;c.K=null}lueurs(t,0,0,0);pluie(0,null);if(t>900)MINI();else PL_[i](t,cl((t-a)/(b-a)),t-a);for(const c of TOUS)if(c.g.visible){appliquer(c);vit(c,t>900?3:t)}return i+1}
 window.rendreImage=t=>{const i=poser(t);peindre(t);return i};
 window.verif=(a,b,p=.1)=>{window.VERIF=1;const D={};for(let t=a;t<b;t+=p){const n=poser(t);for(const [x,k,y,l,e] of collisions()){const q=[n,x,k,y,l].join(' '),o=D[q]=D[q]||{n:0,max:0,t:0};o.n++;if(e>o.max){o.max=e;o.t=+t.toFixed(2)}}}return Object.entries(D).sort((a,b)=>b[1].max-a[1].max).map(([k,v])=>k+' | '+v.max+' @'+v.t+' x'+v.n)};
 window.pret=true;
