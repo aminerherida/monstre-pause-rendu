@@ -108,3 +108,5 @@ export function pluie(t,p){PM.visible=AM.visible=BM.visible=!!p;if(!p)return;con
  (p.impacts||[]).forEach(([x,y,z,r,hh=1],q)=>{for(let i=0;i<9;i++){const ph=t*3.1+i*.111+q*.37,cy=Math.floor(ph),k=ph-cy,an=(cy*2.4+i*1.7+q),d=r*Math.sqrt((cy*.618+i*.31)%1);if((cy*.37+i*.13)%1>n)continue;bille(x+Math.cos(an)*d,y-(d/r)**2*r*.42*hh,z+Math.sin(an)*d,.85,k,i+cy)}});
  while(b<NB)BM.setMatrixAt(b++,cache0());BM.instanceMatrix.needsUpdate=true}
 export function lieu(n){if(!LIEU[n]&&PARESSE[n])PARESSE[n]();for(const k in LIEU)LIEU[k].visible=k===n}
+
+export {arbre,reverbere,guirlande,feuilles};

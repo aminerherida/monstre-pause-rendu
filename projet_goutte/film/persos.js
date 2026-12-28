@@ -27,7 +27,7 @@ function visage(F,p,o){const k=JSON.stringify(p);if(F.k===k)return;F.k=k;const g
  if(E.tear>0)for(const s of[-1,1]){const x=cx+s*(ex+26),y0=ey+74,n=E.tear*190;g.fillStyle='#8fd0ff';g.strokeStyle='#2b5f96';g.lineWidth=5;g.beginPath();g.moveTo(x-9,y0);g.lineTo(x-11,y0+n);g.arc(x,y0+n+4,13,PI,0,true);g.lineTo(x+9,y0);g.closePath();g.fill();g.stroke()}
  F.t.needsUpdate=true}
 let NID=1;export const TOUS=[];
-export function perso(o){const g=G(),D={id:NID++,u:{value:0}},c={g,o,D,bras:{},coude:{},main:{},jambe:{},ph:o.ph??NID*1.37};const dk={dis:D};
+export function perso(o){const g=G(),D={id:NID++,u:{value:0},p:{value:-9},c:{value:0}},c={g,o,D,bras:{},coude:{},main:{},jambe:{},ph:o.ph??NID*1.37};const dk={dis:D};
  const mk=o.mains||(o.skin||0xf0cdb4),kid=o.kid,h=o.h||1,Rr=(kid?.305:.32)*(o.tete||1),jl=o.jl||(kid?.24:.34)*h,tl=(kid?.46:.62)*h,sk=o.skin||0xf0cdb4,hem=(kid?.25:.29)*(o.gros||1),ep=(kid?.155:.19)*(o.gros||1);c.Rr=Rr;c.jl=jl;c.tl=tl;
  const AA=(gg,col,x,y,z,p,th=.012,r=null,oo={})=>A(gg,col,x,y,z,p,th,r,{...dk,...oo});c.AA=AA;
  for(const a of[-1,1]){const j=G(a*hem*.42,jl,0,g);AA(cyl(.062,.058,jl+.06,14),o.pant||0x3a3036,0,-jl/2+.05,0,j);AA(ell(.085,.062,.13,18),o.shoe||0x2a1d1c,0,-jl+.055,.045,j,.012);c.jambe[a]=j}
@@ -66,7 +66,7 @@ export function perso(o){const g=G(),D={id:NID++,u:{value:0}},c={g,o,D,bras:{},c
  const r=graine(NID*991+7);c.gt=[];const gm=new THREE.MeshBasicMaterial({color:0xdfeaf6});for(let i=0;i<34;i++){const q=.7+r()*.6,m=new THREE.Mesh(ell(.0095*q,.0165*q,.0085*q,8),gm);m.userData={az:r()*PI*2,ph:r(),v:.22+r()*.4,q};m.visible=false;(i<24?tg:c.corps).add(m);c.gt.push(m)}
  c.mouille=0;g.visible=false;TOUS.push(c);return c}
 // pose de base, puis réglages
-export function pose(c,x,z,ry=0,em='neutre',y=0){c.g.visible=true;c.g.position.set(x,y,z);c.g.rotation.set(0,ry,0);c.corps.rotation.set(0,0,0);c.corps.position.set(0,c.jl,0);c.cou.rotation.set(0,0,0);for(const a of[-1,1]){c.bras[a].rotation.set(0,0,a*.14);c.coude[a].rotation.set(-.12,0,0);c.main[a].rotation.set(0,0,0);c.main[a].scale.setScalar(1);index(c,a,0);c.jambe[a].rotation.set(0,0,0)}c.em={...EM[em]};c.mouille=0;c.D.u.value=0;c.parle=0;c.clin=1;c.assis=0;return c}
+export function pose(c,x,z,ry=0,em='neutre',y=0){c.g.visible=true;c.g.position.set(x,y,z);c.g.rotation.set(0,ry,0);c.corps.rotation.set(0,0,0);c.corps.position.set(0,c.jl,0);c.cou.rotation.set(0,0,0);for(const a of[-1,1]){c.bras[a].rotation.set(0,0,a*.14);c.coude[a].rotation.set(-.12,0,0);c.main[a].rotation.set(0,0,0);c.main[a].scale.setScalar(1);index(c,a,0);c.jambe[a].rotation.set(0,0,0)}c.em={...EM[em]};c.mouille=0;c.D.u.value=0;c.D.p.value=-9;c.D.c.value=0;c.parle=0;c.clin=1;c.assis=0;return c}
 export function index(c,a,on){c.dgt[a].forEach((f,i)=>{const id=a>0?0:3;f.scale.set(1,on?(i===id?1.35:.45):1,1);f.position.y=-.074+Math.abs(i-1.5)*.004+(on?(i===id?-.012:.03):0);f.position.z=on&&i!==id?.022:.004})}
 export function assis(c,x,z,ry,em='neutre',siege=.26){pose(c,x,z,ry,em,siege+.045-c.jl);c.assis=1;for(const a of[-1,1])c.jambe[a].rotation.x=-1.45;return c}
 export const bras=(c,a,x,z=.14,coude=-.12,y=0)=>{c.bras[a].rotation.set(x,y*a,z*a);c.coude[a].rotation.set(coude,0,0)};
