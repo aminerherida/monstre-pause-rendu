@@ -25,7 +25,7 @@ const AUBE=(o={})=>lum({hem:1.75,hc:0xffe2e0,hs:0xa8a0c8,cle:1.7,cc:0xffd0a8,dir
 const CHB=(o={})=>lum({hem:2.05,hc:0xfff4e6,hs:0xa08878,cle:1.4,cc:0xffeccc,dir:[-.8,1.6,3.8],cible:[K,0,-.6],fog:[0xcfe2f2,20,70],sat:1.10,vig:.42,bl:.26,exp:.95,...o});
 // ---------- lieux ----------
 const place=(m,t)=>{lieu('place');const g=SCN.place;if(m==='jour'){g.mode('jour',0,0);JOUR()}else if(m==='soir'){g.mode('soir',0,1);SOIR()}else if(m==='nuit'){g.mode('nuit',1,1);NUIT()}else{g.mode('aube',1,1);AUBE()}if(m==='jour'||m==='soir'){jets(t,1);PIG.forEach((p,i)=>{const [x,z,r]=[[-.35,-1.6,.6],[.25,-2.0,-.7],[.95,1.80,-1.9],[2.2,1.5,-1.4],[.1,-1.3,2.2]][i];met(p,P+x,0,z,r+.3*Math.sin(t*.7+i));p.t.rotation.x=.5*Math.max(0,Math.sin(t*5+i*2))*(Math.sin(t*.9+i*1.7)>0?1:0)})}};
-const NEI=(t,o={})=>neige(t,{x:P+.2,z:-1.2,w:11,d:11,h:6.5,s:1.25,...o});
+let NA_=null;const NEI=(t,o={})=>{NA_=[t,{x:P+.2,z:-1.2,w:11,d:11,h:6.5,s:1.25,...o}];neige(...NA_)};
 const BX=1.25,BZ=-.05,BR=-.28;
 // Lina sur son banc ; couv : couverture posée
 const LINA=(t,e='doux',o={},couv=1,p=-9)=>{assis(lina,P+BX,BZ,BR,e,.26);em(lina,e,o);pierre(lina,p);lina.neige.visible=false;if(couv){lina.g.updateMatrixWorld(true);const m=lina.corps.localToWorld(V(0,.10,.19));met(PLD,m.x,m.y,m.z,BR)}corps(lina,q=>[q*.075,lina.tl*.50,lina.zf(lina.tl*.5)+(couv?.12:.10)])};
@@ -56,7 +56,7 @@ const PL_=[
 // 6. il leur manquait un centimètre
 (t,u)=>{place('soir',t);C([P-2.05,1.12,.55,P-2.33,.98,-1.78],[P-2.20,1.05,-.35,P-2.33,.955,-1.78],sm(0,.85,u),36)},
 // 7. la pierre commence toujours par les pieds
-(t,u)=>{place('soir',t);const k=e01(t,13.6,15.7);pose(papy,P-.05,.95,.10,'inquiet');pierre(papy,lerp(-.03,.20,k));tete(papy,0,.34);em(papy,'surpris',{ly:.8,open:.2});C([P+.55,.42,3.1,P-.03,.24,.95],[P+.35,.62,3.3,P-.03,.55,.95],sm(.45,1,u),42);ventre(papy)},
+(t,u)=>{place('soir',t);const k=e01(t,13.6,15.7);pose(papy,P-.05,.95,.10,'inquiet');pierre(papy,lerp(-.03,.20,k));tete(papy,0,.34);em(papy,'surpris',{ly:.6,open:.2});papy.clin=0;C([P+.55,.42,3.1,P-.03,.24,.95],[P+.35,.62,3.3,P-.03,.55,.95],sm(.45,1,u),42);ventre(papy)},
 // 8. un matin, j'ai enlevé ma chaussette
 (t,u)=>{CHAM(t,0);C([K+.55,1.45,3.5,K-.35,.92,-1.1],[K+.40,1.40,3.1,K-.45,.90,-1.1],u,46)},
 // 9. mes orteils étaient gris
@@ -68,7 +68,7 @@ const PL_=[
 // 12. mais j'ai souri
 (t,u)=>{CHAM(t,1);tete(moiP,.12,-.02);em(moiP,'joie',{open:.35,blush:1.5});C([K-.28,1.31,1.5,K-.53,1.15,-1],[K-.29,1.31,1.4,K-.53,1.15,-1],u,42)},
 // 13. si je devenais de la pierre, ça voulait dire
-(t,u)=>{lieu('chambre');CHB();SCN.chambre.ferme.visible=true;pose(moiP,K+.40,-1.05,1.25,'doux');moiP.D.p.value=-9;ventre(moiP,.6);vers(moiP,K+1.4,-1.5,.6,-.12);em(moiP,'doux',{lx:.4,blush:1.4});C([K-.55,1.45,3.0,K+.55,1.08,-1.3],[K-.25,1.42,2.5,K+.72,1.10,-1.3],u,45)},
+(t,u)=>{lieu('chambre');CHB();SCN.chambre.ferme.visible=true;pose(moiP,K+.40,-1.05,.70,'doux');moiP.D.p.value=-9;ventre(moiP,.6);vers(moiP,K+1.4,-1.5,.35,-.10);em(moiP,'doux',{lx:.4,blush:1.4});C([K-.55,1.45,3.0,K+.55,1.08,-1.3],[K-.25,1.42,2.5,K+.72,1.10,-1.3],u,45)},
 // 14. que Lina m'aimait aussi
 (t,u)=>{place('jour',t);foule(t);LINA(t,'doux',{lx:-.3,blush:1.5});vers(lina,P-1.3,2.5,.6);C([P+.55,1.22,3.3,P+1.12,.92,0],[P+.62,1.20,2.9,P+1.14,.94,0],u,43)},
 // 15. il suffisait d'aller lui parler
@@ -84,7 +84,7 @@ const PL_=[
 // 20. et elle, tous les jours, elle était là
 (t,u)=>{const m=t<36.95?'jour':t<37.6?'soir':'jour';place(m,t+(m==='soir'?3:0));foule(t,t<37?0:2);LINA(t,'doux',{lx:-.2});C([P-.2,1.75,7.0,P+.75,1.15,-.6],[P+.05,1.65,6.2,P+.85,1.10,-.6],u,45)},
 // 21. assise sur le même banc, une couverture sur les jambes
-(t,u)=>{place('jour',t);foule(t);LINA(t,'doux',{lx:-.2,ly:.2});tete(lina,-.1,.10);C([P+2.35,1.10,3.6,P+1.22,.72,.05],[P+.55,1.12,3.7,P+1.18,.74,.05],u,42)},
+(t,u)=>{place('jour',t);foule(t);PIG[2].visible=false;LINA(t,'doux',{lx:-.2,ly:.2});tete(lina,-.1,.10);C([P+2.35,1.10,3.6,P+1.22,.72,.05],[P+.55,1.12,3.7,P+1.18,.74,.05],u,42)},
 // 22. elle me regardait
 (t,u)=>{place('soir',t);LINA(t,'triste',{lx:-.5,wet:.7,mouth:'plat'});vers(lina,P-1.3,.9,.5);C([P+.62,1.22,2.6,P+1.12,1.06,0],[P+.66,1.21,2.3,P+1.13,1.07,0],u,40)},
 // 23. et elle se levait jamais
@@ -112,7 +112,7 @@ const PL_=[
 // 34. et là, j'ai compris
 (t,u)=>{place('nuit',t);NEI(t);DEUX(t);moi.g.rotation.y=0.95;HAN(moi);tete(moi,.10,.05);em(moi,'peur',{lx:.3,ly:.7,wet:1,eye:1.14});C([P+1.85,1.26,1.85,P+.40,1.11,.36],[P+1.52,1.25,1.52,P+.40,1.12,.36],u,41)},
 // 35. elle était en pierre, jusqu'à la taille
-(t,u)=>{place('nuit',t);NEI(t);DEUX(t);HAUT();tete(lina,-.20,.04);em(lina,'triste',{lx:-.4,wet:1});C([P+1.62,.70,3.0,P+1.22,.36,.2],[P+1.50,1.12,3.4,P+1.20,.78,.1],sm(.05,.8,u),42)},
+(t,u)=>{place('nuit',t);NEI(t);DEUX(t);HAUT();tete(lina,-.20,.04);em(lina,'triste',{lx:-.4,wet:1});C([P+1.72,.70,3.0,P+1.32,.36,.2],[P+1.64,1.12,3.4,P+1.33,.78,.1],sm(.05,.8,u),42)},
 // 36. c'est pas qu'elle voulait pas venir
 (t,u)=>{place('nuit',t);NEI(t);DEUX(t);HAUT();em(moi,'triste',{lx:.4,ly:.4,wet:1,tear:.5});em(lina,'triste',{lx:-.4,wet:1});ventre(moi,.6);C([P+.15,1.36,4.9,P+.80,.92,.1],[P+.35,1.34,4.7,P+.82,.92,.1],u,44)},
 // 37. c'est qu'elle pouvait plus
@@ -161,7 +161,7 @@ function CHAM(t,m){lieu('chambre');CHB();SCN.chambre.ferme.visible=true;SCN.cham
 function MINI(t){place('nuit',3);NEI(3);DEUX(3,.80);HAUT();MAIN_();for(const c of[moi,lina])c.clin=0;em(lina,'triste',{lx:-.4,wet:1,tear:1});em(moi,'triste',{lx:.4,wet:1,tear:.9});C([P+.70,1.04,3.9,P+.84,1.24,.1],[P+.70,1.04,3.9,P+.84,1.24,.1],0,46)}
 // ---------- boucle ----------
 window.SHT=[...T0,FINF];
-function poser(t){let i=T0.length-1;while(i&&t<T0[i]-1e-4)i--;const a=T0[i],b=T0[i+1]??FINF;range();eclats(0,null);jets(0,0);for(const c of TOUS)c.g.visible=false;lueurs(t,0,0,0);pluie(0,null);if(t>900){MINI(t);for(const c of TOUS)if(c.g.visible)vit(c,3);return 0}PL_[i](t,cl((t-a)/(b-a)),t-a);for(const c of TOUS)if(c.g.visible){if(c.D.p.value>1.4){const e=c.em;c.clin=0;vit(c,0);}else vit(c,t)}return i+1}
+function poser(t){let i=T0.length-1;while(i&&t<T0[i]-1e-4)i--;const a=T0[i],b=T0[i+1]??FINF;range();eclats(0,null);jets(0,0);for(const c of TOUS)c.g.visible=false;lueurs(t,0,0,0);pluie(0,null);if(t>900){MINI(t);neige(...NA_);for(const c of TOUS)if(c.g.visible)vit(c,3);return 0}NA_=null;PL_[i](t,cl((t-a)/(b-a)),t-a);if(NA_)neige(...NA_);for(const c of TOUS)if(c.g.visible){if(c.D.p.value>1.4){const e=c.em;c.clin=0;vit(c,0);}else vit(c,t)}return i+1}
 window.rendreImage=t=>{const i=poser(t);peindre(t);return i};
 window.verif=(a,b,p=.1)=>{window.VERIF=1;const D={};for(let t=a;t<b;t+=p){const n=poser(t);for(const [x,k,y,l,e] of collisions()){const q=[n,x,k,y,l].join(' '),o=D[q]=D[q]||{n:0,max:0,t:0};o.n++;if(e>o.max){o.max=e;o.t=+t.toFixed(2)}}}return Object.entries(D).sort((a,b)=>b[1].max-a[1].max).map(([k,v])=>k+' | '+v.max+' @'+v.t+' x'+v.n)};
 window.pret=true;
