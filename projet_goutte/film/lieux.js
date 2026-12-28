@@ -7,13 +7,14 @@ export const K=300,DO=600,BO=700,BU=800,WX=.95;
 const P=(n,o)=>{const c=perso(o);c.nom=n;return c},BR=0x6a4026;
 const fils={style:'gosse',hair:BR,sourcil:'#3d2416',robe:false};
 export const moi=P('moi',{...fils,kid:1,top:0xd96a3e,col:0xf8ecd2,pant:0xd96a3e,shoe:0xf0cdb4,lb:1.25,h:.92,tete:.95,boutons:0xf8ecd2,ph:1.7}),
- moiM=P('moiM',{...fils,kid:1,top:0x2f6f8f,robe:true,echarpe:0xf0c04a,bonnet:0xf0c04a,pant:0x3a3a44,shoe:0x5a3524,lb:1.25,h:.92,tete:.95,ph:1.7}),
+ moiM=P('moiM',{...fils,style:'nu',kid:1,top:0x2f6f8f,robe:true,echarpe:0xf0c04a,bonnet:0xf0c04a,pant:0x3a3a44,shoe:0x5a3524,lb:1.25,h:.92,tete:.95,ph:1.7}),
  moi7=P('moi7',{...fils,kid:1,top:0x7fb0d8,col:0xf8ecd2,pant:0x7fb0d8,shoe:0xe9dcc4,lb:1.25,h:.78,tete:.88,ph:2.7}),
  frere=P('frere',{style:'homme',hair:BR,sourcil:'#3d2416',robe:false,top:0x2f6a52,col:0xc9b48a,echarpe:0xb8493c,pant:0x39506e,shoe:0x3a2620,lb:1.14,h:1.02,ph:6.4}),
  maman=P('maman',{style:'femme',hair:0x5a3220,fem:1,sourcil:'#3a2016',top:0xb04a68,col:0xf2e2c8,lb:1.15,h:.97,ph:3.7}),
  mamanF=P('mamanF',{style:'femme',hair:0x5a3220,fem:1,sourcil:'#3a2016',top:0xb04a68,echarpe:0xe9d9b8,lb:1.15,h:.97,ph:3.7}),
  boul=P('boul',{style:'homme',hair:0x3a2a26,moust:'#3a2a26',sourcil:'#2a1c18',top:0xf4eee2,tablier:0xffffff,gros:1.12,robe:false,pant:0x5a6a80,lb:1.12,ph:.7}),
- cliente=P('cliente',{style:'femme',hair:0xd2a050,fem:1,sourcil:'#8a6430',top:0x4a6fa8,echarpe:0xf2e6cf,bonnet:0xd0574a,lb:1.14,h:.96,ph:4.4});
+ cliente=P('cliente',{style:'femme',hair:0xd2a050,fem:1,sourcil:'#8a6430',top:0x4a6fa8,echarpe:0xf2e6cf,lb:1.14,h:.96,ph:4.4});
+{const R=moiM.Rr,q=new THREE.SphereGeometry(R*1.05,40,20,0,PI*2,0,1.55);q.scale(1.07,1,1);q.rotateX(-.42);A(q,BR,0,0,0,moiM.tete,.014,null,{side:THREE.DoubleSide})}
 {const R=boul.Rr,g=G(0,0,0,boul.tete);A(cyl(R*1.02,R*.98,R*.42,28),0xffffff,0,R*.98,-.02,g,.013,[-.1,0,0]);A(ell(R*1.18,R*.42,R*1.12,26),0xffffff,0,R*1.36,-.05,g,.014)}
 const CIEL=(a,b2,et)=>tex(1024,512,(c,w,h)=>{const q=c.createLinearGradient(0,0,0,h);q.addColorStop(0,a);q.addColorStop(1,b2);c.fillStyle=q;c.fillRect(0,0,w,h);const r=graine(17);if(et)for(let i=0;i<160;i++){c.fillStyle='rgba(255,255,255,'+(.25+r()*.6)+')';c.beginPath();c.arc(r()*w,r()*h*.6,.6+r(),0,7);c.fill()}
  for(let i=-1;i<10;i++){const x=i*112+8,b=90+(i*53%50+50)%50,y=h*.86-b*.6;c.lineWidth=4;c.strokeStyle='#150d16';c.fillStyle=(et?['#2c3558','#343a5e','#28304e']:['#d8c0a0','#c8b0a0','#e0ceb0'])[(i+3)%3];c.fillRect(x,y,100,300);c.strokeRect(x,y,100,300);c.fillStyle=et?'#c4d0ea':'#f4f8ff';c.beginPath();c.moveTo(x-10,y);c.lineTo(x+50,y-52);c.lineTo(x+110,y);c.closePath();c.fill();c.stroke();c.fillStyle=et?'#ffcf7a':'#6a8aa8';for(const [a2,e] of[[20,24],[62,24],[20,70]])if((i*7+a2)%5)c.fillRect(x+a2,y+e,18,24)}});
@@ -55,7 +56,7 @@ PARESSE.seuil=()=>{const g=G(DO,0,0);LIEU.seuil=g;SCN.seuil=g;const f=G(0,0,0,g)
 export const thermo=()=>objet(g=>{bx(.26,.62,.04,0xf6f0e0,0,0,0,g,.010);plan(.24,.60,txt(240,600,(c,w,h)=>{c.fillStyle='#fbf6ea';c.fillRect(0,0,w,h);c.strokeStyle='#2a1d1c';c.lineWidth=6;c.fillStyle='#fff';c.beginPath();c.roundRect(98,40,44,350,22);c.fill();c.stroke();c.fillStyle='#3f78c8';c.beginPath();c.arc(120,400,40,0,7);c.fill();c.stroke();c.fillRect(110,300,20,90);for(let i=0;i<9;i++)c.fillRect(154,70+i*36,i%2?16:28,5);c.fillStyle='#2f62b0';c.textAlign='center';c.font='bold 118px "DejaVu Sans", Arial';c.fillText('-10°',w/2+4,556)}),0,0,.022,g)});
 // ---------- la boulangerie ----------
 PARESSE.boul=()=>{const g=G(BO,0,0);LIEU.boul=g;SCN.boul=g;const f=G(0,0,0,g);sol(f);const q=facade(g,{c:0xe8c0a0,volet:0x3f7a5a,porte:0xa8452f,mur:0xf0d6a0,n1:1});tas(f,-9,9,x=>(x>-1.9&&x<2.0));voisins(f,[[-4.2,0xb9c4a8,0x7a3a36,0x2f4766],[4.2,0xb8a9c0,0x3b5678,0x7a3a36],[-8.2,0xb8b09a,0x7a3a36,0x7a4a26],[8.2,0xa8a9a8,0x3b5678,0x6b2f33]]);
- bx(2.5,.40,.07,0x7a3a26,.72,2.62,.10,q,.010);plan(2.4,.34,txt(1200,170,(c,w,h)=>{c.fillStyle='#7a3a26';c.fillRect(0,0,w,h);c.fillStyle='#ffe9b8';c.textAlign='center';c.font='bold 122px "DejaVu Serif", Georgia';c.fillText('BOULANGERIE',w/2,128)}),.72,2.62,.142,g);
+ bx(2.5,.40,.07,0x7a3a26,.70,2.36,.36,q,.010);plan(2.4,.34,txt(1200,170,(c,w,h)=>{c.fillStyle='#7a3a26';c.fillRect(0,0,w,h);c.fillStyle='#ffe9b8';c.textAlign='center';c.font='bold 122px "DejaVu Serif", Georgia';c.fillText('BOULANGERIE',w/2,128)}),.70,2.36,.402,g);
  // étagères de pains au fond
  for(const y of[1.25,1.72]){bx(1.5,.04,.24,0x8a5a34,WX,y,-1.9,q,.006);for(let i=0;i<5;i++)A(ell(.12,.075,.09,14),0xd8944a,WX-.56+i*.28,y+.09,-1.86,q,.008)}
  // planches clouées sur la porte
