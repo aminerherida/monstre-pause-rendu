@@ -46,7 +46,7 @@ const PL_=[
 // 1. une porte claquée
 (t,u)=>{mais('lampe',{pl:0,ch:0,ouv:0});LAMPE();TIRE(t);C([K-1.22,1.20,3.3,K-1.36,.98,-1.2],[K-1.28,1.18,2.9,K-1.40,.98,-1.2],u,44)},
 // 2. ne se rouvre plus jamais
-(t,u)=>{mais('lampe',{pl:0,ch:0,ouv:0});LAMPE();TIRE(t);em(moi,'inquiet',{lx:-.2,ly:-.3,mouth:'rire',open:.12,brow:-.2,bang:.9,wet:.8});tete(moi,.25,-.02);C([K-2.02,1.22,.55,K-1.0,.94,-1.5],[K-2.02,1.20,.40,K-.99,.94,-1.5],u,45)},
+(t,u)=>{mais('lampe',{pl:0,ch:0,ouv:0});LAMPE();TIRE(t);em(moi,'inquiet',{lx:-.2,ly:-.2,mouth:'rire',open:.12,brow:-.2,bang:.9,wet:.8});tete(moi,.45,-.02);C([K-1.70,1.18,.75,K-.98,.94,-1.6],[K-1.70,1.16,.60,K-.97,.94,-1.6],u,43)},
 // 3. le boulanger a claqué la sienne
 (t,u)=>{lieu('boul');SCN.boul.jour(1);SCN.boul.ouvre(1);JOUR(BO);C([BO+.30,1.60,7.3,BO+.28,1.50,0],[BO+.30,1.56,6.9,BO+.28,1.46,0],u,46);pose(boul,BO+WX,-.62,-.25,'blase');em(boul,'triste',{brow:-.5,bang:-1.1,mouth:'moue',lx:-.5});tete(boul,-.35+.1*Math.sin(t*3),.05);froid(boul);NEX(t,BO,{n:.5})},
 // 4. il vend son pain par la fenêtre
@@ -148,7 +148,7 @@ const PL_=[
 // 52. la maison sous la neige
 (t,u)=>{seuil('nuit',0);DEH(DO,{noir:sm(FINF-.6,FINF-.05,t)});NEX(t,DO);C([DO+.62,1.55,5.4,DO+.62,1.50,0],[DO+.35,1.95,8.2,DO+.30,1.90,0],u,46);pose(frere,DO+.62,-1.30,.5,'joie');pose(maman,DO+1.28,-1.25,-.5,'emu');vers(frere,DO+1.28,-1.2,.5,.1);vers(maman,DO+.62,-1.2,.5,.0);em(frere,'joie',{open:.4});em(maman,'joie',{open:.3})}];
 // ---------- mises en scène partagées ----------
-function TIRE(t){const r=.05*Math.sin(t*7);pose(moi,K-.84,-1.42,-2.1,'inquiet');moi.corps.rotation.x=-.26+r;moi.g.position.y=0;for(const q of[-1,1]){moi.jambe[q].rotation.x=.26-r+q*.12;vise(moi,q,K-1.135+q*.02,.955+q*.03,-1.845)}tete(moi,.95,.10,0);em(moi,'inquiet',{lx:.2,mouth:'rire',open:.12,brow:-.2,bang:.9})}
+function TIRE(t){const r=.04*Math.sin(t*7);pose(moi,K-.80,-1.60,-1.70,'inquiet');moi.corps.rotation.x=-.24+r;for(const q of[-1,1]){moi.jambe[q].rotation.x=.24-r-.30*(q>0);vise(moi,q,K-1.12+(q>0?.0:.012),.965+q*.03,-1.89+q*-.0,1)}tete(moi,.85,.10,0);em(moi,'inquiet',{lx:-.15,mouth:'rire',open:.12,brow:-.2,bang:.9,wet:.7})}
 function DEDANS(c,pres=0){assis(c,DO+WX+.05,-.95,pres?-.12:-.25,'triste',.30);vers(c,DO+WX-.3,3,.8,.04);em(c,'triste',{lx:-.2,wet:.7})}
 function DORT(t){MAM(mamanF,t,'neutre',-.85,0);tete(mamanF,-.12,.34+.02*Math.sin(t*1.5),.16);mamanF.clin=0;em(mamanF,'neutre',{eye:.05,mouth:'plat'})}
 function NIN2(t){neige(t,{x:FW,z:-4.4,w:3.4,h:3,d:4.0,n:1})}
