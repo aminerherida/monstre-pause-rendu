@@ -34,7 +34,7 @@ const CHN=(o={})=>lum({hem:1.20,hc:0x9aa8e8,hs:0x584a68,cle:.85,cc:0xb8c4ff,dir:
 const fete=(m,t,o)=>{lieu('fete');SCN.fete.anime(t,m);({jour:JOUR,soir:SOIR,nuit:NUIT})[m](o)};
 const chb=(n,o)=>{lieu('chambre');(n?CHN:CHJ)(o);SCN.chambre.ferme.visible=true;SCN.chambre.ouvert.visible=false};
 // ---------- figurants ----------
-const passe=(t,k=0)=>{const x=-2.9+((t*.55+k)%5.8);pose(dame,P+x,-2.75,PI/2,'doux');marche(dame,t,1.2,.38);const y=2.9-((t*.42+k+1.5)%5.8);pose(papy,P+y,-2.12,-PI/2,'doux');marche(papy,t,1.0,.32)};
+const passe=(t,k=0)=>{const x=-2.9+((t*.55+k)%5.8);pose(dame,P+x,-2.75,PI/2,'doux');marche(dame,t,1.2,.38);const y=2.9-((t*.42+k+1.5)%5.8);pose(papy,P+y,-1.98,-PI/2,'doux');marche(papy,t,1.0,.32)};
 const enfant=t=>{pose(petite,P-1.35,-3.55,2.6,'joie');petite.corps.position.y+=.05*Math.abs(Math.sin(t*6));bras(petite,1,-1.75+.2*Math.sin(t*9),.3,-.3)};
 // les autres clowns, au téléphone eux aussi
 const CLOWNS=(t,n=2)=>{pose(ca,P-1.10,-.55,.42,'triste');em(ca,'triste',{ly:.6});CL(ca);tel(ca,TEL.ca,'vu',t);tete(ca,0,.28);if(n>1){pose(cb,P+1.12,-1.35,-.35,'triste');em(cb,'triste',{ly:.6});CL(cb);tel(cb,TEL.cb,'vu',t+1);tete(cb,0,.28)}};
@@ -110,7 +110,7 @@ const PL_=[
 // 26. dans la rue, les gens riaient
 (t,u)=>{fete('jour',t);RUEV(t);const x=lerp(-.30,.28,u);pose(moi,P+x,.95,.95,'triste');marche(moi,t,1.2,.34);HAN(moi);em(moi,'triste',{lx:-.3,wet:.5});CL(moi,T3);tete(moi,-.35,.12);C([P+.05,1.60,6.7,P,1.12,-.3],[P+.05,1.55,6.3,P,1.12,-.3],u,46)},
 // 27. et le pire, c'est que moi aussi
-(t,u)=>{fete('jour',t);RUEV(t);pose(moi,P+.28,.95,.12,'joie');CL(moi,T3);const k=e01(t,37.7,38.2);if(k>.4)RIR(moi,t,1);else{em(moi,'triste',{wet:.8,mouth:'vague'})}ventre(moi,.55);C([P+.18,1.42,4.7,P+.24,1.05,.7],[P+.20,1.38,3.9,P+.26,1.06,.7],u,44)},
+(t,u)=>{fete('jour',t);RUEV(t);petite.g.visible=false;pose(moi,P+.28,.95,.12,'joie');CL(moi,T3);const k=e01(t,37.7,38.2);if(k>.4)RIR(moi,t,1);else{em(moi,'triste',{wet:.8,mouth:'vague'})}ventre(moi,.55);C([P+.18,1.42,4.7,P+.24,1.05,.7],[P+.20,1.38,3.9,P+.26,1.06,.7],u,44)},
 // 28. un clown, quand il a envie de pleurer
 (t,u)=>{fete('soir',t);pose(moi,P+.0,.55,.12,'triste');CL(moi,T3);HAN(moi);em(moi,'triste',{wet:1,tear:e01(t,39.7,41.1),mouth:'vague',ly:.1});C([P+.10,1.30,3.0,P,1.14,.55],[P+.05,1.28,2.1,P,1.19,.55],u,42)},
 // 29. il éclate de rire
