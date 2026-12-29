@@ -1,6 +1,6 @@
 # rendu.py video a b sortie | rendu.py img t1,t2,... sortie
 import numpy as np, numba as nb, cv2, sys, subprocess, json
-from sim import CX,CY,R,r,B,R0,R1,TH,CG,SG,RM,RH,RP,DF,FIN,ordre_fin,ang_fin
+from sim import CX,CY,R,r,B,R0,R1,TH,CG,SG,RM,RH,RP,DF,FIN,ordre_fin,ang_fin,TA,AB,TV,vol
 cv2.setNumThreads(1); WW,HH,FPS=1080,1920,60
 Z=np.load('sim.npz'); X=Z['X'];HU=Z['H'];N=Z['N'];O=np.concatenate([[0],np.cumsum(N)]);AL=Z['al'];NS=len(N); TE=NS/FPS; NF=NS+int(FIN*FPS+.5)
 PO=[e for e in json.load(open('ev.json')) if e[0]=='pop']; PT=np.array([e[1] for e in PO]); PB=np.array([e[2] for e in PO])
@@ -40,12 +40,12 @@ def piece():
     yy,xx=np.mgrid[0:W*S,0:W*S].astype(np.float32); x=(xx+.5)/S-W/2; y=(yy+.5)/S-W/2; d=np.hypot(x,y); ph=np.arctan2(y,x); aa=lambda z:np.clip(z*S+.5,0,1)
     be=np.full(d.shape,1e9,np.float32); sg=be.copy(); ha=np.ones_like(be)
     for k in range(3):
-        t=ph%(2*np.pi)+2*np.pi*k; q=R0*np.exp(B*t); e=(d-q)*CG; m=(t<=TH)&(abs(e)<be); be[m]=abs(e)[m]; sg[m]=e[m]; ha[m]=4.5+.052*q[m]
+        t=ph%(2*np.pi)+2*np.pi*k; q=R0*np.exp(B*t); e=(d-q)*CG; m=(t<=TH)&(abs(e)<be); be[m]=abs(e)[m]; sg[m]=e[m]; ha[m]=np.maximum((4.5+.045*q[m])*np.clip((TH-t[m])/TA,0,1)**.8,.9)
     w=np.zeros((3,)+d.shape,np.float32); sx=np.zeros_like(d); sy=np.zeros_like(d); ex=np.zeros_like(d); ey=np.zeros_like(d)
     def over(m,a): w[:]*=1-a; w[m]+=a
     u=np.clip(sg/ha,-1,1); A=aa(ha-be); nx=np.cos(ph)*CG+np.sin(ph)*SG; ny=np.sin(ph)*CG-np.cos(ph)*SG; z=np.sign(u)*abs(u)**1.4
     over(0,A); sx[:]=nx*z; sy[:]=ny*z; over(1,A*aa((.6-abs(u))*ha)); over(2,A*aa((.53-abs(u))*ha)); ex[:]=-u*nx; ey[:]=-u*ny
-    for cx,cy,M,m1,m2 in ((0,0,RH,41,39),(RP[0],RP[1],RM,26,24.5)):
+    for cx,cy,M,m1,m2 in ((0,0,RH,43,41),):
         D=np.hypot(x-cx,y-cy); a=aa(M-D); over(0,a); g=a>0; n1=(x-cx)/np.maximum(D,1); n2=(y-cy)/np.maximum(D,1); q=np.clip(D/M,0,1)**1.4
         sx[g]=(n1*q)[g]; sy[g]=(n2*q)[g]; over(1,aa(m1-D)); over(2,aa(m2-D)); g=D<m1; ex[g]=(-n1*D/m1*.6)[g]; ey[g]=(-n2*D/m1*.6)[g]
     al=w.sum(0); i,j=np.nonzero(al>0); return ((i//S)*W+j//S).astype(np.int32),np.stack([w[0],w[1],w[2],sx,sy,ex,ey,np.arctan2(sy,sx)],-1)[i,j].astype(np.float32),cv2.resize(al,(W,W),interpolation=cv2.INTER_AREA)
@@ -66,23 +66,24 @@ def perle(im,px,py,rr,ring,lu,c0,c1,c2):
                 q=min(d/rr,1.); nz=np.sqrt(1-q*q); df=min(max(h*.62+nz*.72,0.),1.); sp=min(max(h*.55+nz*.83,0.),1.)**38; e=min(max(.75+.35*h,.3),1.2)
                 for k in range(3):
                     z=im[yy,xx,k]*(1-a)+min(o[k]*e,1.)*a; C=min(c[k]*(.22+.88*df+q**5*.22)+sp*.85+lu*li[k]*.55,1.); im[yy,xx,k]=z*(1-b)+C*b
-PT_=[]; t_=TH-np.pi/18
+PT_=[]; t_=TH-.42
 while t_>.45: PT_.append(t_); t_-=np.pi/18
-PT_=np.array(PT_); PQ=R0*np.exp(B*PT_); VT=.30
-def spirale(im,al,t,op=1.):
+PT_=np.array(PT_); PQ=R0*np.exp(B*PT_); VT=.30; PH=(4.5+.045*PQ)*np.clip((TH-PT_)/TA,0,1)**.8
+def spirale(im,al,t,xb=()):
     c,s=np.cos(al),np.sin(al); M=np.float32([[c,-s,0],[s,c,0]]); o=np.array([W/2-.5]*2); M[:,2]=o-M[:,:2]@o; y0=int(CY-W/2); x0=int(CX-W/2)
     a=cv2.warpAffine(GA,cv2.invertAffineTransform(M),(W,W),flags=cv2.INTER_LINEAR|cv2.WARP_INVERSE_MAP); i1=np.searchsorted(PT,t,'right'); i0=np.searchsorted(PT,t-VT-.25); q=t-PT[i0:i1]
-    lum=float(min(np.exp(-q*9).sum(),1.4)) if len(q) else 0.
+    lum=float(min(np.exp(-q*8).sum(),1.4)) if len(q) else 0.
     out=np.zeros((W*W,3),np.float32); eclaire(GI_,GB,al,out,.12*lum); out=cv2.warpAffine(out.reshape(W,W,3),M,(W,W),flags=cv2.INTER_LINEAR)
     h=cv2.warpAffine(HAL,M,(W,W)); ca=slice(y0,y0+W),slice(x0,x0+W); z=im[ca]; z*=1-a[...,None]; z+=out; z+=((h*(1-a))*(.10+.05*lum))[...,None]*np.float32([.35,.72,1.])
     # la lumiere court de perle en perle, du bout vers le coeur
-    k=np.zeros(len(PT_))
-    for w in q: k+=np.exp(-((PT_-TH*(1-w/VT))/.35)**2)
-    for i in range(len(PT_)): an=PT_[i]+al; e=4.5+.052*PQ[i]; perle(im,CX+PQ[i]*np.cos(an),CY+PQ[i]*np.sin(an),e*.40,e*.09,min(k[i],1.3),.90,.93,1.)
-    co=float(min(np.exp(-((q-VT)/.07)**2).sum(),1.)) if len(q) else 0.
-    perle(im,CX+RP[0]*c-RP[1]*s,CY+RP[0]*s+RP[1]*c,15,2.5,min(lum,1.2),.90,.93,1.)
-    for i in range(8): an=i*np.pi/4+al; perle(im,CX+27*np.cos(an),CY+27*np.sin(an),7,1.2,co,.90,.93,1.)
-    perle(im,CX,CY,13,2,co*1.2,.35,.75,1.)
+    k=np.zeros(len(PT_)); bx=np.cos(PT_+al)*PQ; by=np.sin(PT_+al)*PQ
+    if len(xb) and len(xb)<130:   # les perles s'allument sous les billes qui grimpent
+        dd=np.hypot(xb[:,0][:,None]-CX-bx,xb[:,1][:,None]-CY-by)-PH-r; k=(np.exp(-(np.maximum(dd,0)/16)**2)).max(0)*1.2*min((130-len(xb))/60,1)
+    for i in range(len(PT_)): an=PT_[i]+al; e=PH[i]; perle(im,CX+PQ[i]*np.cos(an),CY+PQ[i]*np.sin(an),e*.40,e*.09,min(k[i],1.3),.90,.93,1.)
+    # le coeur : cadran bleu, 8 perles, et un foyer lumineux qui avale et dedouble les billes
+    co=min(lum,1.2)
+    for i in range(8): an=i*np.pi/4+al; perle(im,CX+33*np.cos(an),CY+33*np.sin(an),5.5,1.1,co,.90,.93,1.)
+    rond(im,CX,CY,21,2.5,.35,.72,1.,.9); rond(im,CX,CY,19,0,.25,.55,.95,.22+.6*min(co,1)); rond(im,CX,CY,9+7*min(co,1),0,.75,.92,1.,.30+.6*min(co,1))
 def ombre(im,al):
     c,s=np.cos(al),np.sin(al); M=np.float32([[c,-s,0],[s,c,0]]); o=np.array([W/2-.5]*2); M[:,2]=o-M[:,:2]@o+[7,13]; y0=int(CY-W/2); x0=int(CX-W/2); im[y0:y0+W,x0:x0+W]*=1-.6*cv2.warpAffine(OMB,M,(W,W))[...,None]
 rng=np.random.default_rng(7); GI=rng.uniform(0,1,(8192,4))
@@ -96,12 +97,26 @@ def eclat(im,p,q,c,g,i,nb_=7,ec=1.):
             a=h[0]*2*np.pi; w=(60+230*h[1])*ec*(1-np.exp(-6*q))/6*1.7; s=1-q/l; rond(im,p[0]+w*np.cos(a),p[1]+w*np.sin(a)+240*q*q,1.2+3.6*h[3]*s,0,*c,(.4+.6*s)*min(g*1.3,1))
 def eclats(im,t):
     i1=np.searchsorted(PT,t,'right'); i0=np.searchsorted(PT,t-.48); nn=i1-i0; g=1/(1+.012*nn); m=7 if nn<30 else (4 if nn<70 else 2)
-    for i in range(i0,i1): e=PO[i]; eclat(im,(CX+e[6],CY+e[7]),t-PT[i],coul(e[4]),g,i,m)
+    for i in range(i0,i1): e=PO[i]; eclat(im,(CX,CY),t-PT[i],coul(e[4]),g,i,m,1.5)
+def aval(im,t):
+    # la bille est avalee par le coeur, puis deux billes en jaillissent par-dessus la spirale
+    i0=np.searchsorted(PT,t-TV-.01); i1=np.searchsorted(PT,t+AB,'right')
+    for i in range(i0,i1):
+        e=PO[i]; q=t-PT[i]
+        if -AB<=q<0: u=1+q/AB; billes(im,np.array([[CX+e[8]*(1-u*u),CY+e[9]*(1-u*u)]]),coul(np.array([e[4]])),np.array([(r+.4)*(1-.45*u)]),1.)
+        elif 0<=q<TV:
+            u=q/TV; c=coul(np.array([e[5]])); ra=(r+.4)*(min(.55+3*u,1)+.38*np.sin(np.pi*u))
+            for tx,ty in e[10]:
+                x,y=vol(tx,ty,u); s_=np.sin(np.pi*u); billes(im,np.array([[CX+x+10*s_,CY+y+26*s_]]),np.zeros((1,3)),np.array([ra]),.35*s_)
+                for j in (3,2,1):
+                    w=u-j*.045
+                    if w>0: x2,y2=vol(tx,ty,w); rond(im,CX+x2,CY+y2,ra*(1-.2*j),0,*c[0],.16*(4-j)/3)
+                billes(im,np.array([[CX+x,CY+y]]),c,np.array([ra]),1.)
 last=X[O[NS-1]:O[NS]].astype(float); lh=HU[O[NS-1]:O[NS]]; lc=coul(lh); QF=ordre_fin(last,AL[-1],AL[0])
 def image(f):
     t=f/FPS; im=BASE.copy(); sh=np.zeros(2)
     if f<NS:
-        n=N[f]; ombre(im,AL[f]); billes(im,X[O[f]:O[f+1]].astype(np.float64),coul(HU[O[f]:O[f+1]]),np.full(n,r+.4),1.); spirale(im,AL[f],t); eclats(im,t)
+        n=N[f]; ombre(im,AL[f]); billes(im,X[O[f]:O[f+1]].astype(np.float64),coul(HU[O[f]:O[f+1]]),np.full(n,r+.4),1.); spirale(im,AL[f],t,X[O[f]:O[f+1]]); eclats(im,t); aval(im,t)
         fi=np.clip((t-TE+1.2)/1.2,0,1); sh=np.array([np.sin(t*83),np.cos(t*97)])*7*fi**1.6
     else:
         q=(f-NS)/FPS; aq=ang_fin(q,AL[-1],AL[0]); ombre(im,aq); vif=QF>q; gonf=1+.22*np.clip(1-(QF-q)/.10,0,1); u=(last-[CX,CY])/(np.hypot(last[:,0]-CX,last[:,1]-CY)+1)[:,None]
