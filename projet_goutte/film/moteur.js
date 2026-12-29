@@ -111,7 +111,7 @@ const PL_=[
 (t,u)=>{MIR(t,1);moi.g.visible=false;GL.visible=false;C([B+.22,1.92,-.55,B-.34,.90,-2.9],[B+.10,1.80,-1.0,B-.36,.84,-2.9],u,48)},
 // 34 à 36. Hugo. Hugo. Hugo.
 (t,u)=>{MIR(t,1);moi.g.visible=false;GL.visible=false;PRES(moiM,0,u,.72,.62,30,.06)},
-(t,u)=>{MIR(t,1);moi.g.visible=false;GL.visible=false;PRES(moiM,3,u,.72,.62,30,-.06)},
+(t,u)=>{MIR(t,1);moi.g.visible=false;GL.visible=false;PRES(moiM,5,u,.72,.62,30,-.06)},
 (t,u)=>{MIR(t,1);moi.g.visible=false;GL.visible=false;PRES(moiM,2,u,.72,.62,30,.06)},
 // 37. Hugo.
 (t,u)=>{MIR(t,1);em(moi,'triste',{ly:.05,wet:1,tear:e01(t,69.3,70.2),mouth:'vague'});GL.visible=false;ventre(moi,.5);C([B+.30,1.34,.95,B-.32,1.12,-1.0],[B+.26,1.33,.75,B-.32,1.13,-1.0],u,46)},
