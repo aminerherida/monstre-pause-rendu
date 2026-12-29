@@ -70,7 +70,7 @@ def pas(x,v,n,th,dt,ferme,cap,hits,EAT):
                         v[i,0]-=(1+e)*vn*nx; v[i,1]-=(1+e)*vn*ny
                         if vn<-260: hits[1]+=1
 def sm(u): u=min(max(u,0.),1.); return u*u*(3-2*u)
-T1,T2,T3=.80,2.05,3.50; FERM=.13; OUV=.20
+T1,T2,T3=.60,1.85,3.30; FERM=.13; OUV=.20
 def ouverture(ts,bites,miss):
     # bites/miss = instants de fermeture complete
     th=TH
@@ -82,7 +82,7 @@ def ouverture(ts,bites,miss):
 def simuler(P0=2.95,P1=.92,NEXP=4050,seed=5,tmax=75):
     rng=np.random.default_rng(seed)
     x=np.zeros((NMAX,2)); v=np.zeros((NMAX,2)); hue=np.zeros(NMAX); cap=np.zeros(NMAX,np.uint8)
-    p0=np.array([500.,520.]); h1=np.array([MX+36,MY-253.4]); h2=np.array([MX-87,MY-240.7]); h3=np.array([MX-4,MY-96])
+    p0=np.array([500.,427.6]); h1=np.array([MX+36,MY-253.4]); h2=np.array([MX-87,MY-240.7]); h3=np.array([MX-4,MY-96])
     arc=[(0.,T1,p0,h1),(T1,T2,h1,h2),(T2,T3-.10,h2,h3)]
     def script(t):
         for a,b,p,q in arc:

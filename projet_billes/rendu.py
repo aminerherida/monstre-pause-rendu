@@ -216,7 +216,7 @@ def image(f):
                 a=sa[i]; e=np.array([np.cos(a),np.sin(a)]); vv=np.array([np.cos(a+sj[i]),np.sin(a+sj[i])])*sv[i]
                 p=np.array([CX,CY])+e*(R+6)+vv*fr*1.25; p[1]+=420*q*q; b=a+np.pi/2+sw[i]*q; w=np.array([np.cos(b),np.sin(b)])*sl[i]
                 p1,p2=(p-w)*8,(p+w)*8; cv2.line(im,(int(p1[0]),int(p1[1])),(int(p2[0]),int(p2[1])),(.95*fd,.9*fd,.88*fd),4,cv2.LINE_AA,3)
-        z=q-FIN; vy0=(MY-253.4-520-.5*G*T1*T1)/T1; vx0=(MX+36-500)/T1; pb=np.array([[500+vx0*z,520+vy0*z+.5*G*z*z]])
+        z=q-FIN; vx0=(MX+36-500)/T1; pb=np.array([[500+vx0*z*float(np.exp(z*2)),427.6-10*z*z]])
         if rv>0:
             im2=np.zeros_like(im); scene(im2,NS,0.,1.,None,0); im2+=RING[...,None]*np.array([.86,.80,.76],np.float32)
             P,A=monstre(TH,0,pb[0],np.array([.05,.62,1.]),.2,.1,13.,0); poser(im2,P,A); im+=im2*rv
