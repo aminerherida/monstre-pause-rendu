@@ -21,8 +21,9 @@ jobs:
           pip install -q numpy numba opencv-python-headless; which ffmpeg || (sudo apt-get update -q && sudo apt-get install -yq ffmpeg)
           cd projet_billes; N=$(python -c "import numpy as np;print(len(np.load('sim.npz')['N'])+240)")
           I=${{ matrix.i }}; A=$((N*I/16)); B=$((N*(I+1)/16)); M=$(((A+B)/2)); J=$(printf %02d $I)
-          python rendu.py video $A $A /dev/null || true
-          python rendu.py video $A $M p${J}a.mp4 & python rendu.py video $M $B p${J}b.mp4 & wait; ls -la *.mp4
+          python rendu.py img 0 /tmp/x.jpg
+          f(){ for k in 1 2 3; do timeout -k 5 200 python rendu.py video $1 $2 $3 && return 0; echo reprise $3; done; return 1; }
+          f $A $M p${J}a.mp4 & X=$!; f $M $B p${J}b.mp4 & Y=$!; wait $X && wait $Y; ls -la *.mp4
       - uses: actions/upload-artifact@v4
         with: { name: "p${{ matrix.i }}", path: projet_billes/p*.mp4 }
   colle:
