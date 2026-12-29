@@ -19,7 +19,7 @@ jobs:
         with: { name: sim, path: projet_billes }
       - run: |
           pip install -q numpy numba opencv-python-headless; which ffmpeg || (sudo apt-get update -q && sudo apt-get install -yq ffmpeg)
-          cd projet_billes; N=$(python -c "import numpy as np;print(len(np.load('sim.npz')['N'])+240)")
+          cd projet_billes; N=$(python -c "import numpy as np;print(len(np.load('sim.npz')['N'])+186)")
           I=${{ matrix.i }}; A=$((N*I/16)); B=$((N*(I+1)/16)); M=$(((A+B)/2)); J=$(printf %02d $I)
           python rendu.py img 0 /tmp/x.jpg
           f(){ for k in 1 2 3; do timeout -k 5 200 python rendu.py video $1 $2 $3 && return 0; echo reprise $3; done; return 1; }
