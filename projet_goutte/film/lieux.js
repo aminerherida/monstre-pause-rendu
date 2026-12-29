@@ -4,16 +4,16 @@ import {perso,pose,vise,vit,TOUS,EM} from './persos.js';
 import {LIEU,PARESSE,fenetre,porte,maison,plan,arbre,guirlande} from './decors.js';
 import {piece,table,chaise,cadre,commode,etagere,tapis,horloge,lit,objet,SCN,txt,V,pot,gateau} from './kit.js';
 export const Q=300,F=600,B=900,I=1200;
-const N=(n,o)=>{const c=perso(o);c.nom=n;return c},SK=0xf3d3bb,TO={style:'homme',hair:0x5a3420,sourcil:'#3a2014',skin:SK,robe:false,top:0xf2b632,col:0xfaf4e4,pant:0x33466e,shoe:0xf0ece4,lb:1.16,h:1.0,ph:1.7};
+const N=(n,o)=>{const c=perso(o);c.nom=n;return c},SK=0xffdac2,TO={style:'homme',hair:0x5a3420,sourcil:'#3a2014',skin:SK,robe:false,top:0xf2b632,col:0xfaf4e4,pant:0x33466e,shoe:0xf0ece4,lb:1.16,h:1.0,ph:1.7};
 export const moi=N('moi',TO),moiM=N('moiM',TO),
- ines=N('ines',{style:'chignon',fem:1,hair:0x9a4a26,sourcil:'#6a2f18',skin:SK,taches:1,top:0x2f9a8a,col:0xf6ecd6,boutons:0xf6ecd6,pant:0x3a3450,shoe:0x7a4426,lb:1.16,h:.97,ph:2.9}),
- hugo=N('hugo',{style:'homme',hair:0xe2b45c,sourcil:'#9a7430',skin:SK,robe:false,top:0xc23a48,col:0x2a2438,pant:0x2a2c3c,shoe:0x2a1d28,lb:1.16,h:1.05,ph:5.1}),
- gars=N('gars',{style:'homme',hair:0x33211a,sourcil:'#22140f',skin:SK,robe:false,top:0xf0e8dc,col:0x5a86c0,pant:0x4a5a78,shoe:0x5a3a26,lb:1.14,h:1.02,ph:.4}),
- lea=N('lea',{style:'femme',fem:1,hair:0xe6bd62,sourcil:'#9a7430',skin:SK,top:0xd2608e,col:0xfaf4ea,pant:0x3a3450,shoe:0x2a1d28,lb:1.14,h:.98,ph:3.7}),
- ami=N('ami',{style:'homme',hair:0x7a4a2a,casquette:0x2f5a9a,robe:false,top:0x5a9a58,pant:0x2e3448,lb:1.14,h:1.04,ph:1.1}),
- dame=N('dame',{style:'chignon',fem:1,hair:0x2c2024,top:0x8a5ab0,col:0xf0e0c0,lb:1.12,h:1.0,ph:4.4}),
- papy=N('papy',{style:'homme',hair:0xb8b4ac,sourcil:'#8a857c',top:0x6a7a98,chapeau:0x4a3a30,moust:'#d8d2c6',pant:0x3a3436,age:1,lb:1.12,ph:.7}),
- petite=N('petite',{style:'couettes',kid:1,fem:1,hair:0x6a3a22,top:0xf08a4a,pant:0x7a3a5a,lb:1.2,h:.86,ph:2.2});
+ ines=N('ines',{boucles:0xf0c050,yeux:'#3f8a5a',style:'chignon',fem:1,hair:0x9a4a26,sourcil:'#6a2f18',skin:SK,taches:1,top:0x2f9a8a,col:0xf6ecd6,boutons:0xf6ecd6,pant:0x3a3450,shoe:0x7a4426,lb:1.16,h:.97,ph:2.9}),
+ hugo=N('hugo',{haut:'veste',des:0xf6f0e2,yeux:'#3f78a8',style:'court',hair:0xe2b45c,sourcil:'#9a7430',skin:SK,robe:false,top:0xc23a48,col:0x2a2438,pant:0x2a2c3c,shoe:0x2a1d28,lb:1.16,h:1.05,ph:5.1}),
+ gars=N('gars',{style:'boucles',hair:0x33211a,sourcil:'#22140f',skin:SK,robe:false,top:0xf0e8dc,col:0x5a86c0,pant:0x4a5a78,shoe:0x5a3a26,lb:1.14,h:1.02,ph:.4}),
+ lea=N('lea',{yeux:'#4a84b8',collier:0xfaf4ea,style:'long',fem:1,hair:0xe6bd62,sourcil:'#9a7430',skin:SK,top:0xd2608e,col:0xfaf4ea,pant:0x3a3450,shoe:0x2a1d28,lb:1.14,h:.98,ph:3.7}),
+ ami=N('ami',{skin:SK,style:'homme',hair:0x7a4a2a,casquette:0x2f5a9a,robe:false,top:0x5a9a58,pant:0x2e3448,lb:1.14,h:1.04,ph:1.1}),
+ dame=N('dame',{skin:SK,collier:0xfaf4ea,boucles:0xf0c050,sourcil:'#2c2024',yeux:'#5a3a22',style:'chignon',fem:1,hair:0x2c2024,top:0x8a5ab0,col:0xf0e0c0,lb:1.12,h:1.0,ph:4.4}),
+ papy=N('papy',{haut:'veste',des:0xf0e6d2,lunettes:0x6a5030,style:'court',hair:0xb8b4ac,sourcil:'#8a857c',top:0x6a7a98,chapeau:0x4a3a30,moust:'#d8d2c6',pant:0x3a3436,age:1,lb:1.12,ph:.7}),
+ petite=N('petite',{skin:SK,col:0xfaf4e6,taches:1,yeux:'#5a7a3a',style:'couettes',kid:1,fem:1,hair:0x6a3a22,top:0xf08a4a,pant:0x7a3a5a,lb:1.2,h:.86,ph:2.2});
 // ---------- les flèches ----------
 const ET={},etiq=n=>ET[n]||(ET[n]=new THREE.MeshLambertMaterial({emissive:0x3a3428,map:tex(512,216,(c,w,h)=>{c.fillStyle='#fdf3da';c.fillRect(0,0,w,h);c.strokeStyle='#b8894a';c.lineWidth=12;c.strokeRect(12,12,w-24,h-24);if(n==='~'){c.strokeStyle='#4a3a3a';c.lineWidth=15;c.lineCap='round';c.beginPath();for(let i=0;i<=40;i++){const x=110+i*7.3,y=112+Math.sin(i*1.35)*(24+10*Math.sin(i*.5));i?c.lineTo(x,y):c.moveTo(x,y)}c.stroke();return}c.fillStyle='#1d1420';c.textAlign='center';let s=150;do c.font='bold '+s+'px "DejaVu Sans", Arial';while(c.measureText(n).width>w-70&&--s);c.fillText(n,w/2,h/2+s*.36)})}));
 // flèche : pointe vers -y (plantée en y=0), plumes en haut
