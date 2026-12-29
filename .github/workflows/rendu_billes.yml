@@ -1,0 +1,37 @@
+name: rendu_billes
+on: { workflow_dispatch: {} }
+jobs:
+  sim:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q numpy numba opencv-python-headless && cd projet_billes && python sim.py
+      - uses: actions/upload-artifact@v4
+        with: { name: sim, path: "projet_billes/*.[nj]*" }
+  rendu:
+    needs: sim
+    runs-on: ubuntu-latest
+    strategy: { matrix: { i: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: sim, path: projet_billes }
+      - run: |
+          pip install -q numpy numba opencv-python-headless; which ffmpeg || (sudo apt-get update -q && sudo apt-get install -yq ffmpeg)
+          cd projet_billes; N=$(python -c "import numpy as np;print(len(np.load('sim.npz')['N'])+240)")
+          I=${{ matrix.i }}; A=$((N*I/16)); B=$((N*(I+1)/16)); M=$(((A+B)/2)); J=$(printf %02d $I)
+          python rendu.py video $A $A /dev/null || true
+          python rendu.py video $A $M p${J}a.mp4 & python rendu.py video $M $B p${J}b.mp4 & wait; ls -la *.mp4
+      - uses: actions/upload-artifact@v4
+        with: { name: "p${{ matrix.i }}", path: projet_billes/p*.mp4 }
+  colle:
+    needs: rendu
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { pattern: "p*", merge-multiple: true, path: d }
+      - run: |
+          which ffmpeg || (sudo apt-get update -q && sudo apt-get install -yq ffmpeg)
+          cd d; for f in p*.mp4; do echo "file $f"; done | sort > l.txt; cat l.txt; ffmpeg -v error -f concat -safe 0 -i l.txt -c copy film.mp4; ls -la
+      - uses: actions/upload-artifact@v4
+        with: { name: film, path: d/film.mp4 }
