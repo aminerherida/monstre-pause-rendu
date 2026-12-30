@@ -28,7 +28,7 @@ const feuille=(o,c,x=0,y=.62,z=.30,inc=-.95,s=1)=>{const p=loc(c,x,y,z);met(o,p.
 const JOUR=(o={})=>lum({hem:1.95,hc:0xeaf4ff,hs:0xb0987c,cle:1.75,cc:0xfff0d0,dir:[-1.0,2.8,3.0],cible:[Q,0,0],fog:[0xcfe4f0,26,80],sat:1.13,vig:.36,bl:.24,exp:.92,...o});
 const SOIR=(o={})=>lum({hem:1.45,hc:0xc8b4f0,hs:0x7a5a78,cle:1.15,cc:0xffc0a0,dir:[-1.4,2.0,2.6],cible:[Q,0,0],fog:[0xb088b0,24,76],sat:1.14,vig:.46,bl:.42,exp:.98,...o});
 const NUIT=(o={})=>lum({hem:1.02,hc:0x8f9fe6,hs:0x565a84,cle:.72,cc:0xb4c4fa,dir:[-1.0,2.6,2.8],cible:[Q,0,0],fog:[0x222c5c,18,62],sat:1.12,vig:.50,bl:.50,exp:1.10,...o});
-const PIN=(X,o={})=>lum({hem:.74,hc:0x8896e0,hs:0x443e62,cle:.46,cc:0xb0c0ff,dir:[-.8,1.7,3.6],cible:[X,0,-.8],fog:[0x1e2850,20,70],sat:1.12,vig:.52,bl:.50,exp:1.12,...o});
+const PIN=(X,o={})=>lum({hem:.95,hc:0x8896e0,hs:0x443e62,cle:.46,cc:0xb0c0ff,dir:[-.8,1.7,3.6],cible:[X,0,-.8],fog:[0x1e2850,20,70],sat:1.12,vig:.52,bl:.50,exp:1.12,...o});
 const PIJ=(X,o={})=>lum({hem:1.85,hc:0xfff4e6,hs:0x98806e,cle:1.35,cc:0xffe8c8,dir:[-.8,1.6,3.6],cible:[X,0,-.6],fog:[0xe8dcc8,20,70],sat:1.12,vig:.40,bl:.28,exp:.94,...o});
 const rue=(m,t,o,k=1)=>{lieu('vil');SCN.vil.anime(t,m,k);SCN.vil.mp.P.rotation.y=0;({jour:JOUR,soir:SOIR,nuit:NUIT})[m](o)};
 const ch=(enf,o)=>{lieu('ch');PIN(CH,o);SCN.ch.mode(enf);SCN.ch.hal.visible=false};
@@ -36,10 +36,11 @@ const pe=o=>{lieu('pe');PIN(PE,o);SCN.pe.hal.visible=false};
 const sal=(t,o)=>{lieu('sal');PIN(SA,{hem:.95,hc:0xb0a0d8,exp:1.08,pts:[[SA+1.78,1.2,-1.2,2.4,0xffb060,5]],...o});SCN.sal.mp.lum(1,t);const k=.75+.25*Math.sin(t*9)*Math.sin(t*3.7);SCN.sal.ecr.material.color.setRGB(.55*k,.85*k,1.3*k)};
 const rev=(X,t,son=0,s=1)=>{met(RE,X+LX+1.20,.50,LZ+.42,-.25,0,son?.09*Math.sin(t*62):0,s);RE.position.y+=son?.012*Math.abs(Math.sin(t*41)):0};
 // ---------- à la porte du père ----------
-const HX=Q+PX;
+const HX=Q+PX,FACE={hem:1.12,pts:[[HX+.05,1.35,E+.45,1.9,0xffc983,6]]};
 const PORTE=(t,k=1)=>{SCN.vil.mp.P.rotation.y=1.75*k;met(RE,HX+.86,.955,E-1.55,-.15)};
 const PER=(t,e='doux',o={},z=.18)=>{pose(pere,HX+.02,E+z,.05,e,.30);em(pere,e,o);pere.k=1;vers(pere,HX+.12,E+1.2,.6,.10);bras(pere,1,.03,.12);bras(pere,-1,.03,.12)};
 const SAMP=(t,e='triste',o={},x=.10,z=1.30)=>{pose(sam,HX+x,E+z,PI-.10,e);em(sam,e,o);tete(sam,-.16,0)};
+const SAMD=(t,e='triste',o={})=>{pose(sam,HX+.84,E+1.50,-2.62,e);em(sam,e,o);vers(sam,HX,E+.2,.4,-.12);bras(sam,1,.04,.13);bras(sam,-1,.04,.13)},DUO=(u,a=4.7,b=4.2)=>C([HX+.42,1.55,E+a,HX+.36,1.20,E+.7],[HX+.42,1.52,E+b,HX+.36,1.21,E+.7],u,46);
 const MAM=(t,o={},x=.95,z=2.55)=>{pose(maman,HX+x,E+z,PI+.35,'triste');em(maman,'triste',{wet:1,tear:1,mouth:'vague',...o});ventre(maman,.60,.03)};
 // ---------- plans ----------
 const T0=[0,2.18,3.40,6.12,7.54,10.06,11.74,14.02,15.10,18.10,20.62,23.86,26.62,28.58,31.24,32.48,33.74,37.04,38.60,40.04,42.02,43.23,45.27,46.96,49.96,52.32,55.28,57.70,59.88,62.95,64.67,65.41,66.85,68.77,71.41,73.05,74.91,76.31,78.11,78.87,79.47,80.91,83.21,84.91,86.45,89.83,91.68,93.82,95.36,96.55,99.02,101.04,103.30,104.56,107.60,110.22,112.30,113.73,116.09,118.51,119.51,121.72,124.60,127.26,129.11,130.27,132.37,134.63,138.80,141.00,143.30,146.44,148.03],FINF=151.0;
@@ -63,9 +64,9 @@ const PL_=[
 // 9. Bruno, le garagiste, il brille du matin au soir
 (t,u)=>{GAR(t);pose(bruno,GA-.62,.20,.42,'blase');bruno.k=1.4;em(bruno,'inquiet',{mouth:'biais',lx:.3});vers(bruno,GA+.6,.8,.4);mainL(bruno,1,.24,.80+.04*Math.sin(t*9),.32);bras(bruno,-1,.05,.16);C([GA+.05,1.55,5.4,GA+.02,1.18,-.4],[GA-.02,1.46,4.7,GA-.05,1.14,-.3],u,47)},
 // 10. il doit de l'argent à toute la ville
-(t,u)=>{GAR(t);DETTES(t);C([GA-.05,1.66,5.8,GA-.05,1.08,-.2],[GA-.05,1.56,5.1,GA-.05,1.05,-.1],u,47)},
+(t,u)=>{GAR(t);DETTES(t);C([GA-.22,1.66,6.0,GA-.22,1.10,-.2],[GA-.22,1.58,5.5,GA-.22,1.07,-.1],u,47)},
 // 11. même en colère, penser à quelqu'un, ça compte
-(t,u)=>{GAR(t);DETTES(t,1);C([GA-.02,1.36,4.4,GA-.14,1.05,.1],[GA-.05,1.33,3.9,GA-.16,1.05,.1],u,46)},
+(t,u)=>{GAR(t);DETTES(t,1);C([GA-.22,1.46,5.2,GA-.23,1.05,.1],[GA-.22,1.42,4.8,GA-.23,1.05,.1],u,47)},
 // 12. et au bout de ma rue, une maison aux volets fermés
 (t,u)=>{rue('nuit',t);pose(sam,Q+.75,lerp(3.3,2.2,u),PI,'neutre');marche(sam,t,1.1,.32);C([Q-.10,1.75,9.6,Q-.05,1.85,-6],[Q-.10,1.62,5.0,Q-.02,1.95,-6],sm(0,1,u),40)},
 // 13. derrière, la lumière ne s'éteint jamais
@@ -93,11 +94,11 @@ const PL_=[
 // 24. « neuf heures… c'était l'heure de quoi ? »
 (t,u)=>{BOUL(t);sam.k=.85*e01(t,47.2,47.8);dit(inesT,t,[46.98,47.68],[47.98,49.55]);if(t>49.0)em(sam,'surpris',{open:.25});C([BO+.02,1.40,3.7,BO+.04,1.08,-1],[BO+.02,1.36,3.1,BO+.03,1.08,-1],u,46)},
 // 25. l'heure de dormir. j'avais peur du noir
-(t,u)=>{ch(1,{hem:.62,exp:1.05});rev(CH,t);SCN.ch.P.rotation.y=.10+.0*u;auLit(samk,CH+LX+.52,LZ,'peur');em(samk,'peur',{lx:.5*Math.sin(t*3)});corps(samk,q=>[q*.08,samk.tl*.58,samk.zf(samk.tl*.58)+.10]);tete(samk,0,.55);C([CH+.25,1.55,4.9,CH+.35,1.02,-1.2],[CH+.42,1.42,3.9,CH+.52,.98,-1.2],u,47)},
+(t,u)=>{ch(1,{hem:.88,exp:1.10});rev(CH,t);SCN.ch.P.rotation.y=.10+.0*u;auLit(samk,CH+LX+.52,LZ,'peur');em(samk,'peur',{lx:.5*Math.sin(t*3)});corps(samk,q=>[q*.08,samk.tl*.58,samk.zf(samk.tl*.58)+.10]);tete(samk,0,.55);C([CH+.25,1.55,4.9,CH+.35,1.02,-1.2],[CH+.42,1.42,3.9,CH+.52,.98,-1.2],u,47)},
 // 26. mon père s'asseyait dans le couloir
-(t,u)=>{ch(1,{hem:.66});rev(CH,t);SCN.ch.P.rotation.y=1.9;auLit(samk,CH+LX+.52,LZ,'doux');corps(samk,q=>[q*.08,samk.tl*.40,samk.zf(samk.tl*.4)+.10]);vers(samk,CH+DX,-2.7,.6);auSol(pereJ,CH+DX+.10,-2.72,.62,'doux');vers(pereJ,CH+.9,-1.0,.5);const k=e01(t,53.9,54.8);samk.k=1.1*k;pereJ.k=.55;if(t>53.8)em(pereJ,'doux',{happy:1});C([CH+.18,1.45,5.3,CH+.20,.98,-1.5],[CH+.18,1.40,4.9,CH+.20,.96,-1.5],u,50)},
+(t,u)=>{ch(1,{hem:.86});rev(CH,t);SCN.ch.P.rotation.y=1.9;auLit(samk,CH+LX+.52,LZ,'doux');corps(samk,q=>[q*.08,samk.tl*.40,samk.zf(samk.tl*.4)+.10]);vers(samk,CH+DX,-2.7,.6);auSol(pereJ,CH+DX+.10,-2.72,.62,'doux');vers(pereJ,CH+.9,-1.0,.5);const k=e01(t,53.9,54.8);samk.k=1.1*k;pereJ.k=.55;if(t>53.8)em(pereJ,'doux',{happy:1});C([CH+.18,1.45,5.3,CH+.20,.98,-1.5],[CH+.18,1.40,4.9,CH+.20,.96,-1.5],u,50)},
 // 27. ma veilleuse, c'était lui
-(t,u)=>{ch(1,{hem:.66});auLit(samk,CH+LX+.52,LZ,'joie');em(samk,'doux',{wet:.3,blush:1.3});samk.k=1.25;corps(samk,q=>[q*.075,samk.tl*.52,samk.zf(samk.tl*.5)+.11]);tete(samk,.10,.62);C([CH+.70,1.12,2.3,CH+1.12,.88,-1.2],[CH+.74,1.08,1.6,CH+1.14,.90,-1.2],u,42)},
+(t,u)=>{ch(1,{hem:.86});auLit(samk,CH+LX+.52,LZ,'joie');em(samk,'doux',{wet:.3,blush:1.3});samk.k=1.25;corps(samk,q=>[q*.075,samk.tl*.52,samk.zf(samk.tl*.5)+.11]);tete(samk,.10,.62);C([CH-.35,1.22,1.9,CH+1.02,.86,-1.3],[CH-.30,1.16,1.3,CH+1.08,.88,-1.3],u,42)},
 // 28. mon père est parti il y a huit ans, sans un mot
 (t,u)=>{rue('nuit',t,{},.02);const z=lerp(.6,-1.8,u);pose(pereJ,Q-.15,z,PI,'triste');marche(pereJ,t,1.0,.38);const p=pereJ.g.position;met(VAL,p.x+.34,.05,p.z,PI/2);vise(pereJ,-1,p.x+.33,.44,p.z,1);bras(pereJ,1,.05,.12);pose(sam,Q+.55,3.05,PI+.12,'triste');em(sam,'triste');bras(sam,1,.04,.12);bras(sam,-1,.04,.12);C([Q+.30,1.62,7.0,Q+.10,1.10,0],[Q+.30,1.58,6.5,Q+.10,1.10,-1],u,45)},
 // 29. « ton père nous a oubliés »
@@ -119,35 +120,35 @@ const PL_=[
 // 37. elle a regardé par la fenêtre
 (t,u)=>{sal(t);DODO(t,1);const k=e01(t,75.2,75.8);em(maman,'triste',{lx:-.6*k,wet:1,mouth:'vague'});tete(maman,.02,lerp(.1,-.85,k),0);C([SA+.05,1.24,2.5,SA+.40,.98,-.6],[SA-.02,1.24,2.4,SA+.28,1.02,-.7],u,46)},
 // 38. au bout de la rue. les volets fermés
-(t,u)=>{sal(t);SCN.sal.ferme.visible=true;pose(sam,SA-1.10,-.55,PI-.30,'surpris');sam.k=.2;C([SA-.42,1.46,2.0,SA-.45,1.45,-5],[SA-.45,1.52,-1.0,SA-.45,1.75,-9],sm(.0,.95,u),42)},
+(t,u)=>{sal(t);SCN.sal.ferme.visible=true;pose(sam,SA-1.10,-.55,PI-.30,'surpris');sam.k=.2;C([SA-.42,1.46,2.0,SA-.45,1.45,-5],[SA-.45,1.52,.75,SA-.45,1.62,-9],sm(.0,.95,u),40)},
 // 39. j'ai couru
 (t,u)=>{rue('nuit',t);const z=lerp(1.2,-1.4,u);pose(sam,Q-.12,z,PI,'colere');marche(sam,t,2.5,.85);sam.corps.rotation.x=.20;C([Q+.35,1.35,z+3.7,Q-.05,1.35,-4],[Q+.30,1.35,z+3.5,Q-.05,1.35,-4],0,46)},
 // 40. j'ai frappé
 (t,u)=>{rue('nuit',t);PORTE(t,0);SAMP(t,'colere',{},.08,1.02);const j=Math.max(0,Math.sin((t-78.87)*21));vise(sam,-1,HX+.16,1.28,E+.30+.16*j,.8);sam.main[-1].scale.set(1,.72,1.15);bras(sam,1,.05,.14);C([HX+1.25,1.48,E+3.7,HX+.20,1.22,E+.4],[HX+1.2,1.46,E+3.5,HX+.20,1.22,E+.4],u,45)},
 // 41. et mon père a ouvert
-(t,u)=>{rue('nuit',t);const k=e01(t,79.65,80.25);PORTE(t,k);PER(t,'doux',{mouth:'plat'});SAMP(t,'surpris',{},.30,1.55);C([HX+1.05,1.62,E+4.6,HX+.18,1.22,E+.4],[HX+.85,1.56,E+3.9,HX+.14,1.24,E+.4],u,45)},
+(t,u)=>{rue('nuit',t);const k=e01(t,79.65,80.25);PORTE(t,k);PER(t,'doux',{mouth:'plat'});SAMD(t,'surpris');DUO(u,5.0,4.3)},
 // 42. huit ans, à trois cents mètres de chez moi
-(t,u)=>{rue('nuit',t);PORTE(t);REVERS(t);em(sam,'surpris',{wet:.6,open:.2,brow:.8});C([HX+.16,1.42,E-.10,HX+.12,1.10,E+1.4],[HX+.14,1.38,E+.05,HX+.12,1.13,E+1.4],u,52)},
+(t,u)=>{rue('nuit',t,FACE);PORTE(t);REVERS(t);em(sam,'surpris',{wet:.6,open:.2,brow:.8});C([HX+.10,1.50,E-.75,HX+.12,1.12,E+1.4],[HX+.10,1.46,E-.45,HX+.12,1.13,E+1.4],u,46)},
 // 43. j'avais toutes mes insultes prêtes
 (t,u)=>{rue('nuit',t);PORTE(t);PER(t,'doux',{mouth:'plat'});SAMP(t,'colere',{wet:.4});poings(sam);COTE(u,3.4,3.1)},
 // 44. il m'a souri
 (t,u)=>{rue('nuit',t);PORTE(t);PER(t,'doux',{mouth:t>85.1?'sourire':'plat',happy:0});C([HX+.30,1.52,E+2.9,HX+.05,1.42,E+.2],[HX+.26,1.52,E+2.4,HX+.04,1.45,E+.2],u,42)},
 // 45. « bonjour, monsieur. vous venez pour la lumière ? »
-(t,u)=>{rue('nuit',t);PORTE(t);PER(t,'doux',{});dit(pere,t,[86.5,87.45],[87.8,89.0]);if(t>87.7)mainL(pere,1,.13,.60,.24);SAMP(t,'perplexe',{},.42,1.55);C([HX+.95,1.55,E+4.0,HX+.18,1.24,E+.5],[HX+.80,1.52,E+3.6,HX+.16,1.26,E+.5],u,44)},
+(t,u)=>{rue('nuit',t);PORTE(t);PER(t,'doux',{});dit(pere,t,[86.5,87.45],[87.8,89.0]);if(t>87.7)mainL(pere,1,.17,.60,.26);SAMD(t,'perplexe');DUO(u,4.5,3.9)},
 // 46. derrière moi, maman pleurait
-(t,u)=>{rue('nuit',t);PORTE(t);REVERS(t,1);C([HX+.36,1.46,E-.15,HX+.40,1.10,E+1.8],[HX+.40,1.44,E+.0,HX+.44,1.12,E+1.8],u,52)},
+(t,u)=>{rue('nuit',t,FACE);PORTE(t);REVERS(t,1);C([HX+.22,1.62,E-1.05,HX+.25,1.12,E+1.8],[HX+.23,1.58,E-.80,HX+.26,1.13,E+1.8],u,47)},
 // 47. « je ne t'ai pas menti, Sam »
-(t,u)=>{rue('nuit',t);PORTE(t);pose(maman,HX+.78,E+2.7,PI-.05,'triste');em(maman,'triste',{wet:1,tear:1});tete(maman,.0,0);ventre(maman,.60,.03);dit(maman,t,[91.9,93.6]);pose(albert,HX-.6,E+9,PI,'neutre');albert.g.visible=false;C([HX+.62,1.28,E+.55,HX+.76,1.10,E+2.7],[HX+.64,1.26,E+.80,HX+.76,1.12,E+2.7],u,42)},
+(t,u)=>{rue('nuit',t,{hem:1.2,pts:[[HX+.75,1.4,E+1.3,1.5,0xffc983,6]]});PORTE(t);pose(maman,HX+.78,E+2.7,PI-.05,'triste');em(maman,'triste',{wet:1,tear:1});tete(maman,.0,0);ventre(maman,.60,.03);dit(maman,t,[91.9,93.6]);pose(albert,HX-.6,E+9,PI,'neutre');albert.g.visible=false;C([HX+.62,1.28,E+.55,HX+.76,1.10,E+2.7],[HX+.64,1.26,E+.80,HX+.76,1.12,E+2.7],u,42)},
 // 48. « il nous a oubliés »
 (t,u)=>{rue('nuit',t);PORTE(t);PER(t,'perplexe',{lx:.5,mouth:'sourire',dis:.3});vers(pere,HX+2.5,E+1.5,.5);MAM(t);SAMP(t,'surpris',{wet:.8});vers(sam,HX+.9,E+2.5,.4);C([HX+1.3,1.75,E+5.6,HX+.35,1.18,E+1],[HX+1.2,1.68,E+5.1,HX+.35,1.18,E+1],u,46)},
 // 49. « il est malade »
 (t,u)=>{rue('nuit',t);PORTE(t);PER(t,'doux',{lx:.2,mouth:'sourire'});C([HX+.22,1.52,E+2.7,HX+.03,1.42,E+.2],[HX+.18,1.52,E+2.4,HX+.03,1.44,E+.2],u,40)},
 // 50. « il m'a fait promettre de ne rien te dire »
-(t,u)=>{lieu('sal');PIJ(SA,{hem:1.25,hc:0xffd8b0,exp:.95,teinte:[1.08,.98,.84],vig:.62,fog:[0x6a5048,20,70]});SCN.sal.mp.lum(0,t);SCN.sal.ecr.material.color.set(0x2a2a3a);pose(pereJ,SA-.36,.35,1.25,'emu');pose(maman,SA+.36,.38,-1.25,'triste');for(const [c,x] of[[pereJ,.4],[maman,-.4]]){vers(c,SA+x,.35,.3);}em(pereJ,'triste',{wet:.8,lx:.3});em(maman,'triste',{wet:1,tear:.8,lx:-.3});dit(pereJ,t,[96.8,98.6]);for(const a of[-1,1]){vise(pereJ,a,SA-.02,.80,.36-a*.06,1);vise(maman,a,SA+.02,.77,.36+a*.06,1)}C([SA+.12,1.42,4.3,SA,1.06,.3],[SA+.06,1.40,3.7,SA,1.08,.3],u,43)},
+(t,u)=>{lieu('sal');PIJ(SA,{hem:1.25,hc:0xffd8b0,exp:.95,teinte:[1.08,.98,.84],vig:.62,fog:[0x6a5048,20,70]});SCN.sal.mp.lum(0,t);SCN.sal.ecr.material.color.set(0x2a2a3a);pose(pereJ,SA-.36,.35,1.25,'emu');pose(maman,SA+.36,.38,-1.25,'triste');for(const [c,x] of[[pereJ,.4],[maman,-.4]]){vers(c,SA+x,.35,.3);}em(pereJ,'triste',{wet:.8,lx:.3});em(maman,'triste',{wet:1,tear:.8,lx:-.3});dit(pereJ,t,[96.8,98.6]);for(const a of[-1,1]){vise(pereJ,a,SA-.045,.80,.36-a*.06,1);vise(maman,a,SA+.045,.77,.36+a*.06,1)}C([SA+.12,1.42,4.3,SA,1.06,.3],[SA+.06,1.40,3.7,SA,1.08,.3],u,43)},
 // 51. « il préférait que tu le détestes »
-(t,u)=>{pe({hem:.9,teinte:[1.06,.98,.86],vig:.62});SCN.pe.P.rotation.y=.06;assis(pereJ,PE+LX+.05,-.72,.05,'triste',.42);em(pereJ,'triste',{ly:.5,wet:1,tear:1});tete(pereJ,.22,0);const p=feuille(MO,pereJ,0,.36,.25,-1.0,.9);corps(pereJ,q=>[q*.14,pereJ.tl*.33,.25]);C([PE+.45,1.42,4.1,PE+.72,.98,-.7],[PE+.55,1.36,3.4,PE+.75,.98,-.7],u,45)},
+(t,u)=>{pe({hem:1.5,exp:1.16,teinte:[1.06,.98,.86],vig:.62});SCN.pe.P.rotation.y=.06;assis(pereJ,PE+LX+.05,-.72,.05,'triste',.42);em(pereJ,'triste',{ly:.5,wet:1,tear:1});tete(pereJ,.22,0);const p=feuille(MO,pereJ,0,.36,.25,-1.0,.9);corps(pereJ,q=>[q*.14,pereJ.tl*.33,.25]);C([PE+.45,1.42,4.1,PE+.72,.98,-.7],[PE+.55,1.36,3.4,PE+.75,.98,-.7],u,45)},
 // 52. « plutôt que tu le voies t'oublier »
-(t,u)=>{rue('nuit',t);PORTE(t);REVERS(t);em(sam,'triste',{wet:1,tear:e01(t,101.1,102.0),mouth:'vague',brow:.7});C([HX+.16,1.36,E+.10,HX+.13,1.16,E+1.4],[HX+.14,1.34,E+.32,HX+.13,1.18,E+1.4],u,46)},
+(t,u)=>{rue('nuit',t,FACE);PORTE(t);REVERS(t);em(sam,'triste',{wet:1,tear:e01(t,101.1,102.0),mouth:'vague',brow:.7});C([HX+.14,1.40,E-.20,HX+.13,1.15,E+1.4],[HX+.13,1.37,E+.08,HX+.13,1.16,E+1.4],u,46)},
 // 53. et là, j'ai vu son cœur
 (t,u)=>{rue('nuit',t);PORTE(t);PER(t,'doux',{});pere.k=1.35;C([HX+.20,1.38,E+2.5,HX+.03,1.25,E+.2],[HX+.14,1.32,E+1.9,HX+.03,1.18,E+.2],u,42)},
 // 54. il brillait si fort que ça passait à travers les volets
@@ -157,7 +158,7 @@ const PL_=[
 // 56. « quelqu'un doit beaucoup m'aimer »
 (t,u)=>{rue('nuit',t);PORTE(t);PER(t,'doux',{});pere.k=1.2;mainL(pere,1,.17,.52,.24);dit(pere,t,[110.3,111.75]);SAMP(t,'triste',{wet:1,tear:1});COTE(u,3.3,2.9)},
 // 57. c'était moi
-(t,u)=>{rue('nuit',t);PORTE(t);REVERS(t);sam.clin=0;em(sam,'surpris',{wet:1,tear:1,brow:1,mouth:'vague',open:.1});C([HX+.13,1.30,E+.15,HX+.12,1.15,E+1.4],[HX+.12,1.27,E+.46,HX+.12,1.18,E+1.4],u,44)},
+(t,u)=>{rue('nuit',t,FACE);PORTE(t);REVERS(t);sam.clin=0;em(sam,'surpris',{wet:1,tear:1,brow:1,mouth:'vague',open:.1});C([HX+.13,1.36,E-.05,HX+.12,1.15,E+1.4],[HX+.12,1.32,E+.24,HX+.12,1.17,E+1.4],u,44)},
 // 58. huit ans que je le détestais, jour et nuit
 (t,u)=>{rue('nuit',t,{},.75+.5*Math.abs(Math.sin((t-113.7)*2.6)));pose(sam,Q+.05,2.9,.0,'colere');em(sam,'colere',{wet:.5});poings(sam);tete(sam,.08,0);C([Q+.35,1.42,6.4,Q+.12,1.38,0],[Q+.32,1.40,5.9,Q+.12,1.40,0],u,46)},
 // 59. la lumière au bout de la rue, c'était ma colère
@@ -167,9 +168,9 @@ const PL_=[
 // 61. et un réveil a sonné. neuf heures
 (t,u)=>{pe({hem:1.0,exp:1.12,pts:[[PE+1.6,1.2,.4,1.6,0xffc890,4]]});rev(PE,t,1,1.35);C([PE+LX+1.02,.86,.62,PE+LX+1.20,.70,LZ+.4],[PE+LX+1.08,.80,.26,PE+LX+1.20,.71,LZ+.4],u,38)},
 // 62. il a sorti un vieux papier de sa poche
-(t,u)=>{rue('nuit',t);PORTE(t);PER(t,'doux',{ly:.4,mouth:'plat'});pere.k=1;const k=e01(t,122.2,123.1);tete(pere,.20,0);if(k<.12)mainL(pere,1,.14,.20,.15);else{const p=feuille(MO,pere,lerp(.12,.02,k),lerp(.26,.46,k),lerp(.18,.26,k),-.95,lerp(.6,1,k));mainL(pere,1,lerp(.16,.15,k),lerp(.22,.42,k),lerp(.18,.25,k));if(k>.8)mainL(pere,-1,-.13,.42,.25)}if(k<=.8)bras(pere,-1,.05,.12);pose(sam,HX+.62,E+1.75,PI-.55,'triste');vers(sam,HX,E+.2,.5);C([HX+.55,1.50,E+3.6,HX+.16,1.26,E+.5],[HX+.45,1.48,E+3.1,HX+.13,1.27,E+.5],u,43)},
+(t,u)=>{rue('nuit',t);PORTE(t);PER(t,'doux',{ly:.4,mouth:'plat'});pere.k=1;const k=e01(t,122.2,123.1);tete(pere,.20,0);if(k<.12)mainL(pere,1,.14,.20,.15);else{const p=feuille(MO,pere,lerp(.12,.02,k),lerp(.26,.46,k),lerp(.18,.26,k),-.95,lerp(.6,1,k));mainL(pere,1,lerp(.16,.15,k),lerp(.22,.42,k),lerp(.18,.25,k));if(k>.8)mainL(pere,-1,-.13,.42,.25)}if(k<=.8)bras(pere,-1,.05,.12);SAMD(t,'triste',{wet:1});DUO(u,4.6,4.0)},
 // 63. « pense à Sam. c'est ton fils »
-(t,u)=>{rue('nuit',t,{hem:1.35});PORTE(t);PER(t,'doux',{});pere.k=.55;LIT(t);const p=loc(pere,0,.46,.26);C([p.x+.01,p.y+.42,p.z-.02,p.x+.002,p.y,p.z+.018],[p.x+.01,p.y+.38,p.z-.02,p.x+.002,p.y,p.z+.018],u,44);cam.up.set(0,1,0);cam.position.set(p.x,p.y+lerp(.40,.35,u),p.z-lerp(.26,.23,u));cam.lookAt(p.x,p.y,p.z);pere.g.children.length},
+(t,u)=>{rue('nuit',t,{hem:1.7,pts:[[HX,2.0,E-.1,1.3,0xffe0b0,4]]});PORTE(t);PER(t,'doux',{});pere.k=.25;SAMP(t,'triste',{wet:1});LIT(t);dit(pere,t,[124.7,125.6],[126,126.9]);pere.cou.visible=false;const p=loc(pere,0,.46,.26);cam.fov=48;cam.updateProjectionMatrix();cam.position.set(p.x+.02,p.y+lerp(.56,.50,u),p.z-lerp(.36,.31,u));cam.lookAt(p.x,p.y-.01,p.z)},
 // 64. « il a peur du noir »
 (t,u)=>{rue('nuit',t);PORTE(t);PER(t,'emu',{ly:.5,wet:.5});LIT(t);dit(pere,t,[127.3,128.3]);SAMP(t,'triste',{wet:1,tear:1,mouth:'vague'});COTE(u,3.2,2.9)},
 // 65. il a fermé les yeux
@@ -177,13 +178,13 @@ const PL_=[
 // 66. et mon cœur s'est allumé, devant lui
 (t,u)=>{rue('nuit',t);PORTE(t);PER(t,'doux',{eye:.05,brow:.4,mouth:'sourire'});pere.clin=0;LIT(t);const k=e01(t,130.75,131.25);SAMP(t,'surpris',{wet:1,tear:1,ly:.4*k,open:.2});sam.k=1.35*k;COTE(u,3.4,3.0)},
 // 67. il a regardé le papier. il m'a regardé
-(t,u)=>{rue('nuit',t);PORTE(t);const k=e01(t,133.6,133.95);PER(t,'perplexe',{ly:lerp(.6,.1,k),mouth:'plat',dis:.2});LIT(t);tete(pere,lerp(.26,.10,k),.06*k);pose(sam,HX+.62,E+1.75,PI-.55,'triste');vers(sam,HX,E+.2,.5);sam.k=1.2;C([HX+.50,1.52,E+3.4,HX+.14,1.28,E+.5],[HX+.40,1.50,E+2.8,HX+.10,1.32,E+.5],u,43)},
+(t,u)=>{rue('nuit',t);PORTE(t);const k=e01(t,133.6,133.95);PER(t,'perplexe',{ly:lerp(.6,.1,k),mouth:'plat',dis:.2});LIT(t);tete(pere,lerp(.26,.10,k),.06*k);SAMD(t,'triste',{wet:1});sam.k=1.2;DUO(u,4.4,3.7)},
 // 68. « ah… ça marche. »
 (t,u)=>{rue('nuit',t);PORTE(t);const k=e01(t,136.5,137);PER(t,'emu',{wet:.8*k+.2,brow:.7,mouth:k>.4?'sourire':'o',open:.2,ly:.1});LIT(t);dit(pere,t,[135.75,136.35],[136.85,137.7]);tete(pere,.10,.05,.05*k);C([HX+.18,1.52,E+2.5,HX+.04,1.42,E+.2],[HX+.12,1.52,E+1.95,HX+.03,1.45,E+.2],u,40)},
 // 69. le lendemain, il m'avait encore oublié
-(t,u)=>{rue('jour',t);PORTE(t);PER(t,'doux',{mouth:'sourire'});pere.k=.9;mainL(pere,1,.30,1.02+.03*Math.sin(t*9),.18,.7);SAMP(t,'doux',{wet:.7},.36,1.45);const p=loc(sam,-.16,.36,.26);met(SAC,p.x,p.y-.14,p.z,.2);mainL(sam,-1,-.17,.42,.22);mainL(sam,1,-.02,.32,.27);C([HX+1.25,1.60,E+4.6,HX+.24,1.18,E+.6],[HX+1.15,1.56,E+4.1,HX+.22,1.18,E+.6],u,45)},
+(t,u)=>{rue('jour',t);PORTE(t);PER(t,'doux',{mouth:'sourire'});pere.k=.9;mainL(pere,-1,-.32,1.02+.03*Math.sin(t*9),.18,.7);SAMD(t,'doux',{wet:.7});const p=loc(sam,-.14,.36,.28);met(SAC,p.x,p.y-.14,p.z,.2);mainL(sam,-1,-.24,.42,.24);mainL(sam,1,-.02,.34,.27);DUO(u,4.9,4.3)},
 // 70. et maintenant, c'est lui qui a peur du noir
-(t,u)=>{pe({hem:.62,exp:1.05});rev(PE,t);SCN.pe.P.rotation.y=.10;auLit(pere,PE+LX+.50,LZ,'peur');em(pere,'peur',{lx:.5*Math.sin(t*3)});corps(pere,q=>[q*.09,pere.tl*.56,pere.zf(pere.tl*.56)+.09]);tete(pere,0,.55);C([PE+.25,1.55,4.9,PE+.35,1.02,-1.2],[PE+.42,1.42,3.9,PE+.52,.98,-1.2],u,47)},
+(t,u)=>{pe({hem:.95,exp:1.14});rev(PE,t);SCN.pe.P.rotation.y=.10;auLit(pere,PE+LX+.50,LZ,'peur');em(pere,'peur',{lx:.5*Math.sin(t*3)});corps(pere,q=>[q*.09,pere.tl*.56,pere.zf(pere.tl*.56)+.09]);tete(pere,0,.55);C([PE+.25,1.55,4.9,PE+.35,1.02,-1.2],[PE+.42,1.42,3.9,PE+.52,.98,-1.2],u,47)},
 // 71. à neuf heures, je m'assois dans son couloir
 (t,u)=>{FINAL(t);C([PE+.18,1.45,5.3,PE+.20,.98,-1.5],[PE+.18,1.40,4.9,PE+.20,.96,-1.5],u,50)},
 // 72. et je pense à lui
@@ -193,21 +194,21 @@ const PL_=[
 // ---------- mises en scène partagées ----------
 function CINE(t,k){lieu('cine');lum({hem:.60,hc:0x9a88d8,hs:0x50304a,cle:.42,cc:0xa8c4ff,dir:[.2,1.4,3.6],cible:[CI,0,-.6],fog:[0x1c1028,20,70],sat:1.12,vig:.5,bl:.5,exp:1.10});const L=[[bruno,-2,0],[yv,-1,0],[albert,1,0],[lea,0,1,1],[hugo,1,1,1],[maman,-1,1],[ines,2,1],[lina,-1,2],[sam,0,2],[inesT,9,2]];for(const [c,i,r,am] of L){if(i>5)continue;const [z,y]=RG[r],b=r===1?.0:0;assis(c,CI+(i+b)*.64-(r===1?.32:r===2?.0:0)+(r===0?.32:0),z+.04,0,'neutre',.26+y);if(am){em(c,'joie',{open:.15,blush:1.8});vers(c,CI+(c===lea?1:-1)*3,z+2,.55);c.k=1.55*k;bras(c,c===lea?1:-1,-.7,.06,-.5);bras(c,c===lea?-1:1,-.7,.06,-.5)}else{const cote=c.g.position.x>CI?-1:1;em(c,k>.4?'colere':'doux',k>.4?{eye:.10,mouth:'moue'}:{});if(k>.2){tete(c,.05,-cote*.25*k);corps(c,q=>q===cote?[q*lerp(.14,.055,k),c.tl*lerp(.4,1.20,k),lerp(.2,.33,k)]:[q*.12,c.tl*.28,.22])}else corps(c,q=>[q*.12,c.tl*.28,.22])}}}
 function GAR(t){lieu('gar');lum({hem:1.05,hc:0xc0cce8,hs:0x6a6070,cle:.85,cc:0xfff0d8,dir:[-.8,1.7,3.6],cible:[GA,0,-.5],fog:[0x3a4460,20,70],sat:1.12,vig:.46,bl:.44,exp:1.04})}
-function DETTES(t,f=0){pose(bruno,GA+.02,-.02,.02,'inquiet');bruno.k=f?1.7:1.45;em(bruno,'inquiet',{lx:.6*Math.sin(t*3),open:.3,mouth:'vague'});for(const a of[-1,1])mainL(bruno,a,a*.32,.88,.16,.6);const L=[[albert,-.98,.42,1.05,D1,1],[yv,1.0,.62,-1.10,D2,-1],[lina,-.72,1.18,2.2,D3,1]];L.forEach(([c,x,z,r,o,m],i)=>{if(i===2)return;pose(c,GA+x,z,r,'colere');vers(c,GA,0,.4);em(c,'colere',{open:.3+.4*Math.abs(Math.sin(t*7+i)),mouth:'ouvert',lx:m*.3});const y=.92+.05*Math.sin(t*(f?14:9)+i*2),p=loc(c,m*.16,y,.33);met(o,p.x,p.y+.07,p.z,0);o.rotation.set(PI/2,0,0);o.rotation.order='YXZ';o.rotation.y=r*.0-m*-.15;mainL(c,m,m*.16,y-.10,.32);bras(c,-m,.05,.14);if(f){mainL(c,-m,-m*.22,1.08+.05*Math.sin(t*15+i),.18,.7);c.main[-m].scale.set(1,.72,1.15)}c.k=0})}
+function DETTES(t,f=0){pose(bruno,GA-.24,.18,.02,'inquiet');bruno.k=f?1.7:1.45;em(bruno,'inquiet',{lx:.6*Math.sin(t*3),open:.3,mouth:'vague'});for(const a of[-1,1])mainL(bruno,a,a*.32,.88,.16,.6);const L=[[albert,-1.16,.62,1.05,D1,1],[yv,.70,.86,-1.10,D2,-1],[lina,-.72,1.18,2.2,D3,1]];L.forEach(([c,x,z,r,o,m],i)=>{if(i===2)return;pose(c,GA+x,z,r,'colere');vers(c,GA-.24,.18,.4);em(c,'colere',{open:.3+.4*Math.abs(Math.sin(t*7+i)),mouth:'ouvert',lx:m*.3});const y=.92+.05*Math.sin(t*(f?14:9)+i*2),p=loc(c,m*.16,y,.33);met(o,p.x,p.y+.07,p.z,0);o.rotation.set(PI/2,0,0);o.rotation.order='YXZ';o.rotation.y=r*.0-m*-.15;mainL(c,m,m*.16,y-.10,.32);bras(c,-m,.05,.14);if(f){mainL(c,-m,-m*.22,1.08+.05*Math.sin(t*15+i),.18,.7);c.main[-m].scale.set(1,.72,1.15)}c.k=0})}
 function YVS(t,m,u=0){pose(sam,Q-.48,-2.35,.95,'perplexe');vers(sam,Q+.5,-2.5,.4);em(sam,'perplexe',{lx:.4,open:.4,mouth:m?'moue':'ouvert'});if(!m)sam.parle=1;mainL(sam,1,.20,.62,.26);bras(sam,-1,.05,.14);if(!m){pose(yv,Q+.42,-2.55,-.45,'inquiet');em(yv,'inquiet',{lx:-.5,mouth:'plat'});vers(yv,Q-.4,-2.2,.4)}else{pose(yv,Q+lerp(.55,1.55,u),lerp(-2.45,-2.1,u),1.15,'blase');marche(yv,t,1.9,.34);em(yv,'inquiet',{lx:.5,mouth:'plat'});tete(yv,-.12,.1)}const p=loc(yv,0,.42,.30);met(SO,p.x,p.y,p.z,yv.g.rotation.y);SO.anim(t);corps(yv,q=>[q*.165,yv.tl*.47,.30])}
 function DODO(t,k=0){const x=SA+.62-.0,z=-.47;assis(maman,x,z,-.45,k>.5?'surpris':'vide',.27);if(k<.5){maman.clin=0;em(maman,'vide',{eye:.05,mouth:'o',open:.3+.6*(.5+.5*Math.sin(t*2.6)),brow:.2});tete(maman,-.16+.05*Math.sin(t*2.6),0,.22);corps(maman,q=>[q*.10,maman.tl*.30,.20])}else{em(maman,'triste',{wet:.7,lx:-.4,mouth:'plat',brow:.6});vers(maman,SA-.4,.1,.5,-.05);corps(maman,q=>[q*.10,maman.tl*.32,.20])}}
-function REV(t,k=0){pose(sam,SA-.32,.18,1.95,'triste');vers(sam,SA+.6,-.45,.4,.16);sam.k=1;em(sam,k?'colere':'inquiet',{wet:.8,lx:.4,open:.6});if(!k){const j=.03*Math.sin(t*20);mainL(sam,-1,-.10,.72,.36+j);bras(sam,1,.05,.16)}else poings(sam)}
-function TEL(c,a){c.g.updateMatrixWorld(true);const p=c.tete.localToWorld(V(a*(c.Rr*.93+.022),-.03,.045));met(TE,p.x,p.y,p.z,0);c.tete.getWorldQuaternion(TE.quaternion);TE.quaternion.multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(-.12,a*PI/2,0)));const q=c.tete.localToWorld(V(a*(c.Rr*.93+.075),-.115,.055));vise(c,a,q.x,q.y,q.z,1.2)}
+function REV(t,k=0){pose(sam,SA-.32,.18,1.95,'triste');vers(sam,SA+.6,-.45,.4,.16);sam.k=.6;em(sam,k?'colere':'inquiet',{wet:.8,lx:.4,open:.6});if(!k){const j=.03*Math.sin(t*20);mainL(sam,-1,-.10,.72,.36+j);bras(sam,1,.05,.16)}else poings(sam)}
+function TEL(c,a){c.g.updateMatrixWorld(true);const p=c.tete.localToWorld(V(a*(c.Rr*.93+.045),-.04,.075));met(TE,p.x,p.y,p.z,0);c.tete.getWorldQuaternion(TE.quaternion);TE.quaternion.multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(-.12,a*1.15,0)));const q=c.tete.localToWorld(V(a*(c.Rr*.93+.085),-.125,.070));vise(c,a,q.x,q.y,q.z,1.2)}
 function BOUL(t){lieu('boul');SCN.boul.ouvert.visible=false;PIJ(BO,{pts:[[BO+.4,2.0,.6,1.8,0xffc080,6]]});pose(sam,BO-.55,-.70,1.15,'inquiet');vers(sam,BO+.5,-1.4,.5);em(sam,'inquiet',{lx:.4,mouth:'plat'});bras(sam,-1,.05,.14);mainL(sam,1,.16,.50,.26);pose(inesT,BO+.52,-1.38,-.42,'doux');vers(inesT,BO-.5,-.6,.45);em(inesT,'doux',{lx:-.35,blush:1.6});corps(inesT,q=>[q*.12,inesT.tl*.40,.21])}
-function REVERS(t,m=0){pose(sam,HX+.12,E+1.40,-.0,'surpris');sam.g.rotation.y=PI;tete(sam,-.14,0);bras(sam,1,.04,.14);bras(sam,-1,.04,.14);em(sam,'triste',{wet:.8,brow:.6});if(m){MAM(t,{},.86,2.45);maman.g.rotation.y=PI-.05}}
+function REVERS(t,m=0){pose(sam,HX+(m?-.10:.12),E+1.40,-.0,'surpris');sam.g.rotation.y=PI;tete(sam,-.14,0);bras(sam,1,.04,.14);bras(sam,-1,.04,.14);em(sam,'triste',{wet:.8,brow:.6});if(m){MAM(t,{},.60,2.25);maman.g.rotation.y=PI-.05}}
 function LIT(t){feuille(MO,pere,0,.46,.26,-.95);for(const a of[-1,1])mainL(pere,a,a*.155,.42,.25)}
-function COTE(u,a,b){const d=lerp(a,b,u*u*(3-2*u));C([HX+d*.93,1.42,E+1.0+d*.52,HX+.06,1.18,E+.72],[HX+d*.93,1.42,E+1.0+d*.52,HX+.06,1.18,E+.72],0,45)}
-function FINAL(t){const k=e01(t,147.0,148.3);pe({hem:.66});rev(PE,t);SCN.pe.P.rotation.y=1.9;auLit(pere,PE+LX+.50,LZ,'doux');em(pere,k>.4?'emu':'inquiet',{wet:.3+.6*k,...(k>.4?{mouth:'sourire'}:{})});corps(pere,q=>[q*.09,pere.tl*.36,pere.zf(pere.tl*.36)+.09]);vers(pere,PE+DX,-2.7,.6,.10*k);pere.k=1.3*k;auSol(sam,PE+DX+.10,-2.72,.62,'doux');vers(sam,PE+.9,-1.0,.5);if(t>146.6){sam.clin=0;em(sam,'emu',{eye:.05,wet:0,tear:e01(t,147.2,148.4),mouth:'sourire'})}}
+function COTE(u,a,b){sam.g.rotation.y=PI-.62;const w=sam.cou.rotation.x;vers(sam,HX,E+.2,.75,w);pere.g.rotation.y=.40;const d=lerp(a,b,u*u*(3-2*u)),q=[HX+d,1.40,E+1.0+d*.16,HX+.06,1.17,E+.76];C(q,q,0,46)}
+function FINAL(t){const k=e01(t,147.0,148.3);pe({hem:.95,exp:1.12});rev(PE,t);SCN.pe.P.rotation.y=1.9;auLit(pere,PE+LX+.50,LZ,'doux');em(pere,k>.4?'emu':'inquiet',{wet:.3+.6*k,...(k>.4?{mouth:'sourire'}:{})});corps(pere,q=>[q*.09,pere.tl*.36,pere.zf(pere.tl*.36)+.09]);vers(pere,PE+DX,-2.7,.6,.10*k);pere.k=1.3*k;auSol(sam,PE+DX+.10,-2.72,.62,'doux');vers(sam,PE+.9,-1.0,.5);if(t>146.6){sam.clin=0;em(sam,'emu',{eye:.05,wet:0,tear:e01(t,147.2,148.4),mouth:'sourire'})}}
 // MINIATURE
 function MINI(){const t=3;rue('nuit',t,{},1.1);pose(sam,Q+.18,2.6,-.12,'surpris');em(sam,'surpris',{ly:.45,open:.8,wet:.4});sam.clin=0;sam.k=1.45;tete(sam,.14,0);for(const a of[-1,1])mainL(sam,a,a*.27,.72,.24,.7);C([Q+.10,1.10,5.55,Q+.05,1.24,2],[Q+.10,1.10,5.55,Q+.05,1.24,2],0,40)}
 // ---------- boucle ----------
 window.SHT=[...T0,FINF];
-function poser(t){let i=T0.length-1;while(i&&t<T0[i]-1e-4)i--;const a=T0[i],b=T0[i+1]??FINF;range();cam.up.set(0,1,0);for(const c of TOUS){c.g.visible=false;c.k=0}lueurs(t,0,0,0);pluie(0,null);if(t>900)MINI();else PL_[i](t,cl((t-a)/(b-a)),t-a);for(const c of TOUS)if(c.g.visible)vit(c,t>900?3:t);eclats(t);return i+1}
+function poser(t){let i=T0.length-1;while(i&&t<T0[i]-1e-4)i--;const a=T0[i],b=T0[i+1]??FINF;range();cam.up.set(0,1,0);for(const c of TOUS){c.g.visible=false;c.cou.visible=true;c.k=0}lueurs(t,0,0,0);pluie(0,null);if(t>900)MINI();else PL_[i](t,cl((t-a)/(b-a)),t-a);for(const c of TOUS)if(c.g.visible)vit(c,t>900?3:t);eclats(t);return i+1}
 window.rendreImage=t=>{const i=poser(t);peindre(t);return i};
 window.verif=(a,b,p=.1)=>{window.VERIF=1;const D={};for(let t=a;t<b;t+=p){const n=poser(t);for(const [x,k,y,l,e] of collisions()){const q=[n,x,k,y,l].join(' '),o=D[q]=D[q]||{n:0,max:0,t:0};o.n++;if(e>o.max){o.max=e;o.t=+t.toFixed(2)}}}return Object.entries(D).sort((a,b)=>b[1].max-a[1].max).map(([k,v])=>k+' | '+v.max+' @'+v.t+' x'+v.n)};
 window.pret=true;
