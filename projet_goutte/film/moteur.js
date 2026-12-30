@@ -140,7 +140,7 @@ const PL_=[
 // 47. « je ne t'ai pas menti, Sam »
 (t,u)=>{rue('nuit',t,{hem:1.2,pts:[[HX+.75,1.4,E+1.3,1.5,0xffc983,6]]});PORTE(t);pose(maman,HX+.78,E+2.7,PI-.05,'triste');em(maman,'triste',{wet:1,tear:1});tete(maman,.0,0);ventre(maman,.60,.03);dit(maman,t,[91.9,93.6]);pose(albert,HX-.6,E+9,PI,'neutre');albert.g.visible=false;C([HX+.62,1.28,E+.55,HX+.76,1.10,E+2.7],[HX+.64,1.26,E+.80,HX+.76,1.12,E+2.7],u,42)},
 // 48. « il nous a oubliés »
-(t,u)=>{rue('nuit',t);PORTE(t);PER(t,'perplexe',{lx:.5,mouth:'sourire',dis:.3});vers(pere,HX+2.5,E+1.5,.5);MAM(t);SAMP(t,'surpris',{wet:.8});vers(sam,HX+.9,E+2.5,.4);C([HX+1.3,1.75,E+5.6,HX+.35,1.18,E+1],[HX+1.2,1.68,E+5.1,HX+.35,1.18,E+1],u,46)},
+(t,u)=>{rue('nuit',t);PORTE(t);PER(t,'perplexe',{lx:.5,mouth:'sourire',dis:.3});vers(pere,HX+2.5,E+1.5,.5);MAM(t,{},1.32,2.20);SAMP(t,'surpris',{wet:.8},.72,1.45);vers(sam,HX+1.5,E+2.4,.4);C([HX+.74,1.72,E+6.7,HX+.76,1.18,E+1],[HX+.74,1.66,E+6.2,HX+.76,1.18,E+1],u,45)},
 // 49. « il est malade »
 (t,u)=>{rue('nuit',t);PORTE(t);PER(t,'doux',{lx:.2,mouth:'sourire'});C([HX+.22,1.52,E+2.7,HX+.03,1.42,E+.2],[HX+.18,1.52,E+2.4,HX+.03,1.44,E+.2],u,40)},
 // 50. « il m'a fait promettre de ne rien te dire »
@@ -152,7 +152,7 @@ const PL_=[
 // 53. et là, j'ai vu son cœur
 (t,u)=>{rue('nuit',t);PORTE(t);PER(t,'doux',{});pere.k=1.35;C([HX+.20,1.38,E+2.5,HX+.03,1.25,E+.2],[HX+.14,1.32,E+1.9,HX+.03,1.18,E+.2],u,42)},
 // 54. il brillait si fort que ça passait à travers les volets
-(t,u)=>{rue('nuit',t,{},1.25);PORTE(t);PER(t,'doux',{});pere.k=1.4;SAMP(t,'surpris');MAM(t,{},1.15,2.6);C([Q+.35,1.45,E+5.6,Q+.05,1.75,E],[Q+.45,1.85,E+8.4,Q+.05,2.15,E],sm(0,1,u),48)},
+(t,u)=>{rue('nuit',t,{},1.25);PORTE(t);PER(t,'doux',{});pere.k=1.4;SAMP(t,'surpris',{},.68,1.45);MAM(t,{},1.45,2.5);C([Q+.35,1.45,E+5.6,Q+.05,1.75,E],[Q+.45,1.85,E+8.4,Q+.05,2.15,E],sm(0,1,u),48)},
 // 55. « il ne s'éteint jamais »
 (t,u)=>{rue('nuit',t);PORTE(t);PER(t,'doux',{ly:t>108.3?.25:0});pere.k=1.2;if(t>107.9){tete(pere,.14,.05);mainL(pere,1,.17,.52,.24)}dit(pere,t,[108.4,109.85]);C([HX+.42,1.50,E+3.1,HX+.06,1.32,E+.2],[HX+.36,1.48,E+2.7,HX+.05,1.34,E+.2],u,42)},
 // 56. « quelqu'un doit beaucoup m'aimer »
@@ -162,7 +162,7 @@ const PL_=[
 // 58. huit ans que je le détestais, jour et nuit
 (t,u)=>{rue('nuit',t,{},.75+.5*Math.abs(Math.sin((t-113.7)*2.6)));pose(sam,Q+.05,2.9,.0,'colere');em(sam,'colere',{wet:.5});poings(sam);tete(sam,.08,0);C([Q+.35,1.42,6.4,Q+.12,1.38,0],[Q+.32,1.40,5.9,Q+.12,1.40,0],u,46)},
 // 59. la lumière au bout de la rue, c'était ma colère
-(t,u)=>{rue('nuit',t,{},1.15);PORTE(t);PER(t,'doux',{});SAMP(t,'triste');MAM(t,{},1.15,2.6);C([Q+.35,1.7,E+7.5,Q+.05,1.85,E],[Q+.0,3.0,E+15.5,Q+.0,2.3,E],sm(0,1,u),44)},
+(t,u)=>{rue('nuit',t,{},1.15);PORTE(t);PER(t,'doux',{});SAMP(t,'triste',{},.68,1.45);MAM(t,{},1.45,2.5);C([Q+.35,1.7,E+7.5,Q+.05,1.85,E],[Q+.0,3.0,E+15.5,Q+.0,2.3,E],sm(0,1,u),44)},
 // 60. j'allais partir
 (t,u)=>{rue('nuit',t);PORTE(t);PER(t,'doux',{});pose(sam,HX+.45,E+lerp(1.55,2.1,u),-.0+.35,'triste');marche(sam,t,1.1,.3);em(sam,'triste',{wet:1,tear:1,ly:.4});tete(sam,.2,0);C([HX+.75,1.45,E+5.3,HX+.22,1.16,E+1],[HX+.75,1.43,E+5.2,HX+.22,1.16,E+1],u,45)},
 // 61. et un réveil a sonné. neuf heures
@@ -170,7 +170,7 @@ const PL_=[
 // 62. il a sorti un vieux papier de sa poche
 (t,u)=>{rue('nuit',t);PORTE(t);PER(t,'doux',{ly:.4,mouth:'plat'});pere.k=1;const k=e01(t,122.2,123.1);tete(pere,.20,0);if(k<.12)mainL(pere,1,.14,.20,.15);else{const p=feuille(MO,pere,lerp(.12,.02,k),lerp(.26,.46,k),lerp(.18,.26,k),-.95,lerp(.6,1,k));mainL(pere,1,lerp(.16,.15,k),lerp(.22,.42,k),lerp(.18,.25,k));if(k>.8)mainL(pere,-1,-.13,.42,.25)}if(k<=.8)bras(pere,-1,.05,.12);SAMD(t,'triste',{wet:1});DUO(u,4.6,4.0)},
 // 63. « pense à Sam. c'est ton fils »
-(t,u)=>{rue('nuit',t,{hem:1.7,pts:[[HX,2.0,E-.1,1.3,0xffe0b0,4]]});PORTE(t);PER(t,'doux',{});pere.k=.25;SAMP(t,'triste',{wet:1});LIT(t);dit(pere,t,[124.7,125.6],[126,126.9]);pere.cou.visible=false;const p=loc(pere,0,.46,.26);cam.fov=48;cam.updateProjectionMatrix();cam.position.set(p.x+.02,p.y+lerp(.56,.50,u),p.z-lerp(.36,.31,u));cam.lookAt(p.x,p.y-.01,p.z)},
+(t,u)=>{rue('nuit',t,{hem:1.7,pts:[[HX,2.0,E+.2,1.1,0xffe0b0,4]]});PORTE(t);PER(t,'doux',{});SAMP(t,'triste',{wet:1},.05,1.75);dit(pere,t,[124.7,125.6],[126,126.9]);pere.k=0;const p=feuille(MO,pere,0,.50,.44,-.95,.74);for(const a of[-1,1])mainL(pere,a,a*.172,.43,.40);pere.cou.visible=false;cam.fov=58;cam.updateProjectionMatrix();cam.position.set(p.x+.01,p.y+lerp(.36,.34,u),p.z-lerp(.215,.20,u));cam.lookAt(p.x,p.y-.005,p.z+.01)},
 // 64. « il a peur du noir »
 (t,u)=>{rue('nuit',t);PORTE(t);PER(t,'emu',{ly:.5,wet:.5});LIT(t);dit(pere,t,[127.3,128.3]);SAMP(t,'triste',{wet:1,tear:1,mouth:'vague'});COTE(u,3.2,2.9)},
 // 65. il a fermé les yeux
@@ -205,7 +205,7 @@ function LIT(t){feuille(MO,pere,0,.46,.26,-.95);for(const a of[-1,1])mainL(pere,
 function COTE(u,a,b){sam.g.rotation.y=PI-.62;const w=sam.cou.rotation.x;vers(sam,HX,E+.2,.75,w);pere.g.rotation.y=.40;const d=lerp(a,b,u*u*(3-2*u)),q=[HX+d,1.40,E+1.0+d*.16,HX+.06,1.17,E+.76];C(q,q,0,46)}
 function FINAL(t){const k=e01(t,147.0,148.3);pe({hem:.95,exp:1.12});rev(PE,t);SCN.pe.P.rotation.y=1.9;auLit(pere,PE+LX+.50,LZ,'doux');em(pere,k>.4?'emu':'inquiet',{wet:.3+.6*k,...(k>.4?{mouth:'sourire'}:{})});corps(pere,q=>[q*.09,pere.tl*.36,pere.zf(pere.tl*.36)+.09]);vers(pere,PE+DX,-2.7,.6,.10*k);pere.k=1.3*k;auSol(sam,PE+DX+.10,-2.72,.62,'doux');vers(sam,PE+.9,-1.0,.5);if(t>146.6){sam.clin=0;em(sam,'emu',{eye:.05,wet:0,tear:e01(t,147.2,148.4),mouth:'sourire'})}}
 // MINIATURE
-function MINI(){const t=3;rue('nuit',t,{},1.1);pose(sam,Q+.18,2.6,-.12,'surpris');em(sam,'surpris',{ly:.45,open:.8,wet:.4});sam.clin=0;sam.k=1.45;tete(sam,.14,0);for(const a of[-1,1])mainL(sam,a,a*.27,.72,.24,.7);C([Q+.10,1.10,5.55,Q+.05,1.24,2],[Q+.10,1.10,5.55,Q+.05,1.24,2],0,40)}
+function MINI(){const t=3;rue('nuit',t,{},1.1);pose(sam,Q+.18,2.6,-.12,'surpris');em(sam,'surpris',{ly:.45,open:.8,wet:.4});sam.clin=0;sam.k=1.0;tete(sam,.10,0);for(const a of[-1,1])mainL(sam,a,a*.27,.72,.24,.7);C([Q+.10,1.10,5.55,Q+.05,1.24,2],[Q+.10,1.10,5.55,Q+.05,1.24,2],0,40)}
 // ---------- boucle ----------
 window.SHT=[...T0,FINF];
 function poser(t){let i=T0.length-1;while(i&&t<T0[i]-1e-4)i--;const a=T0[i],b=T0[i+1]??FINF;range();cam.up.set(0,1,0);for(const c of TOUS){c.g.visible=false;c.cou.visible=true;c.k=0}lueurs(t,0,0,0);pluie(0,null);if(t>900)MINI();else PL_[i](t,cl((t-a)/(b-a)),t-a);for(const c of TOUS)if(c.g.visible)vit(c,t>900?3:t);eclats(t);return i+1}
