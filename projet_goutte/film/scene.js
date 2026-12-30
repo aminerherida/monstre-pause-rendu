@@ -3,7 +3,8 @@ export {T} from "./troupe.js";export * from './base.js';export * from './kit.js'
 import {THREE,S,cam,PI,cl,lerp,sm,A,bx,G,ell,cyl,rb,lum,peindre,halo,CLE} from './base.js';
 import {pose,assis,bras,index,vise,marche,vit,TOUS,EM} from './persos.js';
 import {collisions} from './collisions.js';
-import {pluie} from './decors.js';
+import {pluie,plan as plan_} from './decors.js';
+const ciel=(n,m)=>{const g=SCN[n];if(!g.np)return;if(!g.cj){g.cj=plan_(1.9,1.7,new THREE.MeshBasicMaterial({color:0xa8d4ee}),.95,1.6,-2.36,g);const b=plan_(1.9,.5,new THREE.MeshBasicMaterial({color:0x7ab070}),.95,1.10,-2.35,g);g.cj.add(b);b.position.set(0,-.45,.01);for(const[x,y,q]of[[-.3,.25,.16],[-.15,.28,.2],[.02,.24,.15],[.4,.05,.14],[.52,.08,.17]]){const c=new THREE.Mesh(new THREE.CircleGeometry(q,20),new THREE.MeshBasicMaterial({color:0xfafdff}));c.position.set(x,y,.005);g.cj.add(c)}}g.np.visible=m!=='j';g.cj.visible=m==='j'};
 import {range,met,lueurs,cadreur as C,lieu,SCN,V,objet} from './kit.js';
 import {Q,CH,PE,CI,GA,BO,SA,E,PX,DX,LX,LZ,sam,eclats} from './lieux.js';
 import {LT,MT,FINV} from './temps.js';
@@ -30,7 +31,7 @@ export const st=(c,x,z,ry=0,e='neutre',o={},y=0)=>{pose(c,x,z,ry,e,y);em(c,e,o);
 export const as=(c,x,z,ry=0,e='neutre',o={},si=.26)=>{assis(c,x,z,ry,e,si);em(c,e,o);HAN(c);return c};
 export const va=(c,t,x,z,ry=0,e='neutre',o={},v=1.35,a=.42)=>{st(c,x,z,ry,e,o);marche(c,t,v,a);return c};
 export const court=(c,t,x,z,ry=PI,e='inquiet',o={})=>{st(c,x,z,ry,e,o);marche(c,t,2.5,.85);c.corps.rotation.x=.20;return c};
-export const lit_=(c,x,z,e,o={})=>{assis(c,x,z,-PI/2,e,.46);em(c,e,o);for(const a of[-1,1]){c.jambe[a].rotation.x=-1.52;c.genou[a].rotation.x=0}corps(c,q=>[q*.09,c.tl*.36,c.zf(c.tl*.36)+.09]);return c};
+export const lit_=(c,x,z,e,o={})=>{assis(c,x,z,-PI/2,e,.46);em(c,e,o);for(const a of[-1,1]){c.jambe[a].rotation.x=-1.43;c.genou[a].rotation.x=0}corps(c,q=>[q*.09,c.tl*.36,c.zf(c.tl*.36)+.09]);return c};
 // allongé (dort) : tête vers +x
 export const dort=(c,x,y,z,o={},s=1)=>{pose(c,x,z,0,'doux');c.clin=0;em(c,'doux',{eye:.05,mouth:'plat',...o});c.g.scale.setScalar(s);c.g.rotation.order='YXZ';c.g.rotation.set(-PI/2,PI/2,0);c.g.position.set(x,y,z);corps(c,q=>[q*.07,c.tl*.42,c.zf(c.tl*.42)+.05]);return c};
 export const auSol=(c,x,z,ry,e,o={})=>{assis(c,x,z,ry,e,.05);em(c,e,o);for(const a of[-1,1]){c.jambe[a].rotation.x=-2.15;c.genou[a].rotation.x=2.02}corps(c,q=>[q*.09,c.tl*.42,c.zf(c.tl*.4)+.20]);return c};
@@ -58,7 +59,7 @@ export const secoue=(t,t0,k=.02)=>{const j=t>t0?Math.exp(-(t-t0)*5):0;cam.positi
 export const JOUR=(X=Q,o={})=>lum({hem:1.95,hc:0xeaf4ff,hs:0xb0987c,cle:1.75,cc:0xfff0d0,dir:[-1.0,2.8,3.0],cible:[X,0,0],fog:[0xcfe4f0,26,80],sat:1.13,vig:.36,bl:.24,exp:.92,...o});
 export const SOIR=(X=Q,o={})=>lum({hem:1.45,hc:0xc8b4f0,hs:0x7a5a78,cle:1.15,cc:0xffc0a0,dir:[-1.4,2.0,2.6],cible:[X,0,0],fog:[0xb088b0,24,76],sat:1.14,vig:.46,bl:.42,exp:.98,...o});
 export const NUIT=(X=Q,o={})=>lum({hem:1.02,hc:0x8f9fe6,hs:0x565a84,cle:.72,cc:0xb4c4fa,dir:[-1.0,2.6,2.8],cible:[X,0,0],fog:[0x222c5c,18,62],sat:1.12,vig:.50,bl:.50,exp:1.10,...o});
-export const PIN=(X,o={})=>lum({hem:1.10,hc:0xb0b6ec,hs:0x5a5270,cle:.62,cc:0xd0d6ff,dir:[-.8,1.7,3.6],cible:[X,0,-.8],fog:[0x1e2850,20,70],sat:1.12,vig:.52,bl:.50,exp:1.13,...o});
+export const PIN=(X,o={})=>lum({hem:1.10,hc:0xb0b6ec,hs:0x5a5270,cle:.62,cc:0xd0d6ff,dir:[-.8,1.7,3.6],cible:[X,0,-.8],fog:[0x1e2850,20,70],sat:1.12,vig:.50,bl:.50,exp:1.20,...o});
 export const PIS=(X,o={})=>lum({hem:1.38,hc:0xfff0e2,hs:0x80686a,cle:1.0,cc:0xffe0c4,dir:[-.8,1.6,3.6],cible:[X,0,-.6],fog:[0x6a5048,20,70],sat:1.13,vig:.50,bl:.40,exp:1.0,...o});
 export const PIJ=(X,o={})=>lum({hem:1.85,hc:0xfff4e6,hs:0x98806e,cle:1.35,cc:0xffe8c8,dir:[-.8,1.6,3.6],cible:[X,0,-.6],fog:[0xe8dcc8,20,70],sat:1.12,vig:.40,bl:.28,exp:.94,...o});
 const MD={jour:JOUR,soir:SOIR,nuit:NUIT},MI={j:PIJ,s:PIS,n:PIN};
@@ -67,8 +68,8 @@ export const ext=(n,m,t,o)=>{const g=lieu(n)||SCN[n];SCN[n].anime(t,m);if(SCN[n]
 export const int=(n,m='j',o={},t=0)=>{lieu(n);const X=SCN[n].X;(n==='cui'&&m==='n'?PIS:MI[m])(X,o);if(SCN[n].v)SCN[n].v.forEach((q,i)=>q.visible=i===(o.v||0))};
 export const boul=(o={})=>{lieu('boul');if(SCN.boul.ouvert)SCN.boul.ouvert.visible=false;PIJ(BO,{pts:[[BO+.4,2.0,.6,1.8,0xffc080,6]],...o})};
 export const gar=(m='j',o={})=>{lieu('gar');lum(m==='j'?{hem:1.15,hc:0xc0cce8,hs:0x6a6070,cle:.95,cc:0xfff0d8,dir:[-.8,1.7,3.6],cible:[GA,0,-.5],fog:[0x3a4460,20,70],sat:1.12,vig:.46,bl:.44,exp:1.04,...o}:{hem:1.05,hc:0xb8bce4,hs:0x645c70,cle:.66,cc:0xffe0b8,dir:[-.8,1.7,3.6],cible:[GA,0,-.5],fog:[0x1e2850,20,70],sat:1.12,vig:.54,bl:.5,exp:1.10,pts:[[GA-1.4,1.9,-.9,2.2,0xffb868,5]],...o})};
-export const ch=(enf,m='n',o={})=>{lieu('ch');MI[m](CH,o);SCN.ch.mode(enf);SCN.ch.P.rotation.y=.0;if(SCN.ch.hal)SCN.ch.hal.visible=m!=='n'};
-export const pe=(m='n',o={})=>{lieu('pe');MI[m](PE,o);SCN.pe.P.rotation.y=0;if(SCN.pe.l2)SCN.pe.l2.visible=false;if(SCN.pe.hal)SCN.pe.hal.visible=m!=='n'};
+export const ch=(enf,m='n',o={})=>{lieu('ch');MI[m](CH,o);SCN.ch.mode(enf);SCN.ch.P.rotation.y=.0;ciel('ch',m);if(SCN.ch.hal)SCN.ch.hal.visible=m!=='n'};
+export const pe=(m='n',o={})=>{lieu('pe');MI[m](PE,o);SCN.pe.P.rotation.y=0;ciel('pe',m);if(SCN.pe.l2)SCN.pe.l2.visible=false;if(SCN.pe.hal)SCN.pe.hal.visible=m!=='n'};
 export const sal=(t,m='n',o={})=>{lieu('sal');MI[m](SA,{...(m==='n'?{hc:0xc0b4e0,exp:1.10,pts:[[SA+1.78,1.2,-1.2,2.4,0xffb060,5]]}:{}),...o});SCN.sal.mp.lum(m==='n'?1:0,t);const k=.75+.25*Math.sin(t*9)*Math.sin(t*3.7);if(o.eteint)SCN.sal.ecr.material.color.set(0x2a2a3a);else SCN.sal.ecr.material.color.setRGB(.55*k,.85*k,1.3*k)};
 export const cine=(o={})=>{lieu('cine');lum({hem:.60,hc:0x9a88d8,hs:0x50304a,cle:.42,cc:0xa8c4ff,dir:[.2,1.4,3.6],cible:[CI,0,-.6],fog:[0x1c1028,20,70],sat:1.12,vig:.5,bl:.5,exp:1.10,...o})};
 export const HX=Q+PX,FACE={hem:1.12,pts:[[HX+.05,1.35,E+.45,1.9,0xffc983,6]]},porteP=(k=1)=>SCN.vil.mp.P.rotation.y=1.75*k;
