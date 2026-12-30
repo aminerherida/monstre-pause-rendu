@@ -11,141 +11,130 @@ Style: S,DejaVu Serif Condensed,61,&H00F8FDFF,&H00F8FDFF,&H0018101A,&H00000000,-
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-Dialogue: 0,0:00:00.00,0:00:00.94,S,,0,0,0,,Dans ma ville,
-Dialogue: 0,0:00:00.94,0:00:01.50,S,,0,0,0,,quand tu retiens tes
-Dialogue: 0,0:00:01.50,0:00:02.46,S,,0,0,0,,larmes, c'est celui
-Dialogue: 0,0:00:02.46,0:00:03.22,S,,0,0,0,,qui t'aime le plus
-Dialogue: 0,0:00:03.22,0:00:04.38,S,,0,0,0,,qui les pleure.
-Dialogue: 0,0:00:04.38,0:00:05.32,S,,0,0,0,,Lili, la fille du
-Dialogue: 0,0:00:05.32,0:00:06.16,S,,0,0,0,,garagiste,
-Dialogue: 0,0:00:06.16,0:00:07.06,S,,0,0,0,,elle a six ans.
-Dialogue: 0,0:00:07.06,0:00:07.48,S,,0,0,0,,Et elle pleure
-Dialogue: 0,0:00:07.48,0:00:08.67,S,,0,0,0,,toutes les nuits.
-Dialogue: 0,0:00:08.67,0:00:09.67,S,,0,0,0,,Ici, quand le maire
-Dialogue: 0,0:00:09.67,0:00:10.13,S,,0,0,0,,a perdu les
-Dialogue: 0,0:00:10.13,0:00:10.73,S,,0,0,0,,élections,
-Dialogue: 0,0:00:10.73,0:00:11.55,S,,0,0,0,,il a dit : « Tout va
-Dialogue: 0,0:00:11.55,0:00:12.19,S,,0,0,0,,très bien. »
-Dialogue: 0,0:00:12.19,0:00:13.47,S,,0,0,0,,Sa femme a inondé la
-Dialogue: 0,0:00:13.47,0:00:14.02,S,,0,0,0,,mairie.
-Dialogue: 0,0:00:14.28,0:00:14.78,S,,0,0,0,,Et au match du
-Dialogue: 0,0:00:14.78,0:00:15.52,S,,0,0,0,,dimanche, les
-Dialogue: 0,0:00:15.52,0:00:16.24,S,,0,0,0,,joueurs ne pleurent
-Dialogue: 0,0:00:16.24,0:00:16.86,S,,0,0,0,,jamais.
-Dialogue: 0,0:00:16.86,0:00:17.70,S,,0,0,0,,Dans les tribunes,
-Dialogue: 0,0:00:17.70,0:00:18.30,S,,0,0,0,,leurs mères ont des
-Dialogue: 0,0:00:18.30,0:00:19.20,S,,0,0,0,,parapluies.
-Dialogue: 0,0:00:19.20,0:00:20.40,S,,0,0,0,,Moi, c'est Sam.
-Dialogue: 0,0:00:20.40,0:00:21.30,S,,0,0,0,,Le soir, je garde
-Dialogue: 0,0:00:21.30,0:00:21.88,S,,0,0,0,,Lili.
-Dialogue: 0,0:00:21.88,0:00:22.46,S,,0,0,0,,Elle pleure devant
-Dialogue: 0,0:00:22.46,0:00:23.52,S,,0,0,0,,les dessins animés.
-Dialogue: 0,0:00:23.52,0:00:24.10,S,,0,0,0,,Elle pleure en
-Dialogue: 0,0:00:24.10,0:00:25.08,S,,0,0,0,,mangeant une glace.
-Dialogue: 0,0:00:25.08,0:00:25.66,S,,0,0,0,,La maîtresse l'a
-Dialogue: 0,0:00:25.66,0:00:26.83,S,,0,0,0,,punie onze fois.
-Dialogue: 0,0:00:27.06,0:00:27.30,S,,0,0,0,,Je lui ai
-Dialogue: 0,0:00:27.30,0:00:27.88,S,,0,0,0,,demandé : «
-Dialogue: 0,0:00:27.88,0:00:28.22,S,,0,0,0,,Pourquoi tu
-Dialogue: 0,0:00:28.22,0:00:28.80,S,,0,0,0,,pleures ? »
-Dialogue: 0,0:00:28.80,0:00:29.53,S,,0,0,0,,Elle m'a dit :
-Dialogue: 0,0:00:30.72,0:00:32.10,S,,0,0,0,,Je sais pas.
-Dialogue: 0,0:00:32.10,0:00:32.70,S,,0,0,0,,C'est pas les
-Dialogue: 0,0:00:32.70,0:00:33.55,S,,0,0,0,,miennes.
-Dialogue: 0,0:00:33.55,0:00:34.39,S,,0,0,0,,Alors j'ai cherché à
-Dialogue: 0,0:00:34.39,0:00:35.24,S,,0,0,0,,qui elles étaient.
-Dialogue: 0,0:00:35.48,0:00:36.18,S,,0,0,0,,Sa maman ?
-Dialogue: 0,0:00:36.18,0:00:36.74,S,,0,0,0,,Elle est partie au
-Dialogue: 0,0:00:36.74,0:00:37.34,S,,0,0,0,,printemps.
-Dialogue: 0,0:00:37.34,0:00:38.08,S,,0,0,0,,Je l'ai appelée.
-Dialogue: 0,0:00:38.08,0:00:39.12,S,,0,0,0,,Elle pleurait déjà.
-Dialogue: 0,0:00:39.12,0:00:39.76,S,,0,0,0,,Les siennes,
-Dialogue: 0,0:00:39.76,0:00:40.62,S,,0,0,0,,elle les garde.
-Dialogue: 0,0:00:40.96,0:00:41.66,S,,0,0,0,,Son papa ?
-Dialogue: 0,0:00:41.66,0:00:42.46,S,,0,0,0,,Bruno était sous une
-Dialogue: 0,0:00:42.46,0:00:43.16,S,,0,0,0,,voiture.
-Dialogue: 0,0:00:43.16,0:00:44.00,S,,0,0,0,,Il m'a dit :
-Dialogue: 0,0:00:44.00,0:00:44.74,S,,0,0,0,,Moi ?
-Dialogue: 0,0:00:44.74,0:00:45.96,S,,0,0,0,,Ça va très bien !
-Dialogue: 0,0:00:45.96,0:00:46.98,S,,0,0,0,,Un homme, ça pleure
-Dialogue: 0,0:00:46.98,0:00:47.47,S,,0,0,0,,pas.
-Dialogue: 0,0:00:47.80,0:00:48.84,S,,0,0,0,,Et cette nuit-là,
-Dialogue: 0,0:00:48.84,0:00:49.66,S,,0,0,0,,j'ai essuyé la joue
-Dialogue: 0,0:00:49.66,0:00:50.36,S,,0,0,0,,de Lili.
-Dialogue: 0,0:00:50.36,0:00:51.00,S,,0,0,0,,J'ai senti mes
-Dialogue: 0,0:00:51.00,0:00:51.58,S,,0,0,0,,doigts.
-Dialogue: 0,0:00:51.58,0:00:52.48,S,,0,0,0,,Ses larmes sentaient
-Dialogue: 0,0:00:52.48,0:00:53.21,S,,0,0,0,,l'essence.
-Dialogue: 0,0:00:53.55,0:00:54.41,S,,0,0,0,,Toutes les nuits.
-Dialogue: 0,0:00:54.41,0:00:55.53,S,,0,0,0,,Depuis le printemps.
-Dialogue: 0,0:00:55.53,0:00:56.33,S,,0,0,0,,Une petite fille de
-Dialogue: 0,0:00:56.33,0:00:57.37,S,,0,0,0,,six ans pleurait à
-Dialogue: 0,0:00:57.37,0:00:57.95,S,,0,0,0,,la place de son
-Dialogue: 0,0:00:57.95,0:00:58.52,S,,0,0,0,,père.
-Dialogue: 0,0:00:58.73,0:00:59.57,S,,0,0,0,,J'ai couru le dire à
-Dialogue: 0,0:00:59.57,0:01:00.11,S,,0,0,0,,Bruno.
-Dialogue: 0,0:01:00.11,0:01:00.95,S,,0,0,0,,Il m'a dit :
-Dialogue: 0,0:01:00.95,0:01:02.10,S,,0,0,0,,N'importe quoi.
-Dialogue: 0,0:01:02.10,0:01:03.08,S,,0,0,0,,Elle est sensible,
-Dialogue: 0,0:01:03.08,0:01:03.63,S,,0,0,0,,c'est tout.
-Dialogue: 0,0:01:03.90,0:01:04.76,S,,0,0,0,,Et derrière lui,
-Dialogue: 0,0:01:04.76,0:01:05.60,S,,0,0,0,,Lili s'est remise à
-Dialogue: 0,0:01:05.60,0:01:06.13,S,,0,0,0,,pleurer.
-Dialogue: 0,0:01:06.42,0:01:06.88,S,,0,0,0,,Je n'ai rien pu
-Dialogue: 0,0:01:06.88,0:01:07.46,S,,0,0,0,,faire.
-Dialogue: 0,0:01:07.46,0:01:07.82,S,,0,0,0,,On ne peut pas
-Dialogue: 0,0:01:07.82,0:01:08.60,S,,0,0,0,,forcer quelqu'un.
-Dialogue: 0,0:01:08.60,0:01:09.40,S,,0,0,0,,Mais Lili,
-Dialogue: 0,0:01:09.40,0:01:10.30,S,,0,0,0,,elle, elle avait une
-Dialogue: 0,0:01:10.30,0:01:10.81,S,,0,0,0,,idée.
-Dialogue: 0,0:01:11.03,0:01:11.67,S,,0,0,0,,Elle m'a demandé un
-Dialogue: 0,0:01:11.67,0:01:12.29,S,,0,0,0,,bocal.
-Dialogue: 0,0:01:12.29,0:01:12.99,S,,0,0,0,,Un grand.
-Dialogue: 0,0:01:12.99,0:01:13.63,S,,0,0,0,,Et pendant quarante
-Dialogue: 0,0:01:13.63,0:01:14.75,S,,0,0,0,,nuits, elle n'a rien
-Dialogue: 0,0:01:14.75,0:01:15.62,S,,0,0,0,,laissé tomber.
-Dialogue: 0,0:01:15.83,0:01:16.61,S,,0,0,0,,Un soir,
-Dialogue: 0,0:01:16.61,0:01:17.29,S,,0,0,0,,elle a traversé le
-Dialogue: 0,0:01:17.29,0:01:17.49,S,,0,0,0,,garage.
-Dialogue: 0,0:01:17.49,0:01:18.49,S,,0,0,0,,Avec son bocal
-Dialogue: 0,0:01:18.49,0:01:19.13,S,,0,0,0,,plein.
-Dialogue: 0,0:01:19.13,0:01:19.83,S,,0,0,0,,Elle l'a posé sur
-Dialogue: 0,0:01:19.83,0:01:20.59,S,,0,0,0,,l'établi.
-Dialogue: 0,0:01:20.59,0:01:21.39,S,,0,0,0,,Et elle a dit :
-Dialogue: 0,0:01:21.39,0:01:22.32,S,,0,0,0,,Tiens, papa.
-Dialogue: 0,0:01:22.64,0:01:23.48,S,,0,0,0,,C'est à toi.
-Dialogue: 0,0:01:23.48,0:01:24.23,S,,0,0,0,,Il a demandé :
-Dialogue: 0,0:01:24.48,0:01:25.19,S,,0,0,0,,C'est quoi ?
-Dialogue: 0,0:01:25.19,0:01:25.82,S,,0,0,0,,C'est ce que tu
-Dialogue: 0,0:01:25.82,0:01:26.59,S,,0,0,0,,pleures pas.
-Dialogue: 0,0:01:26.84,0:01:28.18,S,,0,0,0,,Il n'a pas bougé.
-Dialogue: 0,0:01:28.18,0:01:28.88,S,,0,0,0,,Et là,
-Dialogue: 0,0:01:28.88,0:01:29.54,S,,0,0,0,,Lili s'est arrêtée
-Dialogue: 0,0:01:29.54,0:01:30.26,S,,0,0,0,,de pleurer.
-Dialogue: 0,0:01:30.26,0:01:30.88,S,,0,0,0,,D'un coup.
-Dialogue: 0,0:01:30.88,0:01:31.44,S,,0,0,0,,Pour la première
-Dialogue: 0,0:01:31.44,0:01:32.02,S,,0,0,0,,fois depuis le
-Dialogue: 0,0:01:32.02,0:01:32.68,S,,0,0,0,,printemps,
-Dialogue: 0,0:01:32.68,0:01:33.26,S,,0,0,0,,elle avait les joues
-Dialogue: 0,0:01:33.26,0:01:34.08,S,,0,0,0,,sèches.
-Dialogue: 0,0:01:34.08,0:01:35.10,S,,0,0,0,,J'ai regardé Bruno.
-Dialogue: 0,0:01:35.30,0:01:36.47,S,,0,0,0,,Elle me manque.
-Dialogue: 0,0:01:36.47,0:01:37.25,S,,0,0,0,,Moi aussi.
-Dialogue: 0,0:01:37.49,0:01:39.02,S,,0,0,0,,Mais moi, je le dis.
-Dialogue: 0,0:01:39.26,0:01:39.94,S,,0,0,0,,Maintenant,
-Dialogue: 0,0:01:39.94,0:01:41.34,S,,0,0,0,,le soir, au garage,
-Dialogue: 0,0:01:41.34,0:01:41.90,S,,0,0,0,,ils pleurent tous
-Dialogue: 0,0:01:41.90,0:01:42.52,S,,0,0,0,,les deux.
-Dialogue: 0,0:01:42.52,0:01:43.77,S,,0,0,0,,Chacun les siennes.
-Dialogue: 0,0:01:43.77,0:01:44.45,S,,0,0,0,,Et ce matin,
-Dialogue: 0,0:01:44.45,0:01:45.29,S,,0,0,0,,à la boulangerie,
-Dialogue: 0,0:01:45.29,0:01:45.93,S,,0,0,0,,j'ai pleuré d'un
-Dialogue: 0,0:01:45.93,0:01:46.33,S,,0,0,0,,coup.
-Dialogue: 0,0:01:46.33,0:01:46.79,S,,0,0,0,,Sans raison.
-Dialogue: 0,0:01:46.79,0:01:47.89,S,,0,0,0,,Mes larmes sentaient
-Dialogue: 0,0:01:47.89,0:01:48.88,S,,0,0,0,,le pain chaud.
-Dialogue: 0,0:01:48.88,0:01:49.74,S,,0,0,0,,J'ai demandé à Inès
-Dialogue: 0,0:01:49.74,0:01:50.28,S,,0,0,0,,si elle avait une
-Dialogue: 0,0:01:50.28,0:01:50.82,S,,0,0,0,,idée.
-Dialogue: 0,0:01:50.82,0:01:51.61,S,,0,0,0,,Elle m'a dit :
-Dialogue: 0,0:01:51.61,0:01:52.26,S,,0,0,0,,Aucune.
+Dialogue: 0,0:00:00.00,0:00:00.96,S,,0,0,0,,Dans ma ville,
+Dialogue: 0,0:00:00.96,0:00:01.36,S,,0,0,0,,le nom de la
+Dialogue: 0,0:00:01.36,0:00:02.06,S,,0,0,0,,personne que tu as
+Dialogue: 0,0:00:02.06,0:00:02.86,S,,0,0,0,,le plus blessée
+Dialogue: 0,0:00:02.86,0:00:03.54,S,,0,0,0,,s'écrit dans ta
+Dialogue: 0,0:00:03.54,0:00:03.99,S,,0,0,0,,main.
+Dialogue: 0,0:00:04.28,0:00:05.10,S,,0,0,0,,Dans la mienne,
+Dialogue: 0,0:00:05.10,0:00:05.96,S,,0,0,0,,il y a écrit «
+Dialogue: 0,0:00:05.96,0:00:06.48,S,,0,0,0,,Léa ».
+Dialogue: 0,0:00:06.48,0:00:07.28,S,,0,0,0,,Et je ne connais pas
+Dialogue: 0,0:00:07.28,0:00:07.87,S,,0,0,0,,de Léa.
+Dialogue: 0,0:00:08.09,0:00:09.19,S,,0,0,0,,Ici, plus personne
+Dialogue: 0,0:00:09.19,0:00:10.23,S,,0,0,0,,ne se serre la main.
+Dialogue: 0,0:00:10.23,0:00:10.89,S,,0,0,0,,Le magasin de gants
+Dialogue: 0,0:00:10.89,0:00:11.39,S,,0,0,0,,est ouvert le
+Dialogue: 0,0:00:11.39,0:00:12.06,S,,0,0,0,,dimanche.
+Dialogue: 0,0:00:12.35,0:00:12.63,S,,0,0,0,,Au premier
+Dialogue: 0,0:00:12.63,0:00:13.35,S,,0,0,0,,rendez-vous,
+Dialogue: 0,0:00:13.35,0:00:13.85,S,,0,0,0,,on ne demande pas
+Dialogue: 0,0:00:13.85,0:00:14.59,S,,0,0,0,,ton signe.
+Dialogue: 0,0:00:14.59,0:00:15.29,S,,0,0,0,,On demande à voir ta
+Dialogue: 0,0:00:15.29,0:00:15.84,S,,0,0,0,,paume.
+Dialogue: 0,0:00:16.11,0:00:17.25,S,,0,0,0,,Bruno, le garagiste,
+Dialogue: 0,0:00:17.25,0:00:18.21,S,,0,0,0,,c'est écrit « la
+Dialogue: 0,0:00:18.21,0:00:18.81,S,,0,0,0,,banque ».
+Dialogue: 0,0:00:18.81,0:00:19.76,S,,0,0,0,,Il en est très fier.
+Dialogue: 0,0:00:20.08,0:00:20.90,S,,0,0,0,,Et mon père,
+Dialogue: 0,0:00:20.90,0:00:21.88,S,,0,0,0,,il a mon prénom.
+Dialogue: 0,0:00:21.88,0:00:22.30,S,,0,0,0,,Il ne sait plus
+Dialogue: 0,0:00:22.30,0:00:22.81,S,,0,0,0,,pourquoi.
+Dialogue: 0,0:00:23.13,0:00:24.31,S,,0,0,0,,Moi, c'est Sam.
+Dialogue: 0,0:00:24.31,0:00:24.61,S,,0,0,0,,Et je voulais
+Dialogue: 0,0:00:24.61,0:00:25.29,S,,0,0,0,,savoir.
+Dialogue: 0,0:00:25.29,0:00:25.93,S,,0,0,0,,J'ai appelé toutes
+Dialogue: 0,0:00:25.93,0:00:26.97,S,,0,0,0,,les Léa de la ville.
+Dialogue: 0,0:00:26.97,0:00:27.82,S,,0,0,0,,Il y en a quatorze.
+Dialogue: 0,0:00:28.03,0:00:28.55,S,,0,0,0,,Treize ne me
+Dialogue: 0,0:00:28.55,0:00:29.27,S,,0,0,0,,connaissaient pas.
+Dialogue: 0,0:00:29.27,0:00:29.89,S,,0,0,0,,La quatorzième a
+Dialogue: 0,0:00:29.89,0:00:30.56,S,,0,0,0,,raccroché.
+Dialogue: 0,0:00:30.82,0:00:31.58,S,,0,0,0,,Alors j'ai ressorti
+Dialogue: 0,0:00:31.58,0:00:31.98,S,,0,0,0,,les photos de
+Dialogue: 0,0:00:31.98,0:00:32.30,S,,0,0,0,,classe.
+Dialogue: 0,0:00:32.30,0:00:33.10,S,,0,0,0,,Et je l'ai trouvée.
+Dialogue: 0,0:00:33.10,0:00:33.78,S,,0,0,0,,Au fond.
+Dialogue: 0,0:00:33.78,0:00:34.69,S,,0,0,0,,Toute seule.
+Dialogue: 0,0:00:34.89,0:00:35.32,S,,0,0,0,,Et je me suis
+Dialogue: 0,0:00:35.32,0:00:35.74,S,,0,0,0,,souvenu.
+Dialogue: 0,0:00:35.74,0:00:36.78,S,,0,0,0,,La cour de l'école.
+Dialogue: 0,0:00:36.78,0:00:37.86,S,,0,0,0,,Ils étaient dix,
+Dialogue: 0,0:00:37.86,0:00:38.66,S,,0,0,0,,en cercle.
+Dialogue: 0,0:00:38.66,0:00:39.64,S,,0,0,0,,Ils riaient.
+Dialogue: 0,0:00:39.64,0:00:40.64,S,,0,0,0,,Et elle, au milieu,
+Dialogue: 0,0:00:40.64,0:00:41.40,S,,0,0,0,,elle cherchait
+Dialogue: 0,0:00:41.40,0:00:42.14,S,,0,0,0,,quelqu'un des yeux.
+Dialogue: 0,0:00:42.14,0:00:43.15,S,,0,0,0,,Elle m'a trouvé.
+Dialogue: 0,0:00:43.41,0:00:44.59,S,,0,0,0,,Et moi, j'ai regardé
+Dialogue: 0,0:00:44.59,0:00:45.53,S,,0,0,0,,mes chaussures.
+Dialogue: 0,0:00:45.53,0:00:46.08,S,,0,0,0,,Je me suis dit : «
+Dialogue: 0,0:00:46.08,0:00:46.92,S,,0,0,0,,Mais j'ai rien
+Dialogue: 0,0:00:46.92,0:00:47.59,S,,0,0,0,,fait. »
+Dialogue: 0,0:00:47.59,0:00:48.19,S,,0,0,0,,C'était ça.
+Dialogue: 0,0:00:48.19,0:00:49.54,S,,0,0,0,,J'ai rien fait.
+Dialogue: 0,0:00:49.54,0:00:50.18,S,,0,0,0,,Je suis allé sonner
+Dialogue: 0,0:00:50.18,0:00:50.94,S,,0,0,0,,chez la quatorzième.
+Dialogue: 0,0:00:50.94,0:00:51.98,S,,0,0,0,,J'avais préparé tout
+Dialogue: 0,0:00:51.98,0:00:52.46,S,,0,0,0,,un discours.
+Dialogue: 0,0:00:52.46,0:00:53.50,S,,0,0,0,,J'ai juste dit : «
+Dialogue: 0,0:00:53.50,0:00:54.16,S,,0,0,0,,Léa ?
+Dialogue: 0,0:00:54.16,0:00:55.28,S,,0,0,0,,J'ai rien fait. »
+Dialogue: 0,0:00:55.28,0:00:56.26,S,,0,0,0,,Elle m'a dit :
+Dialogue: 0,0:00:56.26,0:00:56.98,S,,0,0,0,,Je sais.
+Dialogue: 0,0:00:57.19,0:00:58.01,S,,0,0,0,,C'est toi que je
+Dialogue: 0,0:00:58.01,0:00:58.91,S,,0,0,0,,regardais.
+Dialogue: 0,0:00:58.91,0:00:59.82,S,,0,0,0,,Les autres,
+Dialogue: 0,0:01:00.11,0:01:01.03,S,,0,0,0,,je n'attendais rien
+Dialogue: 0,0:01:01.03,0:01:01.74,S,,0,0,0,,d'eux.
+Dialogue: 0,0:01:01.74,0:01:02.26,S,,0,0,0,,J'ai voulu lui
+Dialogue: 0,0:01:02.26,0:01:02.78,S,,0,0,0,,prendre la main.
+Dialogue: 0,0:01:02.78,0:01:03.88,S,,0,0,0,,Elle l'a cachée.
+Dialogue: 0,0:01:03.88,0:01:04.59,S,,0,0,0,,J'ai demandé : «
+Dialogue: 0,0:01:04.80,0:01:05.57,S,,0,0,0,,Et toi, il y a
+Dialogue: 0,0:01:05.57,0:01:05.93,S,,0,0,0,,qui ? »
+Dialogue: 0,0:01:06.23,0:01:06.83,S,,0,0,0,,Elle a ouvert les
+Dialogue: 0,0:01:06.83,0:01:07.45,S,,0,0,0,,doigts.
+Dialogue: 0,0:01:07.45,0:01:08.00,S,,0,0,0,,Dans sa main,
+Dialogue: 0,0:01:08.00,0:01:08.75,S,,0,0,0,,il y avait écrit «
+Dialogue: 0,0:01:08.75,0:01:09.58,S,,0,0,0,,Léa ».
+Dialogue: 0,0:01:09.83,0:01:10.41,S,,0,0,0,,La personne qu'elle
+Dialogue: 0,0:01:10.41,0:01:10.89,S,,0,0,0,,avait le plus
+Dialogue: 0,0:01:10.89,0:01:11.87,S,,0,0,0,,blessée, c'était
+Dialogue: 0,0:01:11.87,0:01:12.57,S,,0,0,0,,elle.
+Dialogue: 0,0:01:12.57,0:01:13.17,S,,0,0,0,,Quinze ans qu'elle
+Dialogue: 0,0:01:13.17,0:01:14.01,S,,0,0,0,,se répétait tout ce
+Dialogue: 0,0:01:14.01,0:01:14.41,S,,0,0,0,,qu'ils lui avaient
+Dialogue: 0,0:01:14.41,0:01:14.91,S,,0,0,0,,dit.
+Dialogue: 0,0:01:14.91,0:01:15.59,S,,0,0,0,,Elle avait fini par
+Dialogue: 0,0:01:15.59,0:01:16.46,S,,0,0,0,,les croire.
+Dialogue: 0,0:01:16.46,0:01:17.14,S,,0,0,0,,Alors j'ai dit le
+Dialogue: 0,0:01:17.14,0:01:17.56,S,,0,0,0,,mot que j'avais
+Dialogue: 0,0:01:17.56,0:01:18.44,S,,0,0,0,,gardé pendant quinze
+Dialogue: 0,0:01:18.44,0:01:18.88,S,,0,0,0,,ans.
+Dialogue: 0,0:01:18.88,0:01:19.58,S,,0,0,0,,J'ai dit : «
+Dialogue: 0,0:01:19.58,0:01:20.58,S,,0,0,0,,Arrêtez. »
+Dialogue: 0,0:01:20.58,0:01:21.46,S,,0,0,0,,Et dans sa main,
+Dialogue: 0,0:01:21.46,0:01:22.24,S,,0,0,0,,la première lettre
+Dialogue: 0,0:01:22.24,0:01:23.34,S,,0,0,0,,s'est effacée.
+Dialogue: 0,0:01:23.34,0:01:24.12,S,,0,0,0,,Aujourd'hui,
+Dialogue: 0,0:01:24.12,0:01:24.48,S,,0,0,0,,il n'en reste
+Dialogue: 0,0:01:24.48,0:01:25.14,S,,0,0,0,,qu'une.
+Dialogue: 0,0:01:25.14,0:01:25.60,S,,0,0,0,,Elle dit que ça
+Dialogue: 0,0:01:25.60,0:01:26.54,S,,0,0,0,,prend du temps.
+Dialogue: 0,0:01:26.54,0:01:27.34,S,,0,0,0,,Et moi, le lendemain
+Dialogue: 0,0:01:27.34,0:01:28.38,S,,0,0,0,,matin, ma main était
+Dialogue: 0,0:01:28.38,0:01:29.18,S,,0,0,0,,toute blanche.
+Dialogue: 0,0:01:29.18,0:01:30.45,S,,0,0,0,,Pendant une heure.
+Dialogue: 0,0:01:30.45,0:01:31.23,S,,0,0,0,,Et puis un autre nom
+Dialogue: 0,0:01:31.23,0:01:32.11,S,,0,0,0,,est apparu. «
+Dialogue: 0,0:01:32.11,0:01:32.70,S,,0,0,0,,Inès. »
+Dialogue: 0,0:01:32.93,0:01:33.59,S,,0,0,0,,J'ai couru à la
+Dialogue: 0,0:01:33.59,0:01:34.25,S,,0,0,0,,boulangerie.
+Dialogue: 0,0:01:34.25,0:01:35.35,S,,0,0,0,,J'ai dit : « Inès,
+Dialogue: 0,0:01:35.35,0:01:35.77,S,,0,0,0,,je t'ai fait quelque
+Dialogue: 0,0:01:35.77,0:01:36.45,S,,0,0,0,,chose ? »
+Dialogue: 0,0:01:36.45,0:01:37.33,S,,0,0,0,,Elle m'a dit :
+Dialogue: 0,0:01:37.33,0:01:38.21,S,,0,0,0,,Non, Sam.
+Dialogue: 0,0:01:38.21,0:01:39.16,S,,0,0,0,,T'as rien fait.
