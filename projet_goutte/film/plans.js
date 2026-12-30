@@ -1,87 +1,81 @@
-// S04 — LE CHEMIN
-const mamie_=Z('jm')[0],[yvJ,yvM,ju1,ju2,K3,K4]=Z('yvJ','yvM','ju1','ju2','k3','k4'),FLE=fleurs(0xf0b84a),FL1=[0,1,2,3,4].map(()=>fleurs(0xe0484e)),SC=sacP(2),CA=cartes(5),CB=cartes(5,1),TA=objet(g=>{for(let i=0;i<5;i++)bx(.085,.006,.125,0xffffff,(i-2)*.05,.004+i*.004,(i%2)*.04,g,.004,[0,i*.5,0])}),CHU=objet(g=>{for(let i=0;i<5;i++)bx(.085,.005,.125,0xffffff,0,0,0,g,.004)}),BU_=busX();
-voixDe({Y:[yv,yvJ,yvM],A:albert,I:[ines,inesT]});
-const D=DE,XP=DE-2.05,XA=DE+2.05,ZD=-.45,SE=.3;
-const por=(k,a=1)=>SCN.de.m[a>0?1:0].P.rotation.y=1.75*k*(a>0?1:1);
-// Yvonne sur son seuil (c = l'une de ses trois versions)
-const SEUIL=(c,e='blase',o={},x=.12)=>{st(c,XP+x,ZD+.0,PI/2-.55,e,o,SE);c.fantome=1;return c};
-const SONNE=(t,m='jour')=>{ext('de',m,t);st(sam,XP+1.10,.35,-PI/2-.35,'doux');sam.g.rotation.y=-1.9};
-const cam1=(u,d=4.6,o={})=>K(XP+.75,1.12,-.1,d,u,{f:46,dx:.55,...o});
-const FEN=(t,c,e,o={})=>{int('yvo','n',{hem:1.05,pts:[[YV+1.9,1.2,-1.0,2.0,0xffb868,5]]});st(c,YV+.02,-1.15,PI-.55,e,o);vers(c,YV+.6,-3,.7);mainL(c,-1,-.12,.82,.34);c.fantome=1};
-P(0,'',(t,u)=>{ext('de','soir',t);st(yvJ,D-.55,.9,.25,'triste');st(yv,D+.45,.9,-.20,'triste',{wet:.5});ventre(yvJ);ventre(yv);versP(yv,yvJ,.25);K(D-.05,1.02,.9,4.0,u,{f:45})});
-P(0,'chaque jour',(t,u,s)=>{ext('de','soir',t);const c=s<.75?yvJ:s<1.5?yvM:yv;st(c,D,1.1,.02,s<.75?'neutre':'triste',{wet:.4});ventre(c);K(D,1.10,1.1,2.4,u,{f:42,av:.14})});
-P(1,'',(t,u)=>{ext('de','jour',t);SEUIL(yv,'blase');por(1,-1);ventre(yv);K(XP+.30,1.32,-.4,2.9,u,{f:43,dx:.55})});
-P(1,'elle a',(t,u)=>{ext('de','jour',t);SEUIL(yv,'triste',{ly:-.3});por(1,-1);ventre(yv);K(XP+.10,1.52,-.4,1.8,u,{f:41,dx:.55})});
-P(2,'',(t,u)=>{rue('soir',t);[[hugo,-.95,1.4],[lea,-.40,1.0],[lina,.25,1.5],[bruno,.85,.9]].forEach(([c,x,z],i)=>{st(c,Q+x,z,.2-x*.3,'inquiet',{lx:.5*Math.sin(t*2+i)});if(i%2)croise(c);else ventre(c)});K(Q-.05,1.05,1.2,5.4,u,{f:46})});
-P(2,'le dimanche',(t,u)=>{BUS(t);K(BU,1.02,.2,4.7,u,{f:47,dy:.05})});
-P(2,'il ne va',(t,u)=>{BUS(t);[lea,bruno,yvM].forEach(c=>em(c,'joie'));K(BU,1.20,-.5,3.8,u,{f:46,dy:.05})});
-P(3,'',(t,u)=>{rue('jour',t);va(ju1,t,Q-.33,lerp(1.6,2.3,u),.12,'joie',{},1.5,.4);va(ju2,t+.33,Q+.33,lerp(1.6,2.3,u),-.12,'joie',{},1.5,.4);ju1.fantome=ju2.fantome=1;mainL(ju1,1,.28,.18,.08);mainL(ju2,-1,-.28,.18,.08);K(Q,.80,2.1,3.2,u,{f:44})});
-P(3,'ils ont',(t,u)=>{ext('cour','jour',t);JUM(t);st(lea,CR+.95,-.75,-.4,'perplexe');K(CR+.05,.85,.4,3.6,u,{f:45})});
-P(3,'ils sont',(t,u)=>{ext('cour','jour',t);JUM(t);[[K3,-1.15,-.6],[K4,1.15,-.6]].forEach(([c,x,z])=>st(c,CR+x,z,-x*.3,'joie'));ouvre(ju1);ouvre(ju2);K(CR,.92,.2,5.2,u,{f:47})});
-P(4,'',(t,u)=>{rue('jour',t,SOUV);va(yvJ,t,Q+.05,lerp(1.2,2.2,u),0,'joie',{happy:0,mouth:'sourire'},1.3,.32);st(albert,Q+1.15,-.2,-.6,'doux');K(Q+.05,1.06,2,3.8,u,{f:45})});
-P(4,'et un soir',(t,u,s)=>{ext('de','soir',t);SEUIL(yvJ,'triste',{wet:.6,ly:-.2},.08);por(1-e01(s,.7,1.6),-1);K(XP+.45,1.32,-.4,3.4,u,{f:44,dx:.55})});
-P(4,'à tout',(t,u)=>{ext('de','nuit',t);K(XP+.30,1.35,-.5,3.9,u,{f:46,dx:.55})});
-P(5,'',(t,u)=>{SONNE(t);por(0,-1);sam.g.rotation.y=.2;sam.g.position.set(D-.45,0,1.2);K(D-.30,1.12,1.1,3.0,u,{f:44})});
-P(5,'jai sonné',(t,u)=>{SONNE(t);PORTE_S(SC);mainL(sam,-1,-.10,1.05,.46);cam1(u,3.9)});
-P(5,'elle ma',(t,u,s)=>{SONNE(t);PORTE_S(SC);SEUIL(yvM,'colere',{brow:-.4},.08);por(.35+.25*e01(s,0,.3),-1);cam1(u,3.6)});
-P(6,'',(t,u)=>{SONNE(t);PORTE_S(SC);SEUIL(yvM,'colere',{brow:-.4},.08);por(.6,-1);K(XP+.22,1.50,-.3,2.2,u,{f:42,dx:.55})});
-P(7,'',(t,u)=>{SONNE(t);PORTE_S(FLE,1);SEUIL(yvM,'colere',{brow:-.4},.08);por(.6,-1);cam1(u,3.8)});
-P(8,'',(t,u,s)=>{SONNE(t);PORTE_S(FLE,1);SEUIL(yvM,'colere',{},.08);por(.6*(1-e01(s,.75,1.0)),-1);yvM.g.visible=s<.98;em(sam,'surpris');cam1(u,3.4);secoue(t,W(8)+1.0,.03)});
-P(9,'',(t,u,s)=>{const c=s<.9?yvM:yv;FEN(t,c,'triste',{wet:.3});c.g.rotation.y=-.15;tete(c,0,.1);ventre(c);K(YV+.05,1.16,-1.1,2.2,u,{f:42})});
-P(10,'',(t,u)=>{ext('de','jour',t);st(sam,D-.55,.8,-.35,'triste');vers(sam,XP,-.4,.4);K(D-.70,1.16,.5,3.3,u,{f:45})});
-P(10,'mais le',(t,u)=>{FEN(t,yv,'triste',{wet:.7});K(YV+.22,1.18,-1.4,3.2,u,{f:45,dx:-.03})});
-P(10,'elle regardait',(t,u)=>{FEN(t,yv,'emu',{wet:.8});yv.g.rotation.y=.75;vers(yv,YV+2.5,-.3,.5);K(YV+.06,1.24,-1.1,1.8,u,{f:41})});
-P(10,'en face',(t,u)=>{ext('de','nuit',t);SCN.de.m[1];st(albert,XA-.05,ZD,-PI/2+.55,'triste',{},SE);por(1,1);albert.fantome=1;ventre(albert);K(XA-.35,1.35,-.5,3.9,u,{f:46,dx:-.55})});
-P(11,'',(t,u)=>{ext('de','jour',t);va(albert,t,lerp(XA-.95,D+.35,u),.45,-PI/2+.55,'doux',{},.9,.2);TFLEUR(albert);K(D+.55,1.10,.4,3.6,u,{f:45})});
-P(11,'et tous',(t,u)=>{ext('de','jour',t);st(albert,XP+1.05,.05,-PI/2+.15,'triste');albert.corps.rotation.x=.5;const p=V(XP+.62,.33,-.12);vise(albert,-1,p.x+.05,p.y+.14,p.z+.03);met(FL1[0],p.x,p.y+.06,p.z,0,0,1.3);[1,2,3].forEach(i=>met(FL1[i],XP+.42-.02*i,.36+.01*i,-.45-.22*i,i,0,1.35));albert.fantome=1;K(XP+.75,.95,-.1,3.5,u,{f:45,dx:.55})});
-P(11,'il ne',(t,u)=>{ext('de','jour',t);va(albert,t,lerp(XP+1.4,XA-1.6,u),.55,PI/2-.35,'triste',{ly:-.3},.9,.22);met(FL1[0],XP+.62,.39,-.12,0,0,1.3);[1,2,3].forEach(i=>met(FL1[i],XP+.42-.02*i,.36+.01*i,-.45-.22*i,i,0,1.35));K(D-.15,1.05,.3,5.2,u,{f:48})});
-P(12,'',(t,u)=>{BAN(t);dis(sam,t,12,'je','pourquoi');K(Q+2.0,.86,5.2,3.7,u,{f:46,dx:-.14})});
-P(13,'',(t,u)=>{BAN(t);sam.g.visible=false;K(Q+2.22,.94,4.85,2.2,u,{f:42,dx:-.16})});
-P(13,'et jai',(t,u)=>{BAN(t);sam.g.visible=false;em(albert,'triste',{wet:.8,ly:-.5,mouth:'vague'});tete(albert,.20,.05);K(Q+2.22,.94,4.85,1.8,u,{f:41,dx:-.16})});
-P(14,'',(t,u)=>{rue('jour',t,SOUV);st(yvJ,Q-.40,2.1,.75,'emu',{wet:.8});st(albert,Q+.50,2.1,-.75,'triste',{wet:.5});versP(yvJ,albert,.3);versP(albert,yvJ,.3,.05);const p=loc(yvJ,.10,.58,.34);met(FLE,p.x,p.y,p.z);corps(yvJ,q=>[.06+q*.03,yvJ.tl*.46,.33]);K(Q+.05,1.06,2.1,3.3,u,{f:44})});
-P(14,'moi je',(t,u)=>{BAN(t);sam.g.visible=false;em(albert,'emu',{wet:1,tear:.7});K(Q+2.22,.96,4.85,1.65,u,{f:40,dx:-.16})});
-P(15,'',(t,u)=>{BAN(t);em(sam,'surpris',{open:.3,wet:.3});K(Q+2.20,.94,5.6,2.3,u,{f:42,dx:-.45})});
-P(15,'elle ne fuyait',(t,u)=>{FEN(t,yv,'emu',{wet:.8});yv.g.rotation.y=.6;vers(yv,YV+2.5,-.3,.5);K(YV+.05,1.10,-1.1,2.7,u,{f:43})});
-P(15,'elle le',(t,u,s)=>{FEN(t,s<.6?yvJ:s<1.2?yvM:yv,'triste',{wet:.7});const c=s<.6?yvJ:s<1.2?yvM:yv;c.g.rotation.y=.25;tete(c,0,.05);ventre(c);K(YV+.05,1.14,-1.1,2.3,u,{f:42})});
-P(15,'toute seule',(t,u)=>{int('yvo','n',{hem:1.0,pts:[[YV+1.9,1.2,-1.0,2.0,0xffb868,5]]});as(yv,YV-1.30,-.62,.50,'emu',{wet:.6,ly:.2},.27);yv.fantome=1;ventre(yv,.40,.06);K(YV-.55,.95,-.6,4.0,u,{f:46,av:.16})});
-P(16,'',(t,u)=>{int('alb','n',{hem:1.05,pts:[[AL,1.9,.2,2.0,0xffcf98,5]]});as(albert,AL-.98,-.28,PI/2-.55,'triste',{ly:-.2});ventre(albert,.50,.08);K(AL-.45,.98,-.4,4.4,u,{f:46})});
-P(16,'elle avançait',(t,u)=>{ext('de','nuit',t,{hem:1.45,exp:1.2});SEUIL(yv,'triste',{wet:.6},.22);por(1,-1);st(albert,XA-.22,ZD,-PI/2+.55,'triste',{wet:.4},SE);albert.fantome=1;por(1,1);ventre(yv);ventre(albert);K(D,1.35,-.5,7.6,u,{f:60,dy:.04})});
-P(16,'elle ne le',(t,u)=>{ext('de','nuit',t);SEUIL(yv,'triste',{wet:1,tear:1});por(1,-1);ventre(yv);K(XP+.18,1.46,-.4,2.1,u,{f:42,dx:.55})});
-P(17,'',(t,u)=>{ext('de','jour',t);st(sam,D+.10,1.1,.05,'doux',{brow:-.3,mouth:'sourire'});K(D+.05,1.16,1.1,2.4,u,{f:42})});
-P(17,'jai pris',(t,u)=>{ext('de','jour',t);st(sam,D+.10,1.1,.05,'joie',{happy:0,mouth:'sourire'});mainL(sam,1,.17,.74,.34);const p=dMain(sam,1);met(CA,p.x,p.y+.10,p.z+.03,0,0,0,1.5);K(D+.10,1.10,1.2,1.9,u,{f:41})});
-P(17,'et jai',(t,u)=>{ext('de','jour',t);st(sam,XA-1.0,.25,PI/2+.35,'doux');mainL(sam,1,.16,.98,.42);st(albert,XA+.18,ZD,-PI/2+.55,'surpris',{},SE);albert.fantome=1;por(1,1);K(XA-.55,1.15,-.1,4.0,u,{f:46,dx:-.55})});
-P(18,'',(t,u)=>{CART(t);K(AL,.95,-.3,5.3,u,{f:46,dy:.10})});
-P(18,'pendant',(t,u)=>{CART(t,'j',{hc:0xe0ecff,hem:1.7});em(sam,'colere',{brow:-.3});em(albert,'joie');K(AL,.95,-.3,5.0,u,{f:45,dy:.12})});
-P(18,'pour quil',(t,u)=>{CART(t,'n');em(albert,'emu',{wet:.4});K(AL+.70,.98,-.3,2.4,u,{f:42,dx:-.10})});
-P(18,'jai perdu',(t,u)=>{CART(t,'j');em(sam,'surpris',{open:.5});em(albert,'joie');leve(albert,1.2,.3);K(AL,1.0,-.3,5.0,u,{f:45,dy:.10})});
-P(18,'il triche',(t,u)=>{CART(t,'j');em(albert,'doux',{lx:-.7,mouth:'biais',brow:.5});mainL(albert,1,.27,.14,.02);const p=dMain(albert,1);met(CB,p.x,p.y,p.z+.05,.3,0,1.2,1.1);K(AL+.85,.80,-.3,2.0,u,{f:42,dx:-.06})});
-P(19,'',(t,u,s)=>{ext('de','jour',t);por(e01(s,1.3,2.2),-1);if(s>1.2)SEUIL(yv,'doux',{wet:.4},.08);K(XP+.45,1.35,-.4,4.1,u,{f:46,dx:.55,av:.18})});
-P(20,'',(t,u)=>{ext('de','jour',t);por(1,-1);va(yv,t,lerp(XP+.95,D-.1,u),.35,PI/2-.55,'doux',{wet:.5},1.1,.28);K(lerp(XP+1.0,D-.25,u),1.06,.3,3.7,0,{f:45,dx:.05})});
-P(20,'les cheveux',(t,u)=>{ext('de','jour',t);por(1,-1);st(yv,D-.05,.5,.25,'emu',{wet:.6});ventre(yv);K(D-.04,1.20,.5,2.0,u,{f:41})});
-P(20,'quatrevingts',(t,u)=>{ext('de','jour',t);por(1,-1);va(yv,t,lerp(D-.05,D+.45,u),.42,PI/2-.55,'doux',{wet:.6},1.0,.24);K(D+.22,1.06,.4,3.3,u,{f:44})});
-P(21,'',(t,u,s)=>{ext('de','jour',t);SCN.de.m[1];por(1,1);st(albert,XA-.05,ZD,-PI/2+.55,'surpris',{wet:.4},SE);albert.fantome=1;ouvre(albert,.7);const h=Math.max(0,.95-4*s*s);for(let i=0;i<1;i++)met(CHU,XA-.42,.34+h,-.25,.4,s<.45?s*9:0);met(TA,XA-.50,.31+h*1.05,-.10,1.2,s<.45?s*7:0);K(XA-.40,1.25,-.4,3.5,u,{f:45,dx:-.55})});
-P(22,'',(t,u)=>{FACE_(t);em(albert,'surpris',{wet:1,open:.4});K(XA-.30,1.36,-.1,2.3,u,{f:43,dx:-.55})});
-P(23,'',(t,u)=>{FACE_(t);yv.g.rotation.y=.30;em(yv,'emu',{wet:1});K(XA-1.08,1.12,.3,2.1,u,{f:42,dx:.06})});
-P(24,'',(t,u)=>{FACE_(t);K(XA-.62,1.20,0,3.5,u,{f:45,dx:-.55})});
-P(25,'',(t,u)=>{FACE_(t);em(albert,'triste',{wet:1,tear:1,mouth:'vague'});K(XA-.42,1.40,-.2,1.9,u,{f:42,dx:-.55})});
-P(26,'',(t,u)=>{MAINS(t);K(D+.02,1.12,.8,3.3,u,{f:43})});
-P(26,'je vous',(t,u)=>{MAINS(t);em(yv,'emu',{wet:1,tear:.6});K(D-.18,1.16,.8,1.9,u,{f:41,dx:.08})});
-P(27,'',(t,u)=>{rue('soir',t);va(yv,t,Q-.34,lerp(1.3,2.2,u),.10,'joie',{happy:0,mouth:'sourire'},1.0,.22);va(albert,t,Q+.36,lerp(1.3,2.2,u),-.10,'joie',{happy:0,mouth:'sourire'},1.0,.22);yv.fantome=albert.fantome=1;mainL(yv,1,.30,.16,.10);mainL(albert,-1,-.30,.16,.10);versP(yv,albert,.4);versP(albert,yv,.4);K(Q,1.04,2,3.8,u,{f:45})});
-P(27,'et ils',(t,u)=>{CART(t,'s');sam.g.visible=false;as(yv,AL-.98,-.28,PI/2-.45,'joie');yv.fantome=1;vers(yv,AL+1,-.2,.4);mainL(yv,1,.10,.52,.30);const p=dMain(yv,1);met(CB,p.x,p.y+.08,p.z+.03,1.4,0,0,1.3);em(albert,'joie');K(AL,.95,-.3,5.0,u,{f:45,dy:.10})});
-P(28,'',(t,u)=>{boul();BO4(t);sam.g.visible=false;K(BO+.35,1.05,-1.1,3.5,u,{f:45})});
-P(28,'elle vit',(t,u)=>{boul({hem:1.2,hc:0xffe0c8,exp:1.0});BO4(t);sam.g.visible=false;em(inesT,'triste',{lx:-.4,mouth:'plat'});K(BO+.40,1.08,-1.1,2.7,u,{f:43})});
-P(28,'et cette',(t,u)=>{boul();BO4(t);sam.g.visible=false;em(inesT,'joie',{happy:0,mouth:'sourire',blush:1.6});K(BO+.45,1.14,-1.2,1.9,u,{f:41})});
-P(29,'',(t,u)=>{boul();BO4(t);dis(sam,t,29,'je','secret');K(BO+.02,1.06,-.8,3.6,u,{f:45})});
-P(29,'elle ma',(t,u)=>{boul();BO4(t);em(inesT,'doux',{blush:1.9,ly:-.4});K(BO+.45,1.12,-1.2,2.2,u,{f:41})});
-P(30,'',(t,u)=>{boul();BO4(t);em(inesT,'doux',{blush:1.9,lx:-.35});K(BO+.45,1.14,-1.2,1.65,u,{f:40,av:.14})});
-P(31,'',(t,u)=>{rue('jour',t);va(sam,t,Q+.02,lerp(1.5,2.3,u),0,'perplexe',{ly:.5});mainL(sam,1,.10,.96,.26);mainL(sam,-1,-.13,.42,.28);const p=dMain(sam,-1);met(SC,p.x+.02,p.y-.12,p.z+.02,.1);K(Q+.02,1.10,2.2,2.9,u,{f:44})});
-function BUS(t){int('bus','j');const L=[[lea,-1.45,0],[bruno,-.82,0],[hugo,.82,0],[lina,1.45,0],[maman,-1.45,1],[yvM,-.82,1],[inesT,9,1],[mamie_,.82,1],[ines,1.45,1]];L.forEach(([c,x,r],i)=>{if(x>5)return;const [z,y]=RB[r];as(c,BU+x,z+.04,0,i%2?'joie':'doux',i%2?{}:{lx:.4*Math.sin(t+i)},.26+y);c.fantome=1;c.g.position.y+=.012*Math.sin(t*11+i)});st(sam,BU,-.35,0,'doux');sam.fantome=1;mainL(sam,1,.16,1.55,.05,.4)}
-function JUM(t){st(ju1,CR-.36,.55,.10,'joie');st(ju2,CR+.36,.55,-.10,'joie');ju1.fantome=ju2.fantome=1;mainL(ju1,1,.28,.18,.08);mainL(ju2,-1,-.28,.18,.08)}
-function PORTE_S(o,f=0){mainL(sam,1,.14,.50,.34);const p=loc(sam,.12,.50,.36);met(o,p.x,p.y+(f?.06:-.12),p.z,-1.2)}
-function TFLEUR(c){mainL(c,-1,-.12,.56,.32);const p=dMain(c,-1);met(FL1[0],p.x,p.y+.05,p.z)}
-function BAN(t){rue('jour',t);as(albert,Q+2.40,4.80,-PI/2+.62,'triste',{wet:.4,lx:.2});as(sam,Q+2.40,5.62,-PI/2+.35,'inquiet');vers(sam,Q+2.2,4.6,.5);ventre(albert,.40,.06);TFLEUR(albert)}
-function CART(t,m='s',o={}){int('alb',m,{hem:m==='n'?1.12:1.35,...(m==='j'?{}:{pts:[[AL,1.9,.2,2.0,0xffcf98,5]]}),...o});as(sam,AL-.98,-.28,PI/2-.45,'perplexe',{ly:-.3});as(albert,AL+.98,-.28,-PI/2+.45,'doux',{ly:-.2});vers(sam,AL+1,-.2,.35,.08);vers(albert,AL-1,-.2,.35,.08);for(const [c,o2,a] of[[sam,CA,1],[albert,CB,-1]]){mainL(c,a,a*.10,.52,.30);const p=dMain(c,a);met(o2,p.x,p.y+.08,p.z+.03,a>0?1.5:-1.5,0,0,1.3)}met(TA,AL,.64,-.22)}
-function FACE_(t){ext('de','jour',t);por(1,1);st(albert,XA-.12,ZD+.05,-PI/2+.70,'surpris',{wet:.8},SE);st(yv,XA-1.10,.35,.72,'emu',{wet:.6});versP(yv,albert,.35,-.18);versP(albert,yv,.4,.15);yv.fantome=albert.fantome=1;ventre(yv);ventre(albert,.55,.05)}
-function MAINS(t){ext('de','jour',t);st(yv,D-.40,.8,.85,'emu',{wet:1});st(albert,D+.44,.8,-.85,'triste',{wet:1,tear:1,mouth:'vague'});versP(yv,albert,.3);versP(albert,yv,.3);yv.fantome=albert.fantome=1;for(const a of[-1,1]){vise(yv,a,D-.03,.82,1.05-a*.06);vise(albert,a,D+.05,.80,1.05+a*.06)}}
-function BO4(t){st(sam,BO-.55,-.62,1.15,'doux');vers(sam,BO+.5,-1.4,.5);st(inesT,BO+.52,-1.38,-.42,'doux');vers(inesT,BO-.5,-.6,.45);em(inesT,'doux',{lx:-.35,blush:1.6});corps(inesT,q=>[q*.12,inesT.tl*.40,.21])}
-mini(t=>{ext('de','soir',t,{hem:1.95,hc:0xe8dcf4,cc:0xffe0c8});st(yvJ,D-.42,1.2,.35,'triste',{wet:.6});st(yv,D+.42,1.2,-.35,'emu',{wet:1,tear:.7});ventre(yvJ);ventre(yv);yv.fantome=yvJ.fantome=1;versP(yvJ,yv,.35);versP(yv,yvJ,.35);K(D,1.08,1.2,3.3,0,{f:44,dy:.02})});
+// S08 — LA VOIX
+const [beau,mere2,maire,leaA,k1,k2,jm]=Z('beau','mere2','maire','leaA','k1','k2','jm');
+voixDe({M:maman,Y:bruno,B:bruno});
+const vI=c=>voixDe({I:c}),TX=CU+.75,TY=.655,TEL=mobile(),CRO=croissant();
+// une voix : une bulle avec des ondes, de la couleur de la personne
+const bul=col=>objet(g=>{const m=txt(420,340,c=>{c.clearRect(0,0,420,340);const F=(k,s)=>{c.fillStyle=k;c.beginPath();c.roundRect(34-s,34-s,352+2*s,220+2*s,96+s);c.fill();c.beginPath();c.moveTo(120-s*1.4,236);c.lineTo(96-s,318+s*1.3);c.lineTo(214+s,240);c.fill()};F('#1c1426',13);F(col,0);c.strokeStyle='#fff8ea';c.lineWidth=17;c.lineCap='round';[38,78,120,64,132,86,44].forEach((h,i)=>{const x=96+i*38;c.beginPath();c.moveTo(x,144-h/2);c.lineTo(x,144+h/2);c.stroke()})});const p=plan(.50,.405,new THREE.MeshBasicMaterial({map:m.map,color:0xd8d4e0,transparent:true,depthWrite:false}),0,0,0,g);p.renderOrder=20});
+const VI=bul('#17a99c'),VL=bul('#9a56c8'),VY=bul('#c88a2a'),VR=bul('#d8507c'),VR2=bul('#d8507c'),VS=bul('#3f9a52'),CH40=['#d8504a','#3f86c0','#e8b040','#58a860','#a860c0','#e8782c','#17a99c','#d8507c'].map(bul),FMM=bul('#8c6a4a');
+const vo=(o,t,x,y,z,s=1,r=0)=>met(o,x,y+.015*Math.sin(t*3),z,0,0,r+.03*Math.sin(t*4),s);
+const vol=(o,t,k,a,b,s=1)=>{const e=sm(0,1,k);vo(o,t,lerp(a[0],b[0],e),lerp(a[1],b[1],e)+.28*Math.sin(PI*e),lerp(a[2],b[2],e),s*lerp(1,.35,sm(.75,1,k)),-.5*Math.sin(PI*e))};
+const MUET=(c,k=1)=>{c.efface=2*(k?1:0)};
+const MAINB=c=>corps(c,q=>[q*.07,c.tl*.92,c.zf(c.tl*.9)+.14]);
+const gorge=(c,k=1)=>{corps(c,q=>[q*.05,c.tl*.80,.20])};
+const PUB=(L,m)=>L.forEach(([c,x,z,e,o,r])=>{st(c,m+x,z,r??PI-x*.3,e||'neutre',o)});
+const YV=x=>{st(yv,x,-.15,-.55,'colere',{brow:-.3});croise(yv);MUET(yv)};
+const LUI=(t,e='doux',o={})=>{st(inesT,BO+.52,-1.38,-.42,e,o);vers(inesT,BO-.5,-.6,.45);corps(inesT,q=>[q*.12,inesT.tl*.40,.21])};
+const SB=(t,e='doux',o={})=>{st(sam,BO-.55,-.62,1.15,e,o);vers(sam,BO+.5,-1.4,.5)};
+const FACEB=(t,u,o={})=>{st(sam,BO-.55,-.62,.55,o.e||'doux',o.o)};
+const TAB=(t,m='n',es='neutre',os={},em_='triste',om={})=>{int('cui',m,m==='n'?{hem:1.3,pts:[[CU+.6,1.9,.9,2.2,0xffdcae,5]]}:{});as(sam,CU-.28,-.50,1.25,es,os);as(maman,CU+1.75,-.55,-1.25,em_,om);ventre(maman,.40,.10);vers(sam,CU+1.6,-.5,.3,.0);vers(maman,CU-.2,-.5,.3,.03);sam.fantome=maman.fantome=1};
+const TELP=()=>met(TEL,TX-.26,TY+.02,-.36,-PI/2,0,.3);
+const FEMME=(t,m='j',e='inquiet',o={})=>{int('cui',m);st(maman,CU+.62,.16,-.45,e,o);versP(maman,sam,.4)};
+P(0,'',(t,u,s)=>{rue('jour',t);st(lina,Q-.48,2.1,.62,'doux');st(hugo,Q+.48,2.1,-.62,'joie',{happy:0,open:.8,mouth:'ouvert'});versP(lina,hugo,.4);versP(hugo,lina,.4);if((t*4)%1<.6)lina.parle=1;vo(VL,t,Q-.10,1.72,2.3,.9);leve(hugo,1.0,.26);K(Q,1.08,2.1,3.3,u,{f:44})});
+P(0,'tu lui voles',(t,u)=>{rue('jour',t);const k=cl(u*1.5,0,1);st(lina,Q-.48,2.1,.62,'surpris');MUET(lina);gorge(lina);st(hugo,Q+.48,2.1,-.62,'surpris',{open:.7,mouth:'ouvert'});versP(lina,hugo,.4);versP(hugo,lina,.4);if(k<1)vol(VL,t,k,[Q-.10,1.72,2.3],[Q+.36,1.20,2.45],.9);K(Q,1.08,2.1,3.1,u,{f:44})});
+P(1,'',(t,u)=>{vI(sam);ch(0,'j');lit_(sam,CH+LX+.50,LZ,'neutre',{ly:.1});sam.fantome=1;K(CH+.92,1.0,-1.1,3.0,u,{f:44,dy:.1})});
+P(1,'celle',(t,u)=>{vI(sam);ch(0,'j');lit_(sam,CH+LX+.50,LZ,'surpris',{open:.4});gorge(sam);sam.fantome=1;vo(VI,t,CH+.66,1.62,-1.0,.72);tete(sam,0,.65);K(CH+1.02,1.12,-1.1,2.3,u,{f:42,dy:.06})});
+P(2,'',(t,u)=>{ext('pl','jour',t);SCN.pl.pod.visible=true;st(maire,PL-.05,-3.05,.0,'joie',{happy:0,open:.8,mouth:'ouvert'},.34);leve(maire,.95,.34);CH40.forEach((b,i)=>{const a=PI*(i+.5)/8;vo(b,t+i,PL-.05-1.25*Math.cos(a),1.35+1.05*Math.sin(a),-3.0,.72)});K(PL,1.55,-2.6,4.7,u,{f:47,dy:.10})});
+P(2,'à chaque',(t,u)=>{ext('pl','jour',t);SCN.pl.pod.visible=true;st(maire,PL-.05,-3.05,.0,'joie',{happy:0,open:1,mouth:'ouvert'},.34);leve(maire,.95,.34);if((t*5)%1<.6)maire.parle=1;CH40.forEach((b,i)=>{const a=PI*(i+.5)/8;vo(b,t+i,PL-.05-1.25*Math.cos(a),1.35+1.05*Math.sin(a)+.10*Math.abs(Math.sin(t*6+i)),-3.0,.72)});PUB([[albert,-.95,-.5],[lea,.0,-.35],[hugo,.95,-.5]],PL);for(const c of[albert,lea,hugo])corps(c,q=>[q*.26,c.tl*1.05,.02]);K(PL,1.20,-1.4,5.0,u,{f:48,dy:.12})});
+P(3,'',(t,u)=>{gar('j');st(bruno,GA-.42,.35,.35,'inquiet',{ly:-.2});YV(GA+.62);versP(bruno,yv,.3);K(GA+.14,1.05,.2,3.9,u,{f:45})});
+P(4,'',(t,u)=>{gar('j');st(bruno,GA-.42,.35,.35,'neutre');mainL(bruno,1,.26,.86,.32);YV(GA+.62);vo(VY,t,GA+.02,1.72,.5,.8);K(GA+.12,1.12,.2,3.5,u,{f:44})});
+P(5,'',(t,u)=>{BANC(t);K(PL-2.70,.86,-1.15,3.6,u,{f:45,dx:.34,dy:.10})});
+P(5,'son mari',(t,u)=>{BANC(t);if((t*4.2)%1<.6)albert.parle=1;vo(FMM,t,PL-3.35,1.62,-.95,.62);vo(VL,t+1,PL-2.72,1.78,-1.25,.62);K(PL-2.72,.98,-1.15,2.9,u,{f:44,dx:.34,dy:.08})});
+P(6,'',(t,u)=>{rue('jour',t);st(sam,Q+.03,2.2,.05,'inquiet');gorge(sam);K(Q+.03,1.08,2.2,2.6,u,{f:43})});
+P(6,'hier à',(t,u)=>{boul();LUI(t,'doux',{blush:1});SB(t);K(BO+.02,1.06,-.8,3.8,u,{f:46})});
+P(7,'',(t,u)=>{vI(inesT);boul();LUI(t,'doux',{blush:1.6,lx:-.35});HAN(inesT);sam.g.visible=false;K(BO+.45,1.12,-1.2,2.2,u,{f:42})});
+P(7,'un truc',(t,u)=>{vI(inesT);boul();LUI(t,'inquiet',{blush:2,lx:-.35,brow:.5});HAN(inesT);sam.g.visible=false;K(BO+.45,1.16,-1.2,1.6,u,{f:40,av:.14})});
+P(8,'',(t,u,s)=>{boul();LUI(t,'surpris',{lx:-.35});st(sam,BO-.55,-.62,.75,'joie',{happy:0});leve(sam,1.0,.26);const k=cl(s/1.3,0,1);if(k<1)vol(VI,t,k,[BO+.50,1.72,-1.1],[BO-.42,1.18,-.36],.85);if(k>.3)MUET(inesT);K(BO+.02,1.10,-.8,3.4,u,{f:45})});
+P(9,'',(t,u)=>{rue('jour',t);court(sam,t,Q+.03,lerp(.2,2.0,u),0,'inquiet');K(Q+.03,1.0,1.6,3.9,u,{f:45,av:.04})});
+P(10,'',(t,u)=>{vI(sam);boul();LUI(t,'surpris');MUET(inesT);SB(t,'inquiet');sam.g.rotation.y=.75;vo(VI,t,BO-.10,1.66,-.5,.7);K(BO+.0,1.10,-.8,3.3,u,{f:45})});
+P(11,'',(t,u)=>{boul();LUI(t,'colere',{brow:-.4,blush:2});MUET(inesT);poings(inesT);sam.g.visible=false;K(BO+.47,1.13,-1.2,2.1,u,{f:42})});
+P(11,'elle ma jeté',(t,u,s)=>{boul();LUI(t,'colere',{brow:-.4});MUET(inesT);SB(t,s>.45?'surpris':'inquiet',{eye:s>.45&&s<.8?.05:1});mainL(inesT,-1,-.20,.95,.40);const k=cl(s/.45,0,1);const a=[BO+.30,1.02,-1.0],b=[BO-.36,1.16,-.62];if(k<1)met(CRO,lerp(a[0],b[0],k),lerp(a[1],b[1],k)+.25*Math.sin(PI*k),lerp(a[2],b[2],k),t*9,0,t*7);else met(CRO,BO-.30,Math.max(.05,1.16-3.2*(s-.45)**2),-.55,1,0,s*5);if(k>=1)tete(sam,-.18,0);K(BO+.02,1.02,-.8,3.6,u,{f:46})});
+P(12,'',(t,u)=>{rue('jour',t);st(sam,Q+.03,2.2,.05,'inquiet');mainL(sam,1,.20,1.0,.26);K(Q+.03,1.08,2.2,2.8,u,{f:43})});
+P(12,'se taire',(t,u)=>{rue('jour',t);st(hugo,Q+.48,2.1,-.62,'neutre',{mouth:'plat'});MAINB(hugo);st(lina,Q-.48,2.1,.62,'surpris');MUET(lina);versP(lina,hugo,.4);K(Q,1.08,2.1,3.0,u,{f:44})});
+P(12,'et écouter',(t,u)=>{rue('jour',t);st(hugo,Q+.48,2.1,-.62,'doux',{mouth:'sourire'});st(lina,Q-.48,2.1,.62,'joie',{happy:0});if((t*4)%1<.6)lina.parle=1;ventre(hugo);const k=cl(u*2.2,0,1);k<1?vol(VL,t,1-k,[Q-.10,1.72,2.3],[Q+.36,1.20,2.45],.9):vo(VL,t,Q-.10,1.72,2.3,.9);K(Q,1.08,2.1,3.2,u,{f:44})});
+P(13,'',(t,u)=>{ch(0,'n',{hem:1.35,pts:[[CH+.2,1.7,1.0,2.0,0xffd0a0,5]]});as(sam,CH+.42,-.62,.05,'inquiet',{lx:.3},.46);sam.fantome=1;MAINB(sam);K(CH+.42,.95,-.5,3.2,u,{f:45})});
+P(13,'au fond',(t,u)=>{ch(0,'n',{hem:1.25,pts:[[CH+.2,1.7,1.0,1.6,0xffd0a0,5]]});as(sam,CH+.42,-.62,.05,'surpris',{ly:-.4},.46);sam.fantome=1;gorge(sam);lueurs(t,CH+.42,1.0,-.2,.55,0xff80a8,.30);K(CH+.42,1.05,-.4,2.1,u,{f:42,av:.12})});
+P(13,'plus vieille',(t,u)=>{ch(0,'n',{hem:1.25,pts:[[CH+.2,1.7,1.0,1.6,0xffd0a0,5]]});as(sam,CH+.42,-.62,.05,'inquiet',{ly:-.3,wet:.4},.46);sam.fantome=1;mainL(sam,1,.12,.62,.38);mainL(sam,-1,-.12,.62,.38);vo(VR,t,CH+.46,.98,.05,.46);lueurs(t,CH+.44,.95,.1,.5,0xff80a8,.25);tete(sam,.18,0);K(CH+.42,1.0,-.3,2.3,u,{f:42})});
+P(14,'',(t,u)=>{int('cui','j',SOUV);st(maman,CU+.35,.20,-.35,'inquiet',{lx:-.3,brow:.4});mainL(maman,-1,-.22,.84,.36);va(sam,t,CU-lerp(.55,1.15,u),.85,-1.0,'neutre');tel(TEL,sam,-1);sam.fantome=1;K(CU-.12,1.08,.2,3.6,u,{f:45})});
+P(15,'',(t,u)=>{ch(0,'n',{hem:1.25,pts:[[CH+.2,1.7,1.0,1.6,0xffd0a0,5]]});as(sam,CH+.42,-.62,.05,'surpris',{wet:.7,open:.3},.46);sam.fantome=1;K(CH+.42,1.08,-.4,1.9,u,{f:41,av:.12})});
+P(15,'depuis combien',(t,u)=>{int('cui','n',{hem:1.25,pts:[[CU+.4,1.9,.9,2.0,0xffdcae,5]]});st(maman,CU+.15,.20,-.05,'triste',{wet:.4});MUET(maman);HAN(maman);K(CU+.12,1.04,.1,3.2,u,{f:44})});
+P(15,'je croyais',(t,u)=>{int('cui','n',{hem:1.25,pts:[[CU+.4,1.9,.9,2.0,0xffdcae,5]]});st(maman,CU+.15,.20,-.05,'triste',{wet:.8});MUET(maman);HAN(maman);K(CU+.13,1.18,.1,1.9,u,{f:41,av:.14})});
+P(16,'',(t,u,s)=>{FEMME(t,'j','inquiet',{open:.2,lx:-.3});st(sam,CU-.48,.35,.20,'blase');tel(TEL,sam,1);dis(sam,t,16,'oui','sais');mainL(maman,-1,-.20,.84,.34);K(CU+.04,1.08,.1,3.3,u,{f:45})});
+P(16,'dix ans',(t,u,s)=>{const i=Math.min(3,Math.floor(u*4)),m=['s','n','j','n'][i];int('cui',m);st(maman,CU+.62,.16,-.45,i===3?'triste':'inquiet',{lx:-.3,open:i<3?.2:0,wet:i*.25});mainL(maman,-1,-.20,.84-.14*i,.34);if(i===3)MUET(maman);if(i%2)as(sam,CU-.28,-.50,.60,'blase');else st(sam,CU-.48,.35,.20,'blase');tel(TEL,sam,i%2?-1:1);K(CU+.04,1.06,.1,3.4,0,{f:45})});
+P(17,'',(t,u)=>{TAB(t,'n','inquiet',{},'surpris');K(CU+.72,.92,-.4,5.5,u,{f:48,dy:.10})});
+P(17,'jai posé',(t,u)=>{TAB(t,'n','inquiet',{ly:-.4});sam.g.rotation.y=.8;TELP();mainL(sam,1,.16,.52,.44);K(CU+.02,1.0,-.4,2.5,u,{f:43,dx:.1,dy:.1})});
+P(17,'et je me',(t,u)=>{TAB(t,'n','doux',{mouth:'plat'});sam.g.rotation.y=.7;TELP();K(CU-.18,1.08,-.4,1.9,u,{f:42,dx:.1})});
+P(18,'',(t,u)=>{TAB(t,'n','inquiet',{mouth:'plat'},'triste');TELP();K(CU+.72,.92,-.4,5.4,u,{f:48,dy:.10})});
+P(18,'jai failli',(t,u,s)=>{const k=(s*1.6)%1;TAB(t,'n','inquiet',{mouth:k<.45?'ouvert':'plat',open:k<.45?.4:0,brow:.5});sam.g.rotation.y=.7;TELP();if(k>=.45)MAINB(sam);K(CU-.18,1.06,-.4,2.0,u,{f:42,dx:.1})});
+P(19,'',(t,u)=>{TAB(t,'n','inquiet',{},'triste',{wet:.6,lx:-.3,mouth:'ouvert',open:.25*e01(u,.4,.9)});maman.g.rotation.y=-.75;K(CU+1.66,1.10,-.5,2.2,u,{f:42,dx:-.1})});
+P(20,'',(t,u,s)=>{TAB(t,'n','emu',{wet:.4},'triste',{wet:.8});const k=cl(s/1.2,0,1);k<1?vol(VR,t,k,[CU-.10,1.15,-.2],[CU+1.50,1.10,-.3],.75):vo(VR2,t,CU+1.30,1.60,-.4,.6);K(CU+.72,.95,-.4,5.3,u,{f:48,dy:.10})});
+P(20,'quand tétais',(t,u)=>{int('cui','j',SOUV);st(samk,CU-.42,.35,.55,'joie',{happy:0,mouth:'ouvert'});if((t*4.5)%1<.62)samk.parle=1;corps(samk,q=>[q*.30,samk.tl*(.95+.12*Math.sin(t*6+q)),.18]);auSol(maman,CU+.42,.15,-.65,'joie',{happy:0,mouth:'sourire'});versP(maman,samk,.4,.05);versP(samk,maman,.4);maman.fantome=samk.fantome=1;const p=maman;K(CU,.80,.2,3.1,u,{f:44,dy:.08})});
+P(20,'et puis un',(t,u)=>{int('cui','s');va(sam,t,CU-.10-lerp(.0,.9,u),.75,-1.1,'blase');tel(TEL,sam,-1);st(maman,CU+.62,.16,-.45,'triste',{lx:-.4});ventre(maman);sam.fantome=1;K(CU+.02,1.06,.1,3.7,u,{f:45})});
+P(21,'',(t,u)=>{TAB(t,'n','emu',{},'emu',{wet:.9,mouth:'sourire',lx:-.3});maman.g.rotation.y=-.75;K(CU+1.66,1.12,-.5,1.9,u,{f:41,dx:-.1,av:.1})});
+P(21,'cest tout',(t,u)=>{TAB(t,'n','emu',{wet:1,mouth:'plat',brow:.8});sam.g.rotation.y=.7;TELP();K(CU-.18,1.08,-.4,1.9,u,{f:41,dx:.1})});
+P(21,'ça fait dix',(t,u)=>{TAB(t,'n','emu',{wet:1},'emu',{wet:1,tear:.7,mouth:'sourire',lx:-.3});maman.g.rotation.y=-.75;K(CU+1.66,1.14,-.5,1.6,u,{f:40,dx:-.1,av:.1})});
+P(22,'',(t,u)=>{TAB(t,'n','emu',{wet:1,tear:1,mouth:'plat',brow:.8});sam.g.rotation.y=.7;TELP();K(CU-.18,1.10,-.4,1.8,u,{f:41,dx:.1,av:.12})});
+P(22,'pour une fois',(t,u)=>{TAB(t,'n','emu',{wet:1,mouth:'sourire'},'emu',{wet:1,mouth:'sourire'});vise(sam,1,TX-.10,TY+.05,-.36,1.2);vise(maman,1,TX+.08,TY+.05,-.36,1.2);sam.k=maman.k=.9*e01(u,.1,.6);K(CU+.72,.95,-.4,5.2,u,{f:48,dy:.10})});
+P(23,'',(t,u)=>{rue('jour',t);court(sam,t,Q+.03,lerp(-.4,2.0,u),0,'joie',{happy:0,mouth:'sourire'});K(Q+.03,1.0,1.6,4.0,u,{f:46,av:.04})});
+P(23,'je me suis',(t,u)=>{boul();QUE(t);LUI(t,'surpris');MUET(inesT);SB(t,'neutre');K(BO-.25,1.02,-.4,4.7,u,{f:48,dy:.08})});
+P(23,'et jai fermé',(t,u)=>{boul();SB(t,'neutre',{mouth:'plat',brow:.2});sam.g.rotation.y=.55;st(yvQ,BO-1.45,-.05,1.1,'neutre');K(BO-.50,1.12,-.6,2.0,u,{f:42})});
+P(24,'',(t,u)=>{boul();[[lea,-1.55,-.15],[hugo,-.85,-.45],[yv,-.15,-.15]].forEach(([c,x,z],i)=>{st(c,BO+x,z,.35,'surpris',{open:.15,mouth:i%2?'plat':'ouvert',lx:.4});c.corps.scale.setScalar(1+.03*e01(u,0,.4))});for(const c of[lea,yv])MAINB(c);K(BO-.85,1.05,-.2,3.9,u,{f:46})});
+P(25,'',(t,u,s)=>{vI(inesT);boul();LUI(t,'doux',{blush:1.8,lx:-.35});HAN(inesT);SB(t,'doux',{mouth:'plat'});const k=cl(s/.9,0,1);k<1?vol(VI,t,k,[BO-.40,1.25,-.3],[BO+.40,1.16,-1.0],.8):0;K(BO+.02,1.10,-.8,3.4,u,{f:45})});
+P(25,'ça fait longtemps',(t,u)=>{vI(inesT);boul();LUI(t,'doux',{blush:2,lx:-.35,wet:.4,mouth:'sourire'});HAN(inesT);K(BO+.45,1.14,-1.2,1.9,u,{f:41})});
+P(25,'depuis le premier',(t,u)=>{vI(inesT);boul();LUI(t,'emu',{blush:2.2,lx:-.35,wet:.8});HAN(inesT);K(BO+.45,1.17,-1.2,1.4,u,{f:39,av:.14})});
+P(26,'',(t,u)=>{boul();BRU(t,u);LUI(t,'surpris',{lx:-.4});SB(t,'surpris',{open:.2});sam.g.rotation.y=.4;K(BO-.36,1.06,-.4,4.7,u,{f:47});secoue(t,W(26),.03)});
+P(27,'',(t,u)=>{boul();LUI(t,'colere',{brow:-.4,lx:-.5});MUET(inesT);st(sam,BO-.45,-.62,.35,'colere',{brow:-.3,lx:-.3});st(yv,BO+.35,.10,-.45,'colere',{brow:-.4});st(lea,BO-1.40,-.62,.35,'surpris');K(BO-.35,1.05,-.5,4.3,u,{f:47,dy:.08})});
+P(27,'il a ouvert',(t,u)=>{boul();st(bruno,BO-.75,.25,.10,'peur',{open:.3,mouth:'ouvert'});mainL(bruno,1,.16,.72,.34);tete(bruno,0,.1);K(BO-.72,1.16,.2,2.4,u,{f:42})});
+P(28,'',(t,u)=>{vI(bruno);boul();st(bruno,BO-.75,.25,.10,'peur',{brow:.8,blush:1.5});MAINB(bruno);corps(bruno,q=>[q*.22,bruno.tl*.86,.24]);vo(VI,t,BO-.30,1.66,.3,.60);K(BO-.58,1.20,.2,2.5,u,{f:42})});
+const yvQ=lea;
+function BANC(t){ext('pl','jour',t);as(albert,PL-2.98,-1.05,.75,'joie',{happy:0,mouth:'sourire'},.44);as(mere2,PL-2.50,-1.48,.75,'triste',{lx:-.2},.44);MUET(mere2);HAN(mere2);corps(albert,q=>[q*.28,albert.tl*(.75+.12*Math.sin(t*5+q)),.24]);albert.fantome=mere2.fantome=1}
+function QUE(t){[[hugo,-1.05,-.30],[yv,-1.45,.15],[lea,-1.75,.62]].forEach(([c,x,z])=>{st(c,BO+x,z,1.0,'neutre',{lx:.3});c.fantome=1})}
+function BRU(t,u){st(bruno,BO-1.15,lerp(.30,.0,cl(u*2,0,1)),.80,'joie',{happy:0,open:.8,mouth:'ouvert'});leve(bruno,1.35,.36);bruno.fantome=1}
+mini(t=>{boul();LUI(1,'surpris',{blush:1});inesT.efface=2;gorge(inesT);st(sam,BO-.50,-.62,.60,'surpris',{open:.6});gorge(sam);vo(VI,1,BO+.0,1.30,-.4,1.0);K(BO+.02,1.26,-.8,3.1,0,{f:45})});
