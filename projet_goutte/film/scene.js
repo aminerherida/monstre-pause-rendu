@@ -6,6 +6,7 @@ import {collisions} from './collisions.js';
 import {pluie,plan as plan_} from './decors.js';
 const ciel=(n,m)=>{const g=SCN[n];if(!g.np)return;if(!g.cj){g.cj=plan_(1.9,1.7,new THREE.MeshBasicMaterial({color:0xa8d4ee}),.95,1.6,-2.36,g);const b=plan_(1.9,.5,new THREE.MeshBasicMaterial({color:0x7ab070}),.95,1.10,-2.35,g);g.cj.add(b);b.position.set(0,-.45,.01);for(const[x,y,q]of[[-.3,.25,.16],[-.15,.28,.2],[.02,.24,.15],[.4,.05,.14],[.52,.08,.17]]){const c=new THREE.Mesh(new THREE.CircleGeometry(q,20),new THREE.MeshBasicMaterial({color:0xfafdff}));c.position.set(x,y,.005);g.cj.add(c)}}g.np.visible=m!=='j';g.cj.visible=m==='j'};
 import {range,met,lueurs,cadreur as C,lieu,SCN,V,objet} from './kit.js';
+import {SOU} from './ville.js';
 import {Q,CH,PE,CI,GA,BO,SA,E,PX,DX,LX,LZ,sam,eclats} from './lieux.js';
 import {LT,MT,FINV} from './temps.js';
 Object.assign(CLE.shadow.camera,{left:-7,right:7,top:7,bottom:-7,far:40});CLE.shadow.mapSize.set(2048,2048);
@@ -69,6 +70,7 @@ export const int=(n,m='j',o={},t=0)=>{lieu(n);const X=SCN[n].X;(n==='cui'&&m==='
 export const boul=(o={})=>{lieu('boul');if(SCN.boul.ouvert)SCN.boul.ouvert.visible=false;PIJ(BO,{pts:[[BO+.4,2.0,.6,1.8,0xffc080,6]],...o})};
 export const gar=(m='j',o={})=>{lieu('gar');lum(m==='j'?{hem:1.15,hc:0xc0cce8,hs:0x6a6070,cle:.95,cc:0xfff0d8,dir:[-.8,1.7,3.6],cible:[GA,0,-.5],fog:[0x3a4460,20,70],sat:1.12,vig:.46,bl:.44,exp:1.04,...o}:{hem:1.05,hc:0xb8bce4,hs:0x645c70,cle:.66,cc:0xffe0b8,dir:[-.8,1.7,3.6],cible:[GA,0,-.5],fog:[0x1e2850,20,70],sat:1.12,vig:.54,bl:.5,exp:1.10,pts:[[GA-1.4,1.9,-.9,2.2,0xffb868,5]],...o})};
 export const ch=(enf,m='n',o={})=>{lieu('ch');MI[m](CH,o);SCN.ch.mode(enf);SCN.ch.P.rotation.y=.0;ciel('ch',m);if(SCN.ch.hal)SCN.ch.hal.visible=m!=='n'};
+export const sou=(m='n',o={})=>{lieu('sou');MI[m](SOU,o);ciel('sou',m);SCN.sou.lp.visible=m!=='j';if(SCN.sou.hal)SCN.sou.hal.visible=m==='s'};
 export const pe=(m='n',o={})=>{lieu('pe');MI[m](PE,o);SCN.pe.P.rotation.y=0;ciel('pe',m);if(SCN.pe.l2)SCN.pe.l2.visible=false;if(SCN.pe.hal)SCN.pe.hal.visible=m!=='n'};
 export const sal=(t,m='n',o={})=>{lieu('sal');MI[m](SA,{...(m==='n'?{hc:0xc0b4e0,exp:1.10,pts:[[SA+1.78,1.2,-1.2,2.4,0xffb060,5]]}:{}),...o});SCN.sal.mp.lum(m==='n'?1:0,t);const k=.75+.25*Math.sin(t*9)*Math.sin(t*3.7);if(o.eteint)SCN.sal.ecr.material.color.set(0x2a2a3a);else SCN.sal.ecr.material.color.setRGB(.55*k,.85*k,1.3*k)};
 export const cine=(o={})=>{lieu('cine');lum({hem:.60,hc:0x9a88d8,hs:0x50304a,cle:.42,cc:0xa8c4ff,dir:[.2,1.4,3.6],cible:[CI,0,-.6],fog:[0x1c1028,20,70],sat:1.12,vig:.5,bl:.5,exp:1.10,...o})};
