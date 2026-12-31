@@ -94,7 +94,7 @@ const seuilM=(nom,X,o)=>ext(nom,X,['#c8b096','#b69c80','#d8c4aa'],(f,g)=>{const 
  const e=G(PXS,.3,-2.46,f);bx(.62,.03,.03,0x5a3a28,-.62,1.25,.03,e,.005);for(let i=0;i<3;i++)A(cap(.012,.05,6),0xd6a640,-.82+i*.2,1.20,.06,e,.004);A(cyl(.02,.02,.5,8),0x5a3a28,.86,.45,.35,e,.005);A(cyl(.09,.17,.20,20),BAS(0xffdc98),.86,.80,.35,g?G(PXS,.3,-2.46,g):e,.010);
  banc(f,1.45,.62,0);pot(-2.15,.55,f,1.35);pot(2.55,.55,f,1.2);for(let i=0;i<6;i++)bx(1.25-.05*(i%2),.03,.40,i%2?0xc8bcaa:0xbcae9a,PXS+.03*((i*7)%3-1),.005,.95+i*.46,f,.006);
  for(const q of[-1,1])maison({x:q*4.85,z:-.35-.3*(q>0),p:f,w:4.3,h:4.2+.3*(q>0),c:q<0?o.v1:o.v2,volet:q<0?0x8c3a36:0x3f7a6a,porte:0x5a3a72,toit:q<0?0x8a4434:0x6a4a5a,n1:q>0,n3:q<0});feuil(f,-3.1,1.5,.80);feuil(f,3.6,1.2,.85);guirlande(-2.6,2.8,3.55,1.3,f,14);
- g.hals.push(halo(PXS,1.3,-.9,2.4,0xffb860,.35,g))});
+ g.hals.push(halo(PXS,1.6,-2.35,2.2,0xffb860,.35,g))});
 seuilM('psa',PSA,{c:0xb8cad4,volet:0x3b5a88,porte:0x3f7a6a,toit:0x8a4434,v1:0xf0d49a,v2:0xe8a898,fl:[0xf4b23c,0xf6e2b0]});
 seuilM('ple',PLE,{c:0xf0c890,volet:0x3f7a6a,porte:0x8b2f33,toit:0x4a4258,v1:0xc8d0a8,v2:0xd8b8c8,fl:[0xe0484e,0xf4b0c0]});
 piece('sou',SOU,{w:4.9,h:2.8,mur:0x8fa8cc,motif:0x849dc2,bas:0x3f5078,sol:[168,122,86],plafonnier:0xf0a848,sansrue:1,fen:{x:.95,w:.95,y0:1.12,y1:2.05,rideau:0xf0b84a}},(f,g)=>{
